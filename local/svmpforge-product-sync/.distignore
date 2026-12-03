@@ -1,0 +1,15 @@
+# Files left out of the release zip (plugin-structure §11).
+/.git
+/.github
+/.gitignore
+/.distignore
+/.phpunit.cache
+/bin
+/dev
+/tests
+/vendor
+/composer.json
+/composer.lock
+/phpcs.xml.dist
+/phpunit.xml.dist
+/phpunit-integration.xml.dist

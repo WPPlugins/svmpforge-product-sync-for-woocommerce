@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product reconciliation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Reconciliation</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b></span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html" class="active" aria-current="page">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="head"><div><h2 class="wp-heading-inline">Reconciliation</h2><span class="sample">Sample data</span><p class="desc">Compares what each store should have with what it actually has, using lightweight checksums (version, field hash, stock). Last full run: <strong>today 02:00–02:37</strong> (nightly job). Runs at the lowest priority.</p></div>
+      <div class="row"><select class="wp-input" aria-label="Scope" style="min-height: 36px"><option>All stores</option><option>Pinecrest Outdoor</option><option>Granite Peak Supply</option><option>Northwind EU</option></select><button type="button" class="components-button is-primary" onClick="{{askRun}}">Run reconciliation now</button></div></div>
+
+    <sc-if value="{{queued}}" hint-placeholder-val="{{ false }}"><div class="notice notice-success"><p>Reconciliation job queued at lowest priority. It runs in the background. <a href="Jobs.dc.html">View in Jobs</a>.</p></div></sc-if>
+
+    <section class="summary" aria-label="Reconciliation summary">
+      <div class="it"><span class="lbl">Copies checked</span><span class="val">23,906</span><span class="sub">across 6 stores</span></div>
+      <div class="it"><span class="lbl"><span class="st ok">Match</span></span><span class="val">23,812</span><span class="sub">99.6%</span></div>
+      <div class="it bad"><span class="lbl"><span class="st fail">Missing on store</span></span><span class="val">19</span><span class="sub">Expected but not found</span></div>
+      <div class="it"><span class="lbl"><span class="st pend">Outdated</span></span><span class="val">41</span><span class="sub">Store version behind source</span></div>
+      <div class="it"><span class="lbl"><span class="st mod">Changed outside sync</span></span><span class="val">22</span><span class="sub">Field hash differs (drift)</span></div>
+      <div class="it"><span class="lbl"><span class="st fail">Stock mismatch</span></span><span class="val">9</span><span class="sub">After all pending changes</span></div>
+      <div class="it"><span class="lbl"><span class="st excl">Unlinked lookalikes</span></span><span class="val">3</span><span class="sub">Same SKU, not linked</span></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><h2>By store</h2><p>Expected = eligible products under the current rules</p></div></div>
+      <div class="card-b" style="padding: 0"><table class="widefat">
+        <thead><tr><th scope="col">Store</th><th scope="col">Expected</th><th scope="col">Found &amp; current</th><th scope="col">Missing</th><th scope="col">Outdated</th><th scope="col">Drift</th><th scope="col">Stock</th><th scope="col">Checked</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Northwind EU</strong></td><td>5,210</td><td>5,196</td><td>2</td><td>4</td><td>8</td><td>0</td><td>02:11</td></tr>
+          <tr><td><strong>Trailhead Gear</strong></td><td>4,770</td><td>4,751</td><td>0</td><td>6</td><td>11</td><td>2</td><td>02:18</td></tr>
+          <tr><td><strong>Alpine Outlet</strong></td><td>4,105</td><td>4,068</td><td>14</td><td>23</td><td>0</td><td>0</td><td>01:59 (before outage)</td></tr>
+          <tr><td><strong>Coastline Supply</strong></td><td>3,320</td><td>3,309</td><td>3</td><td>6</td><td>2</td><td>0</td><td>Skipped: key revoked</td></tr>
+          <tr><td><strong>Northwind Main</strong></td><td>3,910</td><td>3,899</td><td>0</td><td>2</td><td>1</td><td>7</td><td>02:30</td></tr>
+          <tr><td><strong>Summit Wholesale</strong></td><td>2,591</td><td>2,589</td><td>0</td><td>0</td><td>0</td><td>0</td><td>02:37</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <ul class="subsubsub"><sc-for list="{{views}}" as="v" hint-placeholder-count="6"><li><a href="#" class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}} <span class="count">({{v.n}})</span></a></li></sc-for></ul>
+    <div class="tablenav"><select class="wp-input" aria-label="Bulk actions"><option>Bulk actions</option><option>Repair: send latest version</option><option>Repair stock: set to network value</option><option>Link to existing product</option><option>Accept store value (mark Modified)</option><option>Ignore</option></select><button type="button" class="button">Apply</button><div class="tablenav-pages"><span>{{n}} items</span></div></div>
+    <div class="tbl-wrap"><table class="widefat">
+      <thead><tr><td class="check-column"><input type="checkbox" class="cb" aria-label="Select all"></td><th scope="col">Product</th><th scope="col">Store</th><th scope="col">Issue</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Suggested fix</th></tr></thead>
+      <tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><tr>
+        <th scope="row" class="check-column"><input type="checkbox" class="cb" aria-label="Select {{r.name}}"></th>
+        <td class="column-primary"><strong><a href="ProductDetail.dc.html">{{r.name}}</a></strong><div class="muted mono">{{r.sku}}</div><div class="row-actions"><span><a href="#">{{r.fix}}</a></span><span><a href="ProductDetail.dc.html">Compare fields</a></span><span><a href="#">Ignore</a></span></div></td>
+        <td>{{r.store}}</td><td><span class="st {{r.cls}}">{{r.issue}}</span></td><td>{{r.exp}}</td><td>{{r.act}}</td><td>{{r.fix}}</td>
+      </tr></sc-for></tbody>
+    </table></div>
+    <p class="help">Repairs are queued as background jobs at reconcile priority. Checks never change products. Outdated copies on Alpine Outlet are already queued and will clear when it is back online.</p>
+  </div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
+  <div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="rc-t">
+    <div class="modal-h"><h2 id="rc-t">Run reconciliation for all stores?</h2><button type="button" class="components-button has-icon-only" aria-label="Close" onClick="{{close}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+    <div class="modal-b"><p style="margin: 0">The hub reads checksums from each store in pages of 500 products (about 48 requests per store). It runs at the lowest priority and pauses during each store's quiet hours. Nothing is changed until you choose repairs.</p><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="cb">Repair outdated and missing copies automatically</label></div>
+    <div class="modal-f"><button type="button" class="components-button is-tertiary" onClick="{{close}}">Cancel</button><button type="button" class="components-button is-primary" onClick="{{run}}">Queue reconciliation</button></div>
+  </div></div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: 'all', confirm: false, queued: false }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const R = [
+      { g: 'missing', name: 'Packable Rain Shell', sku: 'TG-RS-210', store: 'Alpine Outlet', cls: 'fail', issue: 'Missing on store', exp: 'Version 5', act: 'Not found', fix: 'Send latest version' },
+      { g: 'missing', name: 'Merino Trail Hoodie', sku: 'NW-HD-2041', store: 'Coastline Supply', cls: 'fail', issue: 'Missing on store', exp: 'Version 3', act: 'Not found (blocked: key revoked)', fix: 'Reconnect store first' },
+      { g: 'outdated', name: 'Ridgeline 45L Backpack', sku: 'TG-BP-0045', store: 'Trailhead Gear', cls: 'pend', issue: 'Outdated', exp: 'Version 12', act: 'Version 11', fix: 'Send latest version' },
+      { g: 'drift', name: 'Thermal Base Layer', sku: 'EU-BL-007', store: 'Northwind EU', cls: 'mod', issue: 'Changed outside sync', exp: 'Name hash 9c1e…', act: 'Name changed by a CSV import on the store', fix: 'Send source value, or accept store value' },
+      { g: 'stock', name: 'Waterproof Hiking Boot, Black 42', sku: 'NW-BT-330-BK-42', store: 'Northwind Main', cls: 'fail', issue: 'Stock mismatch', exp: '14 (stock seq 418)', act: '12', fix: 'Set stock to network value' },
+      { g: 'stock', name: 'Carbon Trekking Poles', sku: 'TG-TP-118', store: 'Trailhead Gear', cls: 'fail', issue: 'Stock mismatch', exp: '12 (stock seq 91)', act: '10 (ERP changed stock directly in the database)', fix: 'Set stock to network value' },
+      { g: 'lookalike', name: 'Summit Down Jacket', sku: 'NW-JK-901', store: 'Northwind EU', cls: 'excl', issue: 'Unlinked lookalike', exp: 'Copy of Northwind Main #10011', act: 'Product #3307 with the same SKU', fix: 'Link to existing product' },
+      { g: 'outdated', name: 'Insulated Bottle 750 ml', sku: 'CS-BO-750', store: 'Alpine Outlet', cls: 'pend', issue: 'Outdated', exp: 'Version 7', act: 'Version 6 (update held: offline)', fix: 'None needed: already queued' }
+    ];
+    const V = [['all', 'All issues'], ['missing', 'Missing'], ['outdated', 'Outdated'], ['drift', 'Changed outside sync'], ['stock', 'Stock mismatch'], ['lookalike', 'Unlinked lookalikes']];
+    const tot = { all: 94, missing: 19, outdated: 41, drift: 22, stock: 9, lookalike: 3 };
+    const rows = R.filter((r) => st.v === 'all' || r.g === st.v);
+    return {
+      views: V.map((v) => ({ label: v[1], n: tot[v[0]], cls: st.v === v[0] ? 'current' : '', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ v: v[0] }); } })),
+      rows: rows, n: rows.length, confirm: st.confirm, queued: st.queued,
+      askRun: () => self.setState({ confirm: true }), close: () => self.setState({ confirm: false }), run: () => self.setState({ confirm: false, queued: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

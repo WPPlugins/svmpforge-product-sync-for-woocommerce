@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Sync Rules</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <a href="#">+ New</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4"></path></svg>Posts</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg>Media</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h6l3 3v11H6z"></path></svg>Pages</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Customers</a></li><li><a href="#">Reports</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="#">Extensions</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-6M18 16H2"></path></svg>Analytics</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8v4h3l6 4V4L6 8z"></path></svg>Marketing</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16l8-8 2 2-8 8H4zM12 4l4 4"></path></svg>Appearance</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="7" r="3"></circle><path d="M4 17a6 6 0 0 1 12 0"></path></svg>Users</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3a4 4 0 0 0-4 5L3 14l3 3 6-6a4 4 0 0 0 5-4l-2 2-3-3z"></path></svg>Tools</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Rules &amp; exclusions</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b> · Rule set version 14</span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html" class="active" aria-current="page">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="wp-heading-inline">Settings: network default rules &amp; exclusions</h2><span class="sample">Sample data</span><p class="desc">Defaults for every store. A single destination can override them under <a href="Relationships.dc.html">Relationships &amp; rules</a>, where every value shows whether it is inherited or overridden. Saved changes apply to new changes only. Use “Apply rules to existing copies” to update existing products.</p></div>
+      <div class="row"><label class="sr" for="scope">Rule scope</label><select id="scope" class="wp-input" style="min-height: 36px"><option>Network defaults</option><option>Overrides: Northwind EU</option><option>Overrides: Summit Wholesale</option></select><button type="button" class="components-button is-tertiary">Version history</button></div>
+    </div>
+    <ul class="subsubsub" aria-label="Sections"><li><a href="#types" class="current">Product types</a></li><li><a href="#fields">Fields</a></li><li><a href="#excl">Exclusions</a></li><li><a href="#mapping">Mapping</a></li><li><a href="#routing">Routing</a></li><li><a href="#policies">Stock, deletion &amp; conflicts</a></li></ul>
+
+    <section class="card" id="types">
+      <div class="card-h"><div><h2>Product types</h2><p>Only product types with a tested sync adapter can be enabled</p></div></div>
+      <div class="card-b grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px">
+        <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
+          <div style="border: 1px solid #dcdcde; border-radius: 2px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; opacity: {{t.op}}">
+            <button type="button" class="toggle {{t.tcls}}" role="switch" aria-checked="{{t.on}}" aria-label="Sync {{t.name}}" onClick="{{t.flip}}" disabled="{{t.locked}}"></button>
+            <div><strong>{{t.name}}</strong> <code>{{t.slug}}</code><div class="help">{{t.note}}</div></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section class="card" id="fields">
+      <div class="card-h"><div><h2>Fields &amp; ownership</h2><p>{{fieldsOn}} of {{fieldsTotal}} WooCommerce product fields are synchronized</p></div></div>
+      <sc-if value="{{warnField}}" hint-placeholder-val="{{ false }}"><div class="card-b" style="padding-bottom: 0"><div class="notice notice-warning"><p><strong>Turning on “{{warnField}}” overwrites existing values</strong> on up to 5 stores for about 3,120 linked products the next time each product syncs. Preview the impact before you save. Overwritten values are kept in the sync history for 30 days.</p></div></div></sc-if>
+      <div class="card-b"><div class="tbl-wrap"><table class="widefat">
+        <thead><tr><th scope="col">Field</th><th scope="col">Sync</th><th scope="col">Controlled by</th><th scope="col">Local edits on copies</th><th scope="col">Notes</th></tr></thead>
+        <tbody><sc-for list="{{fields}}" as="f" hint-placeholder-count="16"><tr>
+          <th scope="row"><strong>{{f.name}}</strong><div class="muted mono">{{f.key}}</div></th>
+          <td><button type="button" class="toggle {{f.tcls}}" role="switch" aria-checked="{{f.on}}" aria-label="Synchronize {{f.name}}" onClick="{{f.flip}}"></button></td>
+          <td><select class="wp-input" aria-label="{{f.name}} controlled by" disabled="{{f.off}}"><option>{{f.owner}}</option><option>Source store</option><option>Master store: Northwind Main</option><option>Conflict rule</option></select></td>
+          <td><span class="st {{f.lcls}}">{{f.local}}</span></td>
+          <td class="muted" style="max-width: 340px">{{f.note}}</td>
+        </tr></sc-for></tbody>
+      </table></div></div>
+    </section>
+
+    <section class="card" id="excl">
+      <div class="card-h"><div><h2>Exclusions: what should not sync</h2><p>Exclusions always win over other rules. Excluded products show as “Excluded” with the rule name, never as failures.</p></div><button type="button" class="components-button is-primary" onClick="{{toggleBuilder}}">Add exclusion</button></div>
+      <sc-if value="{{builder}}" hint-placeholder-val="{{ true }}">
+        <div class="card-b" style="border-bottom: 1px solid rgba(0,0,0,.1); background: #f6f7f7; display: flex; flex-direction: column; gap: 12px">
+          <strong>New exclusion</strong>
+          <div class="row"><span class="tag" style="font-weight: 600">If</span>
+            <select class="wp-input" aria-label="Condition"><option>Product category</option><option>Product tag</option><option>Brand</option><option>Product type</option><option>SKU matches pattern</option><option>Specific products</option><option>Status (draft, private, pending)</option><option>Catalog visibility</option><option>Stock status</option><option>Shipping class</option><option>Custom field (allow-listed)</option></select>
+            <select class="wp-input" aria-label="Operator"><option>is any of</option><option>is none of</option></select>
+            <span style="display: inline-flex; gap: 6px; flex-wrap: wrap; border: 1px solid #8c8f94; border-radius: 3px; padding: 3px 6px; min-height: 30px; align-items: center; background: #fff"><span class="tag">Clearance ×</span><span class="tag">Internal use ×</span><span class="muted">Search categories…</span></span>
+            <button type="button" class="button">+ And</button>
+          </div>
+          <div class="row"><span class="tag" style="font-weight: 600">Then</span>
+            <select class="wp-input" aria-label="Action"><option>Don’t sync the product</option><option>Don’t sync these fields…</option><option>Sync, but keep as Draft</option></select><span class="muted">to</span>
+            <select class="wp-input" aria-label="Stores"><option>All stores</option><option>Summit Wholesale</option><option>Northwind EU</option><option>Choose stores…</option></select>
+          </div>
+          <div class="row" style="justify-content: space-between"><span>Preview: matches <strong>311 products</strong> (1,204 copies). <strong>86 existing copies</strong> will stop receiving updates. They are not deleted.</span><div class="row"><button type="button" class="components-button is-tertiary" onClick="{{toggleBuilder}}">Cancel</button><button type="button" class="components-button is-secondary">Preview affected products</button><button type="button" class="components-button is-primary" onClick="{{toggleBuilder}}">Add exclusion</button></div></div>
+        </div>
+      </sc-if>
+      <div class="card-b" style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{rules}}" as="r" hint-placeholder-count="6">
+          <div style="border: 1px solid #dcdcde; border-radius: 2px; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; opacity: {{r.op}}">
+            <button type="button" class="toggle {{r.tcls}}" role="switch" aria-checked="{{r.on}}" aria-label="Enable {{r.name}}" onClick="{{r.flip}}"></button>
+            <div style="min-width: 0"><div class="row" style="gap: 6px"><strong>{{r.name}}</strong><span class="tag">{{r.scope}}</span></div><div style="margin-top: 2px"><span class="muted">If</span> {{r.cond}} <span class="muted">→</span> {{r.act}}</div></div>
+            <div style="text-align: right"><strong>{{r.n}}</strong><div class="muted">products</div></div>
+          </div>
+        </sc-for>
+        <div class="notice notice-info"><p>You can also exclude a single product on its edit screen: <strong>Product data → Product Sync → Don’t sync this product</strong>, for all stores or for selected stores.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="mapping">
+      <div class="card-h"><div><h2>Mapping between stores</h2><p>Categories, attributes, tax classes and shipping classes are matched by slug. Unmatched values follow these rules.</p></div></div>
+      <div class="card-b"><div class="tbl-wrap"><table class="widefat">
+        <thead><tr><th scope="col">Data</th><th scope="col">Match by</th><th scope="col">If missing on the destination</th><th scope="col">Custom mappings</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><strong>Product categories</strong> <code>product_cat</code></th><td>Slug, including parent path</td><td><select class="wp-input" aria-label="Missing categories"><option>Create it (keeping the hierarchy)</option><option>Fail with SVMP-E3204</option><option>Use “Uncategorized”</option></select></td><td><a href="#">12 mappings</a> (e.g. hoodies → kapuzenpullover on Northwind EU)</td></tr>
+          <tr><th scope="row"><strong>Tags</strong> <code>product_tag</code></th><td>Slug</td><td><select class="wp-input" aria-label="Missing tags"><option>Create it</option><option>Skip the tag</option></select></td><td>-</td></tr>
+          <tr><th scope="row"><strong>Brands</strong> <code>product_brand</code></th><td>Slug</td><td><select class="wp-input" aria-label="Missing brands"><option>Create it</option><option>Skip the brand</option></select></td><td>-</td></tr>
+          <tr><th scope="row"><strong>Global attributes</strong> <code>pa_*</code></th><td>Attribute slug, then term slug</td><td><select class="wp-input" aria-label="Missing attribute terms"><option>Create attribute and terms</option><option selected>Fail with SVMP-E3201 / E3204</option></select></td><td><a href="#">3 term mappings</a> · Trailhead Gear: term creation off</td></tr>
+          <tr><th scope="row"><strong>Custom product attributes</strong></th><td>Name (copied as-is)</td><td>Always copied</td><td>-</td></tr>
+          <tr><th scope="row"><strong>Tax classes</strong></th><td>Slug</td><td>Fail with SVMP-E3104. Tax classes are never created automatically, because tax rates are store-specific.</td><td><a href="#">1 mapping</a> (reduced-rate → standard on Summit Wholesale)</td></tr>
+          <tr><th scope="row"><strong>Shipping classes</strong> <code>product_shipping_class</code></th><td>Slug</td><td><select class="wp-input" aria-label="Missing shipping classes"><option>Leave empty (No shipping class)</option><option>Fail with SVMP-E3105</option></select></td><td><a href="#">2 mappings</a></td></tr>
+        </tbody>
+      </table></div></div>
+    </section>
+
+    <section class="card" id="routing">
+      <div class="card-h"><div><h2>Routing</h2><p>Which stores send products to which. Rows send, columns receive.</p></div><span class="muted">New stores get the “Retail stores” rule set</span></div>
+      <div class="card-b"><div class="tbl-wrap"><table class="widefat">
+        <thead><tr><th scope="col">From ↓ / To →</th><sc-for list="{{siteNames}}" as="n" hint-placeholder-count="6"><th scope="col" style="text-align: center">{{n}}</th></sc-for></tr></thead>
+        <tbody><sc-for list="{{routing}}" as="row" hint-placeholder-count="6"><tr><th scope="row"><strong>{{row.name}}</strong></th><sc-for list="{{row.cells}}" as="c" hint-placeholder-count="6"><td style="text-align: center"><sc-if value="{{c.self}}" hint-placeholder-val="{{ false }}"><span class="muted">-</span></sc-if><sc-if value="{{c.can}}" hint-placeholder-val="{{ true }}"><input type="checkbox" class="cb" checked="{{c.on}}" onChange="{{c.flip}}" aria-label="{{c.label}}"></sc-if></td></sc-for></tr></sc-for></tbody>
+      </table></div></div>
+    </section>
+
+    <section class="grid g-2" id="policies">
+      <div class="card">
+        <div class="card-h"><div><h2>When a source product is deleted</h2><p>Moving to Trash and permanent deletion are handled separately</p></div></div>
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{delOpts}}" as="o" hint-placeholder-count="4"><label style="display: flex; gap: 8px; align-items: flex-start; border: 1px solid {{o.border}}; background: {{o.bg}}; border-radius: 2px; padding: 10px 12px; cursor: pointer"><input type="radio" name="del" checked="{{o.on}}" onChange="{{o.pick}}" style="margin-top: 2px"><span><strong>{{o.t}}</strong><sc-if value="{{o.rec}}" hint-placeholder-val="{{ false }}"> <span class="st ok">Recommended</span></sc-if><div class="muted">{{o.d}}</div></span></label></sc-for>
+          <sc-if value="{{delDanger}}" hint-placeholder-val="{{ false }}"><div class="notice notice-error"><p>Permanent deletion cannot be undone on destination stores. Orders keep the product name, but links, reviews and the product page are lost.</p></div></sc-if>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Stock &amp; conflicts</h2></div></div>
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 14px">
+          <div class="field"><label for="inv">Stock model</label><select id="inv"><option>Shared stock: each sale or refund is sent as a + / − change</option><option>Source is authoritative: copy the source quantity</option><option>Independent stock on each store</option></select><span class="help">Shared stock stops two simultaneous sales from overwriting each other. Applies only to products with “Manage stock” enabled. Stock status and backorder settings follow field ownership. A nightly check fixes any drift.</span></div>
+          <div class="field"><label for="cp">Conflict rule (default)</label><select id="cp"><option>Source store wins; ask if the source change is older</option><option>Master store wins (Northwind Main)</option><option>Latest change wins</option><option>Always ask</option></select></div>
+          <div class="field"><label for="cw">Treat changes as conflicting when they are within</label><select id="cw"><option>30 seconds</option><option>2 minutes</option><option>Until the previous change is confirmed</option></select></div>
+          <div class="field"><label for="cur">Prices between stores with different currencies</label><select id="cur"><option>Don’t sync prices to stores with a different store currency</option><option>Use a fixed price rule per store (e.g. × 1.08, round to .99)</option></select><span class="help">Product Sync does not convert currencies automatically.</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{dirty}}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #fff; border-top: 1px solid #dcdcde; box-shadow: 0 -2px 6px rgba(0,0,0,.06); padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center" role="region" aria-label="Unsaved changes">
+    <strong>Unsaved changes</strong><span class="muted">Saving creates rule set version 15</span><span class="spacer"></span>
+    <button type="button" class="components-button is-tertiary" onClick="{{discard}}">Discard</button><button type="button" class="components-button is-secondary">Preview impact</button><button type="button" class="components-button is-primary" onClick="{{discard}}">Save rules</button>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { types: { simple: true, variable: true, grouped: true, external: false },
+      fields: { name: true, slug: false, status: true, desc: true, short: true, sku: true, gtin: true, price: true, sale: false, tax: true, stock: true, stockStatus: true, backorders: true, dims: true, shipping: true, images: true, cats: true, tags: true, brand: true, attrs: true, vars: true, upsell: false, downloads: false, purchaseNote: false, meta: false },
+      rules: { r1: true, r2: true, r3: true, r4: true, r5: true, r6: false }, route: {}, del: 'draft', builder: true, dirty: false, warn: '' };
+  }
+  renderVals() {
+    const self = this; const st = this.state;
+    const TD = [['simple', 'Simple', 'simple', 'Including virtual and downloadable products', false], ['variable', 'Variable', 'variable', 'Parent and all variations', false], ['grouped', 'Grouped', 'grouped', 'Child products linked by global ID. Children must sync too.', false], ['external', 'External / Affiliate', 'external', 'Product URL and button text', false], ['sub', 'Subscriptions', 'subscription', 'Not supported in v1. Needs an adapter (extension point).', true], ['bundle', 'Product Bundles', 'bundle', 'Not supported in v1', true], ['composite', 'Composite Products', 'composite', 'Not supported in v1', true], ['booking', 'Bookings', 'booking', 'Not supported in v1', true]];
+    const types = TD.map((t) => { const on = !t[4] && !!st.types[t[0]]; return { name: t[1], slug: t[2], note: t[3], locked: t[4], op: t[4] ? '0.6' : '1', on: on ? 'true' : 'false', tcls: on ? 'on' : '', flip: () => { if (t[4]) return; const x = Object.assign({}, self.state.types); x[t[0]] = !x[t[0]]; self.setState({ types: x, dirty: true }); } }; });
+    const FD = [
+      ['name', 'Product name', 'name', 'Source store', 'over', ''],
+      ['slug', 'Slug', 'slug', 'Set on create only', 'allow', 'Off: each store keeps its own URL slug after creation, which protects SEO.'],
+      ['status', 'Status & catalog visibility', 'status, catalog_visibility, featured', 'Source store', 'allow', ''],
+      ['desc', 'Description', 'description', 'Source store', 'allow', 'Northwind EU translates descriptions, so local edits are kept and marked “Modified”.'],
+      ['short', 'Short description', 'short_description', 'Source store', 'allow', ''],
+      ['sku', 'SKU', 'sku', 'Source store', 'lock', 'Fallback match key. Uniqueness is checked on each store.'],
+      ['gtin', 'GTIN, UPC, EAN or ISBN', 'global_unique_id', 'Source store', 'lock', 'Must be unique on each store.'],
+      ['price', 'Regular price', 'regular_price', 'Master store: Northwind Main', 'lock', 'Not sent to stores with a different currency unless a price rule exists.'],
+      ['sale', 'Sale price & schedule', 'sale_price, date_on_sale_from/to', 'Source store', 'allow', 'Off: each store runs its own promotions.'],
+      ['tax', 'Tax status & tax class', 'tax_status, tax_class', 'Source store', 'over', 'Tax class is matched by slug. See Mapping.'],
+      ['stock', 'Stock quantity', 'manage_stock, stock_quantity', 'Stock model', 'lock', 'See Stock & conflicts.'],
+      ['stockStatus', 'Stock status & low-stock amount', 'stock_status, low_stock_amount', 'Source store', 'over', 'When stock is managed, WooCommerce works out the stock status from the quantity.'],
+      ['backorders', 'Backorders & sold individually', 'backorders, sold_individually', 'Source store', 'over', ''],
+      ['dims', 'Weight & dimensions', 'weight, length, width, height', 'Source store', 'allow', 'Values are copied as entered. Stores must use the same weight and dimension units.'],
+      ['shipping', 'Shipping class', 'shipping_class_id', 'Mapped per store', 'allow', ''],
+      ['images', 'Product image & gallery', 'image_id, gallery_image_ids', 'Source store', 'over', 'Copied into each store’s Media Library with alt text. Duplicates are detected by checksum.'],
+      ['cats', 'Categories', 'product_cat', 'Mapped per store', 'allow', ''],
+      ['tags', 'Tags', 'product_tag', 'Source store', 'allow', ''],
+      ['brand', 'Brand', 'product_brand', 'Source store', 'allow', ''],
+      ['attrs', 'Attributes & default attributes', 'attributes, default_attributes', 'Mapped per store', 'over', ''],
+      ['vars', 'Variations', 'children', 'Source store', 'over', 'Each variation syncs its own price, stock, SKU, image, description and dimensions.'],
+      ['upsell', 'Upsells & cross-sells', 'upsell_ids, cross_sell_ids', 'Source store', 'allow', 'Linked by global ID. Only products that exist on the destination are linked.'],
+      ['downloads', 'Downloadable files', 'downloads', 'Source store', 'allow', 'Off by default. File URLs would point at the source store, so check file permissions before enabling.'],
+      ['purchaseNote', 'Purchase note & menu order', 'purchase_note, menu_order', 'Source store', 'allow', ''],
+      ['meta', 'Custom fields (allow-list)', 'meta_data', 'Source store', 'allow', 'Only listed meta keys. Keys starting with _svmp, _edit and _wp, and secrets, are always excluded.']
+    ];
+    const lab = { over: ['Overwritten by source', 'pend'], lock: ['Locked', 'fail'], allow: ['Allowed · marked Modified', 'mod'] };
+    const fields = FD.map((f) => { const on = !!st.fields[f[0]]; return { name: f[1], key: f[2], owner: f[3], note: f[5], local: on ? lab[f[4]][0] : 'Not synced', lcls: on ? lab[f[4]][1] : 'excl', on: on ? 'true' : 'false', off: !on, tcls: on ? 'on' : '', flip: () => { const x = Object.assign({}, self.state.fields); x[f[0]] = !x[f[0]]; self.setState({ fields: x, dirty: true, warn: x[f[0]] ? f[1] : '' }); } }; });
+    const RD = [['r1', 'Never sync internal products', 'All stores', 'category is any of “Internal use”, “Staff only”', 'Don’t sync', 42], ['r2', 'Skip test SKUs', 'All stores', 'SKU matches TEST-* or TMP-*', 'Don’t sync', 18], ['r3', 'No retail-only SKUs to wholesale', 'Summit Wholesale', 'tag is “retail-only”', 'Don’t sync', 211], ['r4', 'Wholesale gets B2B categories only', 'Summit Wholesale', 'category is none of “B2B”, “Bulk packs”', 'Don’t sync', 2894], ['r5', 'Local pricing on Northwind EU', 'Northwind EU', 'any product', 'Don’t sync fields: regular price, sale price', 615], ['r6', 'Keep gift cards as drafts', 'All stores', 'product tag is “gift-card”', 'Sync, but keep as Draft', 6]];
+    const rules = RD.map((r) => { const on = !!st.rules[r[0]]; return { name: r[1], scope: r[2], cond: r[3], act: r[4], n: r[5].toLocaleString('en-US'), on: on ? 'true' : 'false', tcls: on ? 'on' : '', op: on ? '1' : '0.6', flip: () => { const x = Object.assign({}, self.state.rules); x[r[0]] = !x[r[0]]; self.setState({ rules: x, dirty: true }); } }; });
+    const names = ['Northwind Main', 'Northwind EU', 'Trailhead Gear', 'Alpine Outlet', 'Coastline Supply', 'Summit Wholesale'];
+    const senders = [0, 1, 2, 4];
+    const routing = names.map((n, i) => ({ name: n + (senders.indexOf(i) < 0 ? ' (receives only)' : ''), cells: names.map((m, j) => { const key = i + '-' + j; const def = senders.indexOf(i) >= 0 && i !== j && !(i === 4 && j === 5); const on = st.route[key] === undefined ? def : st.route[key]; return { self: i === j, can: i !== j && senders.indexOf(i) >= 0, on: on, label: 'Send from ' + n + ' to ' + m, flip: () => { const x = Object.assign({}, self.state.route); x[key] = !on; self.setState({ route: x, dirty: true }); } }; }) }));
+    const DO = [['keep', 'Do nothing', 'Copies stay published and become normal, unlinked products.', false], ['draft', 'Move copies to Trash when the source is trashed; restore them when it is restored', 'Reversible. Copies are permanently deleted only after the source is permanently deleted and they have been in Trash for 30 days.', true], ['approve', 'Ask for approval', 'Each deletion waits in the queue as “Awaiting approval”.', false], ['delete', 'Mirror the source exactly, including permanent deletion', 'Copies are deleted permanently on every store.', false]];
+    return {
+      types: types, fields: fields, fieldsOn: fields.filter((f) => f.on === 'true').length, fieldsTotal: fields.length, warnField: st.warn,
+      rules: rules, builder: st.builder, toggleBuilder: () => self.setState({ builder: !self.state.builder }),
+      siteNames: names, routing: routing,
+      delOpts: DO.map((o) => ({ t: o[1], d: o[2], rec: o[3], on: st.del === o[0], border: st.del === o[0] ? '#2271b1' : '#dcdcde', bg: st.del === o[0] ? '#f0f6fc' : '#fff', pick: () => self.setState({ del: o[0], dirty: true }) })),
+      delDanger: st.del === 'delete', dirty: st.dirty, discard: () => self.setState({ dirty: false, warn: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

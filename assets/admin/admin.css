@@ -1,0 +1,195 @@
+/**
+ * Product Sync admin styles (ui-specification §8). Status is never colour-only:
+ * every pill and bar also carries its text or an accessible label.
+ */
+.svmp-wrap { margin: 0 20px 0 0; }
+.svmp-header { display: flex; align-items: center; gap: 10px; padding: 14px 0 4px; flex-wrap: wrap; }
+.svmp-brand { font-size: 18px; font-weight: 600; }
+.svmp-site-id { font-size: 11px; color: #646970; }
+.svmp-version { color: #646970; font-size: 12px; margin-left: auto; }
+
+.svmp-nav { display: flex; gap: 4px; border-bottom: 1px solid #c3c4c7; margin: 6px 0 16px; overflow-x: auto; }
+.svmp-nav__tab { padding: 10px 12px; text-decoration: none; color: #1d2327; border-bottom: 3px solid transparent; white-space: nowrap; }
+.svmp-nav__tab:hover { color: var( --wp-admin-theme-color, #2271b1 ); }
+.svmp-nav__tab.is-active { border-bottom-color: var( --wp-admin-theme-color, #2271b1 ); font-weight: 600; }
+.svmp-nav__badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 9px; font-size: 11px; line-height: 18px; background: #dcdcde; color: #1d2327; }
+.svmp-nav__badge.is-bad { background: #d63638; color: #fff; }
+.svmp-nav__badge.is-warn { background: #dba617; color: #1d2327; }
+
+.svmp-page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.svmp-h1 { font-size: 23px; font-weight: 400; margin: 0 0 4px; }
+.svmp-desc { margin: 0; color: #646970; max-width: 60em; }
+.svmp-updated { color: #646970; font-size: 12px; margin-top: 10px; }
+.svmp-error-text { color: #d63638; }
+.svmp-muted { color: #646970; }
+.svmp-code { font-size: 11px; }
+.svmp-empty { color: #646970; padding: 16px !important; }
+.svmp-spinner { float: none; margin: 4px; }
+
+.svmp-kpis { display: grid; grid-template-columns: repeat( auto-fill, minmax( 170px, 1fr ) ); gap: 10px; margin: 12px 0 16px; }
+.svmp-kpi { display: flex; flex-direction: column; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 12px 14px; text-decoration: none; color: inherit; }
+a.svmp-kpi:hover { border-color: var( --wp-admin-theme-color, #2271b1 ); }
+.svmp-kpi__value { font-size: 22px; font-weight: 600; line-height: 1.2; }
+.svmp-kpi__value.is-warn { color: #996800; }
+.svmp-kpi__value.is-bad { color: #d63638; }
+.svmp-kpi__label { color: #1d2327; margin-top: 2px; }
+.svmp-kpi__sub { color: #646970; font-size: 12px; margin-top: 2px; }
+
+.svmp-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 14px 16px; margin: 0 0 16px; }
+.svmp-card__title { font-size: 14px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.svmp-card__meta { font-weight: 400; color: #646970; font-size: 12px; }
+.svmp-grid-21 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+.svmp-cards { display: grid; grid-template-columns: repeat( auto-fill, minmax( 320px, 1fr ) ); gap: 16px; }
+@media ( max-width: 960px ) { .svmp-grid-21 { grid-template-columns: 1fr; } }
+
+.svmp-pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; line-height: 18px; border: 1px solid transparent; white-space: nowrap; }
+.svmp-pill--good { background: #edfaef; color: #005c12; border-color: #68de7c; }
+.svmp-pill--warn { background: #fcf9e8; color: #6e5100; border-color: #f0c33c; }
+.svmp-pill--bad { background: #fcf0f1; color: #8a2424; border-color: #ffabaf; }
+.svmp-pill--info { background: #f0f6fc; color: #0a4b78; border-color: #72aee6; }
+.svmp-pill--muted { background: #f0f0f1; color: #50575e; border-color: #c3c4c7; }
+
+.svmp-table { margin-top: 8px; }
+.svmp-table td, .svmp-table th { vertical-align: middle; }
+.svmp-table .num { text-align: right; width: 70px; }
+.svmp-actions { text-align: right; white-space: nowrap; }
+.svmp-row-actions { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.svmp-danger { color: #d63638; border-color: #d63638; }
+.svmp-views { margin: 0 0 4px; float: none; }
+.svmp-pager { margin-top: 10px; }
+
+.svmp-feed { margin: 0; max-height: 420px; overflow-y: auto; }
+.svmp-feed__item { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid #f0f0f1; margin: 0; }
+.svmp-feed__text { flex: 1; min-width: 0; }
+.svmp-feed__time { color: #646970; font-size: 11px; white-space: nowrap; }
+
+.svmp-bars { display: flex; align-items: flex-end; gap: 2px; height: 160px; padding: 4px 0; }
+.svmp-bars__col { flex: 1; display: flex; flex-direction: column-reverse; height: 100%; min-width: 3px; }
+.svmp-bars__seg { width: 100%; }
+.svmp-bars__seg.is-good { background: #00a32a; }
+.svmp-bars__seg.is-warn { background: #dba617; }
+.svmp-bars__seg.is-bad { background: #d63638; }
+.svmp-bars__seg.is-quiet { height: 2px; background: #dcdcde; }
+
+.svmp-strip { display: inline-flex; gap: 1px; align-items: center; }
+.svmp-strip__bar { width: 6px; height: 16px; border-radius: 1px; }
+.svmp-strip__bar.is-ok { background: #00a32a; }
+.svmp-strip__bar.is-degraded { background: #dba617; }
+.svmp-strip__bar.is-failing { background: #d63638; }
+.svmp-strip__bar.is-quiet { background: #dcdcde; height: 8px; }
+
+.svmp-grant { position: fixed; inset: 0; z-index: 100000; max-width: none; margin: 0; padding: 16px; background: rgba( 0, 0, 0, 0.35 ); display: flex; align-items: center; justify-content: center; }
+.svmp-grant__card { background: #fff; border: 1px solid #c3c4c7; box-shadow: 0 10px 30px rgba( 0, 0, 0, 0.25 ); width: min( 720px, 100% ); max-height: calc( 100vh - 32px ); display: flex; flex-direction: column; overflow: hidden; }
+.svmp-grant__card form { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.svmp-grant__head { padding: 16px 24px; border-bottom: 1px solid #c3c4c7; }
+.svmp-grant__head h1 { margin: 0; font-size: 16px; font-weight: 600; }
+.svmp-grant__body { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; overflow: auto; min-height: 0; }
+.svmp-grant__foot { margin: 0; padding: 12px 24px 20px; border-top: 1px solid #c3c4c7; display: flex; justify-content: flex-end; }
+.svmp-grant__steps { list-style: none; display: grid; grid-template-columns: repeat( 4, minmax( 0, 1fr ) ); gap: 8px; margin: 0; padding: 0; }
+.svmp-grant__steps li { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #1d2327; }
+.svmp-grant__steps li span { display: block; height: 4px; border-radius: 2px; background: #dcdcde; }
+.svmp-grant__steps li.is-done span, .svmp-grant__steps li.is-current span { background: var( --wp-admin-theme-color, #2271b1 ); }
+.svmp-grant__steps li.is-current { font-weight: 600; }
+.svmp-grant__note { margin: 0; color: #646970; }
+
+.svmp-connect-progress { display: flex; flex-direction: column; gap: 8px; }
+.svmp-connect-progress__label { margin: 0; font-weight: 600; }
+.svmp-connect-progress__hint { margin: 0; color: #646970; }
+.svmp-connect-progress .svmp-hero-bar { width: 100%; }
+.svmp-connect-stages { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; color: #646970; font-size: 12px; }
+.svmp-connect-stages li.is-done { color: #007017; }
+.svmp-connect-stages li.is-current { color: #1d2327; font-weight: 600; }
+.svmp-connect-stages li.is-failed { color: #8a2424; font-weight: 600; }
+
+.svmp-progress { position: relative; display: inline-block; width: 160px; height: 18px; background: #f0f0f1; border-radius: 9px; overflow: hidden; vertical-align: middle; }
+.svmp-progress__bar { position: absolute; inset: 0 auto 0 0; background: var( --wp-admin-theme-color, #2271b1 ); }
+.svmp-progress__text { position: relative; display: block; text-align: center; font-size: 11px; line-height: 18px; color: #1d2327; mix-blend-mode: normal; }
+
+.svmp-site-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.svmp-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0 0 10px; }
+.svmp-facts dt { color: #646970; }
+.svmp-facts dd { margin: 0; }
+.svmp-notice.notice { margin: 0 0 12px; }
+
+.svmp-form-grid { display: grid; grid-template-columns: repeat( auto-fit, minmax( 240px, 320px ) ); gap: 14px; margin-bottom: 12px; }
+.svmp-field { display: flex; flex-direction: column; gap: 4px; }
+.svmp-field__label { font-weight: 600; }
+.svmp-field__help { font-size: 12px; }
+.svmp-incoming { border: 1px solid #c3c4c7; border-radius: 4px; padding: 10px 12px; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.svmp-incoming legend { font-weight: 600; padding: 0 4px; }
+.svmp-check { white-space: nowrap; }
+.svmp-json { width: 100%; font-family: Consolas, Monaco, monospace; font-size: 12px; }
+
+/* ------------------------------------------------- setup & pairing (S29/S30/S27) */
+.svmp-steps { margin: 10px 0 10px 20px; }
+.svmp-steps li { margin-bottom: 8px; }
+.svmp-copyrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.svmp-copyrow__label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: #646970; margin-bottom: 2px; }
+.svmp-bigcode { display: inline-block; font-size: 18px; letter-spacing: 1.5px; padding: 8px 12px; background: #f0f6fc; border: 1px solid #c5d9ed; border-radius: 4px; user-select: all; }
+.svmp-keyline { display: inline-block; font-size: 12px; padding: 6px 10px; background: #f6f7f7; border: 1px solid #dcdcde; border-radius: 4px; word-break: break-all; user-select: all; max-width: 100%; }
+.svmp-wait { display: flex; align-items: center; gap: 6px; color: #646970; }
+.svmp-spinner-inline { float: none; margin: 0; }
+.svmp-ok-text { color: #00701a; font-weight: 600; }
+.svmp-mono { font-family: Consolas, Monaco, monospace; }
+
+/* ------------------------------------------------- connection wizard (S35) */
+.svmp-urlform { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.svmp-urlform__input { flex: 1 1 320px; max-width: 460px; font-size: 14px; padding: 6px 10px; }
+.svmp-wizard-steps { list-style: none; margin: 12px 0; padding: 0; }
+.svmp-wizard-step { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #f0f0f1; }
+.svmp-wizard-step:last-child { border-bottom: 0; }
+.svmp-wizard-step__mark { flex: 0 0 24px; height: 24px; border-radius: 50%; background: #f0f0f1; color: #646970; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+.svmp-wizard-step.is-done .svmp-wizard-step__mark { background: #00701a; color: #fff; }
+.svmp-wizard-step.is-doing .svmp-wizard-step__mark { background: #2271b1; color: #fff; }
+.svmp-wizard-step.is-error .svmp-wizard-step__mark { background: #d63638; color: #fff; }
+.svmp-wizard-step.is-todo { opacity: 0.55; }
+.svmp-wizard-step__label { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.svmp-wizard-step__detail { display: block; color: #646970; margin-top: 2px; }
+.svmp-wizard-step.is-error .svmp-wizard-step__detail { color: #d63638; }
+.svmp-conn-list { display: grid; grid-template-columns: repeat( auto-fit, minmax( 320px, 480px ) ); gap: 14px; }
+.svmp-conn-row__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.svmp-conn-empty { max-width: 520px; }
+.svmp-confirm-name input { width: 100%; max-width: 320px; margin-bottom: 8px; }
+
+/* ------------------------------------------------- sync products (S23) */
+.svmp-sync-card { max-width: 760px; }
+.svmp-sync-row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.svmp-sync-pick { display: flex; flex-direction: column; gap: 4px; flex: 1 1 240px; }
+.svmp-sync-pick__label { font-weight: 600; }
+.svmp-sync-pick select { width: 100%; max-width: none; min-height: 36px; }
+.svmp-sync-arrow { font-size: 22px; line-height: 36px; color: #646970; padding: 0 2px; }
+.svmp-sync-option { display: flex; align-items: center; gap: 4px; margin-bottom: 16px; }
+.svmp-sync-route { font-size: 15px; margin: 0 0 10px; }
+.svmp-sync-facts { margin: 0 0 12px 18px; list-style: disc; }
+.svmp-sync-facts li { margin-bottom: 6px; }
+
+/* Dialog */
+.svmp-modal-backdrop { position: fixed; inset: 0; background: rgba( 0, 0, 0, 0.45 ); z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; animation: svmp-fade 0.15s ease-out; }
+.svmp-modal { background: #fff; border-radius: 6px; box-shadow: 0 10px 40px rgba( 0, 0, 0, 0.3 ); width: 100%; max-width: 520px; padding: 22px 24px; animation: svmp-rise 0.18s ease-out; }
+.svmp-modal__title { margin: 0 0 12px; font-size: 18px; }
+.svmp-modal__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+@keyframes svmp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes svmp-rise { from { transform: translateY( 8px ); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Live progress */
+.svmp-hero { max-width: 760px; }
+.svmp-hero__route { font-size: 15px; margin: 0 0 4px; }
+.svmp-hero__status { font-size: 16px; margin: 0 0 12px; color: #1d2327; }
+.svmp-hero.is-done .svmp-hero__status { color: #00701a; font-weight: 600; }
+.svmp-hero-bar { height: 16px; border-radius: 8px; background: #f0f0f1; overflow: hidden; }
+.svmp-hero-bar__fill { height: 100%; width: 0; background: #2271b1; border-radius: 8px; transition: width 0.6s ease; }
+.svmp-hero.is-active .svmp-hero-bar__fill, .svmp-connect-progress.is-active .svmp-hero-bar__fill { background-image: linear-gradient( 45deg, rgba( 255, 255, 255, 0.18 ) 25%, transparent 25%, transparent 50%, rgba( 255, 255, 255, 0.18 ) 50%, rgba( 255, 255, 255, 0.18 ) 75%, transparent 75%, transparent ); background-size: 24px 24px; animation: svmp-stripes 1s linear infinite; }
+.svmp-hero.is-done .svmp-hero-bar__fill, .svmp-connect-progress.is-done .svmp-hero-bar__fill { background: #00a32a; }
+.svmp-hero__counts { margin: 10px 0 12px; color: #50575e; }
+@keyframes svmp-stripes { from { background-position: 0 0; } to { background-position: 24px 0; } }
+@media ( prefers-reduced-motion: reduce ) {
+	.svmp-hero-bar__fill { transition: none; }
+	.svmp-hero.is-active .svmp-hero-bar__fill, .svmp-connect-progress.is-active .svmp-hero-bar__fill, .svmp-modal, .svmp-modal-backdrop { animation: none; }
+}
+.svmp-details { margin-top: 16px; }
+.svmp-details > summary { cursor: pointer; color: #646970; margin-bottom: 10px; }
+
+/* Overview */
+.svmp-next-step { border-left: 4px solid #2271b1; }
+.svmp-next-step__title { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.svmp-chart-empty { padding: 28px 0; text-align: center; }

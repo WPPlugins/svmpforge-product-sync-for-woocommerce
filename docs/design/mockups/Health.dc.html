@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Destination health</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Health</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b></span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html" class="active" aria-current="page">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="head"><div><h2 class="wp-heading-inline">Destination health</h2><span class="sample">Sample data</span><p class="desc">How each store is responding, how much it can take right now, and what is waiting for it. <span class="live"><i></i>Updated 4 s ago from the server</span></p></div>
+      <div class="row"><select class="wp-input" aria-label="Time window" style="min-height: 36px"><option>Last 15 minutes</option><option>Last hour</option><option>Last 24 hours</option></select></div></div>
+
+    <div class="tbl-wrap">
+      <table class="widefat">
+        <thead><tr><th scope="col">Store</th><th scope="col">Connection</th><th scope="col">Response time p50 / p95</th><th scope="col">Errors</th><th scope="col">Capacity now</th><th scope="col">Store load</th><th scope="col">Backlog: live / bulk / reconcile</th><th scope="col">Last success</th><th scope="col">Latency, last 15 min</th></tr></thead>
+        <tbody><sc-for list="{{sites}}" as="s" hint-placeholder-count="7"><tr class="{{s.rowCls}}">
+          <td class="column-primary"><strong><a href="#" onClick="{{s.pick}}">{{s.name}}</a></strong><div class="muted">{{s.runner}}</div></td>
+          <td><span class="st {{s.cls}}">{{s.state}}</span><div class="muted" style="font-size: 12px; margin-top: 3px">{{s.contact}}</div></td>
+          <td>{{s.lat}}</td><td style="color: {{s.errColor}}">{{s.err}}</td>
+          <td>{{s.cap}}<div class="prog" style="margin-top: 4px; width: 90px"><span style="width: {{s.capW}}%; background: {{s.capBar}}"></span></div></td>
+          <td>{{s.load}}</td><td>{{s.backlog}}</td><td style="white-space: nowrap">{{s.last}}</td>
+          <td><div class="health" style="width: 120px" role="img" aria-label="{{s.sparkAria}}"><sc-for list="{{s.spark}}" as="b" hint-placeholder-count="15"><span style="height: {{b.h}}%; background: {{b.c}}"></span></sc-for></div></td>
+        </tr></sc-for></tbody>
+      </table>
+    </div>
+
+    <section class="card">
+      <div class="card-h"><div><h2>{{d.name}}: details</h2><p>Why the hub is sending at this speed</p></div><span class="st {{d.cls}}">{{d.state}}</span></div>
+      <div class="card-b grid g-2">
+        <dl class="kv"><dt>Circuit</dt><dd>{{d.circuit}}</dd><dt>Batch · parallel</dt><dd>{{d.cap}} (limits: {{d.max}})</dd><dt>Latest speed change</dt><dd>{{d.change}}</dd><dt>Load hints from the store</dt><dd>{{d.hint}}</dd><dt>Background runner on the store</dt><dd>{{d.runner}}</dd><dt>Clock difference</dt><dd>{{d.clock}}</dd></dl>
+        <div><div class="notice {{d.noteCls}}"><p><strong>What to do:</strong> {{d.todo}}</p></div>
+          <div class="row" style="margin-top: 10px"><button type="button" class="components-button is-secondary is-small">Run connection test</button><a class="components-button is-tertiary is-small" href="Performance.dc.html">Change limits</a><a class="components-button is-tertiary is-small" href="Failures.dc.html">View failures</a></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 'gp' }; }
+  rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const spark = (seed, base, spike, color) => { const g = this.rng(seed); const a = []; for (let i = 0; i < 15; i++) { let v = base + g() * 20; if (spike && i >= 9) v = Math.min(100, v + 50); a.push({ h: Math.round(v), c: spike && i >= 9 ? color : '#72aee6' }); } return a; };
+    const S = [
+      { id: 'nm', name: 'Northwind Main', runner: 'Server cron', cls: 'ok', state: 'Healthy', contact: 'Heartbeat 12 s ago', lat: '0.4 s / 1.2 s', err: '0.1%', errColor: '#1d2327', cap: '50 · 4 of 50 · 4', capW: 100, capBar: '#00a32a', load: 'memory 41% · queue 3', backlog: '6 / 0 / 0', last: '2 s ago', spark: spark(1, 20, false), circuit: 'Closed', max: '50 · 4', change: 'None in 24 h', hint: 'q=3; t=380 ms; m=41%', clock: '0.3 s', todo: 'Nothing. The store is healthy.', noteCls: 'notice-success' },
+      { id: 'eu', name: 'Northwind EU', runner: 'Server cron', cls: 'ok', state: 'Healthy', contact: 'Heartbeat 8 s ago', lat: '0.6 s / 1.9 s', err: '0.3%', errColor: '#1d2327', cap: '25 · 2 of 25 · 2', capW: 100, capBar: '#00a32a', load: 'memory 52% · queue 9', backlog: '4 / 3,050 / 0', last: '5 s ago', spark: spark(2, 25, false), circuit: 'Closed', max: '25 · 2', change: 'None in 24 h', hint: 'q=9; t=610 ms; m=52%', clock: '0.1 s', todo: 'Nothing. The “Apply rules” job is running at full speed.', noteCls: 'notice-success' },
+      { id: 'gp', name: 'Granite Peak Supply', runner: 'WP-Cron only', cls: 'pend', state: 'Slowed down', contact: 'Probe OK 20 s ago', lat: '1.9 s / 8.7 s', err: '2.4% (503 ×3)', errColor: '#b32d2e', cap: '10 · 1 of 25 · 3', capW: 22, capBar: '#dba617', load: 'memory 88% · queue 41', backlog: '2 / 80,500 / 0', last: '9 s ago', spark: spark(3, 30, true, '#dba617'), circuit: 'Closed (2 of 5 failures)', max: '25 · 3', change: '11:20: batch 25 → 10, parallel 3 → 1 (503 and memory 88%)', hint: 'q=41; t=1,900 ms; m=88%', clock: '0.6 s', todo: 'The hub has slowed down to protect this store. If it stays slow, raise its PHP memory_limit (currently 256M) or set a quiet-hours window for bulk jobs. Speed recovers on its own after 5 healthy batches.', noteCls: 'notice-warning' },
+      { id: 'pc', name: 'Pinecrest Outdoor', runner: 'Server cron', cls: 'ok', state: 'Healthy', contact: 'Heartbeat 5 s ago', lat: '0.3 s / 0.9 s', err: '0.0%', errColor: '#1d2327', cap: '50 · 3 of 50 · 4', capW: 80, capBar: '#00a32a', load: 'memory 47% · queue 12', backlog: '1 / 49,500 / 0', last: '1 s ago', spark: spark(4, 18, false), circuit: 'Closed', max: '50 · 4', change: 'One slot kept free for live changes', hint: 'q=12; t=310 ms; m=47%', clock: '0.2 s', todo: 'Nothing. Bulk is using 3 slots, and 1 is reserved for live changes.', noteCls: 'notice-success' },
+      { id: 'al', name: 'Alpine Outlet', runner: 'Unknown', cls: 'fail', state: 'Offline', contact: 'No contact for 18 min · probe failed', lat: '-', err: '100% (503)', errColor: '#b32d2e', cap: 'Paused', capW: 0, capBar: '#d63638', load: '-', backlog: '142 / 2,710 / 0', last: '34 min ago', spark: spark(5, 20, true, '#d63638'), circuit: 'Open since 14:14 · probe every 2 min', max: '10 · 1', change: '14:14: circuit opened after 5 failures', hint: 'none (unreachable)', clock: '-', todo: 'Nothing is lost. 2,852 items are held and will be sent in order when the store responds. Check the store’s hosting or maintenance mode.', noteCls: 'notice-error' },
+      { id: 'co', name: 'Coastline Supply', runner: 'Server cron', cls: 'dead', state: 'Blocked: key revoked', contact: 'Heartbeat 21 s ago', lat: '0.2 s / 0.5 s', err: '100% signed (401)', errColor: '#b32d2e', cap: 'Blocked', capW: 0, capBar: '#d63638', load: 'memory 30%', backlog: '87 / 2,908 / 0', last: '5 h ago', spark: spark(6, 15, false), circuit: 'Held (permanent error)', max: '25 · 2', change: '09:12: all deliveries held (E2003)', hint: 'q=0; m=30%', clock: '0.2 s', todo: 'Reconnect the store (Websites → Reconnect). Held items then replay automatically.', noteCls: 'notice-error' },
+      { id: 'su', name: 'Summit Wholesale', runner: 'Server cron', cls: 'paus', state: 'Paused by admin', contact: 'Heartbeat 40 s ago', lat: '0.5 s / 1.4 s', err: '0.0%', errColor: '#1d2327', cap: 'Paused', capW: 0, capBar: '#a7aaad', load: 'memory 35%', backlog: '26 / 0 / 0', last: '2 h ago', spark: spark(7, 20, false), circuit: 'Closed', max: '25 · 2', change: '12:02: paused by Dana Reyes', hint: 'q=0; m=35%', clock: '0.2 s', todo: 'Resume the store when maintenance is done. 26 changes are waiting.', noteCls: 'notice-info' }
+    ];
+    const sites = S.map((s) => Object.assign({}, s, { rowCls: s.id === st.sel ? 'sel' : '', sparkAria: s.name + ' latency trend', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ sel: s.id }); } }));
+    return { sites: sites, d: S.filter((s) => s.id === st.sel)[0] };
+  }
+}
+</script>
+</body>
+</html>

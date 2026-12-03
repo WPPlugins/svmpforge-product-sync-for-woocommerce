@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Products list with sync column</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Trailhead Gear</a>
+  <a href="#">+ New</a>
+  <a href="#"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #00a32a"></span>Product Sync: connected</a>
+  <span class="ab-right"><a href="#">Howdy, Sam Okafor</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4"></path></svg>Posts</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg>Media</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h6l3 3v11H6z"></path></svg>Pages</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce<span class="awaiting">2</span></a></li>
+  <li class="open"><a href="Products.dc.html" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a>
+    <ul class="sub"><li><a href="Products.dc.html" class="current" aria-current="page">All Products</a></li><li><a href="ProductEdit.dc.html">Add New Product</a></li><li><a href="#">Brands</a></li><li><a href="#">Categories</a></li><li><a href="#">Tags</a></li><li><a href="#">Attributes</a></li><li><a href="#">Reviews</a></li></ul>
+  </li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-6M18 16H2"></path></svg>Analytics</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8v4h3l6 4V4L6 8z"></path></svg>Marketing</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16l8-8 2 2-8 8H4zM12 4l4 4"></path></svg>Appearance</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="7" r="3"></circle><path d="M4 17a6 6 0 0 1 12 0"></path></svg>Users</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3a4 4 0 0 0-4 5L3 14l3 3 6-6a4 4 0 0 0 5-4l-2 2-3-3z"></path></svg>Tools</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <div class="wrap">
+    <div class="screen-meta-links"><button type="button">Screen Options ▾</button><button type="button">Help ▾</button></div>
+    <div><h1 class="wp-heading-inline">Products</h1><a class="page-title-action" href="ProductEdit.dc.html">Add New Product</a><a class="page-title-action" href="#">Import</a><a class="page-title-action" href="#">Export</a><span class="sample">Sample data · Trailhead Gear (store)</span></div>
+
+    <sc-if value="{{notice}}" hint-placeholder-val="{{ true }}">
+      <div class="notice notice-warning"><p><strong>Product Sync:</strong> 2 products on this store need attention. <a href="#">View in Product Sync</a>. Products received from other stores are marked “Received” and can only be edited where the network rules allow it.</p><div class="acts"><button type="button" class="components-button is-small is-tertiary" onClick="{{dismiss}}" aria-label="Dismiss this notice">Dismiss</button></div></div>
+    </sc-if>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div class="notice notice-success"><p>{{done}}</p></div></sc-if>
+
+    <ul class="subsubsub"><li><a href="#" class="current">All <span class="count">(6,050)</span></a></li><li><a href="#">Published <span class="count">(5,872)</span></a></li><li><a href="#">Drafts <span class="count">(178)</span></a></li><li><a href="#">Sorting</a></li></ul>
+
+    <div class="tablenav">
+      <label class="sr" for="bulk">Select bulk action</label>
+      <select id="bulk" class="wp-input" onChange="{{pickBulk}}"><option value="">Bulk actions</option><option>Edit</option><option>Move to Trash</option><option disabled>──────────</option><option value="resync">Product Sync: Resync now</option><option value="exclude">Product Sync: Don’t sync</option><option value="include">Product Sync: Sync again</option></select>
+      <button type="button" class="button" onClick="{{applyBulk}}">Apply</button>
+      <select class="wp-input" aria-label="Filter by category"><option>Select a category</option><option>Apparel</option><option>Packs</option></select>
+      <select class="wp-input" aria-label="Filter by product type"><option>Filter by product type</option><option>Simple product</option><option>Variable product</option><option>Grouped product</option><option>External/Affiliate product</option></select>
+      <select class="wp-input" aria-label="Filter by stock status"><option>Filter by stock status</option><option>In stock</option><option>Out of stock</option><option>On backorder</option></select>
+      <select class="wp-input" aria-label="Filter by sync status" onChange="{{pickSync}}"><option value="all">All sync statuses</option><option value="src">Primary on this store</option><option value="cpy">Received from other stores</option><option value="mod">Modified copies</option><option value="issue">Sync problems</option><option value="excl">Not synced (excluded)</option></select>
+      <button type="button" class="button">Filter</button>
+      <div class="tablenav-pages"><span>6,050 items</span><a class="pg dis" aria-disabled="true">«</a><a class="pg dis" aria-disabled="true">‹</a><span>1 of 303</span><a class="pg" href="#" aria-label="Next page">›</a><a class="pg" href="#" aria-label="Last page">»</a></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="widefat">
+        <thead><tr>
+          <td class="check-column"><input type="checkbox" class="cb" aria-label="Select all"></td>
+          <th scope="col" style="width: 52px"><span class="sr">Image</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#50575e" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg></th>
+          <th scope="col" class="sortable"><a href="#">Name</a></th>
+          <th scope="col" class="sortable"><a href="#">SKU</a></th>
+          <th scope="col">Stock</th>
+          <th scope="col" class="sortable"><a href="#">Price</a></th>
+          <th scope="col">Categories</th>
+          <th scope="col">Product Sync</th>
+          <th scope="col" class="sorted"><a href="#">Date</a></th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="p" hint-placeholder-count="10">
+            <tr>
+              <th scope="row" class="check-column"><input type="checkbox" class="cb" aria-label="Select {{p.name}}"></th>
+              <td><span class="thumb" style="background: {{p.color}}" aria-hidden="true">{{p.ab}}</span></td>
+              <td class="column-primary"><strong><a href="ProductEdit.dc.html">{{p.name}}</a>{{p.state}}</strong><div class="muted" style="font-size: 12px">ID: {{p.id}}</div>
+                <div class="row-actions"><span><a href="ProductEdit.dc.html">Edit</a></span><span><a href="#">Quick Edit</a></span><span class="trash"><a href="#">Trash</a></span><span><a href="#">View</a></span><span><a href="#">Duplicate</a></span><span><a href="#">Resync</a></span><span><a href="ProductDetail.dc.html">Sync details</a></span></div></td>
+              <td class="mono">{{p.sku}}</td>
+              <td><span style="color: {{p.stockColor}}; font-weight: 600">{{p.stock}}</span><div class="muted">{{p.stockN}}</div></td>
+              <td>{{p.price}}</td>
+              <td><a href="#">{{p.cat}}</a></td>
+              <td style="min-width: 210px"><span class="st {{p.cls}}">{{p.status}}</span><div class="muted" style="font-size: 12px; margin-top: 3px">{{p.detail}}</div></td>
+              <td style="white-space: nowrap">Published<div class="muted">{{p.date}}</div></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+    <p class="help">The Product Sync column, the sync status filter, the extra row actions and the bulk actions are added by the plugin with the standard WordPress list-table hooks. Everything else is the normal WooCommerce Products screen.</p>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { notice: true, sync: 'all', bulk: '', done: '' }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const P = [
+      { g: 'cpy', ab: 'MH', color: '#2271b1', name: 'Merino Trail Hoodie', state: '', id: '8812', sku: 'NW-HD-2041', stock: 'In stock', stockN: '(71)', price: '€89.00 – €94.00', cat: 'Apparel, Tops', cls: 'ok', status: 'Received · in sync', detail: 'From Northwind Main · 2 min ago', date: '2026/10/16' },
+      { g: 'src', ab: 'RB', color: '#996800', name: 'Ridgeline 45L Backpack', state: '', id: '552', sku: 'TG-BP-0045', stock: 'In stock', stockN: '(38)', price: '€149.00', cat: 'Packs', cls: 'ok', status: 'Primary · sent to 4 stores', detail: 'All copies in sync', date: '2026/09/02' },
+      { g: 'issue', ab: 'CP', color: '#996800', name: 'Carbon Trekking Poles', state: '', id: '614', sku: 'TG-TP-118', stock: 'In stock', stockN: '(12)', price: '€79.00', cat: 'Accessories', cls: 'pend', status: 'Primary · 1 store retrying', detail: 'Alpine Outlet offline · stock −2 held', date: '2026/08/14' },
+      { g: 'src', ab: 'RS', color: '#996800', name: 'Packable Rain Shell', state: '', id: '771', sku: 'TG-RS-210', stock: 'In stock', stockN: '(25)', price: '€119.00', cat: 'Apparel, Jackets', cls: 'part', status: 'Primary · 1 image failed', detail: 'Northwind EU: image missing at source', date: '2026/10/01' },
+      { g: 'mod', ab: 'TB', color: '#007017', name: 'Thermal Base Layer', state: '', id: '5188', sku: 'EU-BL-007', stock: 'In stock', stockN: '(40)', price: '€54.00', cat: 'Apparel, Base layers', cls: 'mod', status: 'Received · modified here', detail: 'From Northwind EU · short description edited locally', date: '2026/07/22' },
+      { g: 'issue', ab: 'TB', color: '#007017', name: 'Thermal Base Layer, XXL', state: ' (variation)', id: '—', sku: 'EU-BL-007-XXL', stock: '-', stockN: '', price: '-', cat: '-', cls: 'dead', status: 'Needs admin', detail: 'Attribute term “XXL” missing (E3204)', date: '-' },
+      { g: 'cpy', ab: 'IB', color: '#00678a', name: 'Insulated Bottle 750 ml', state: '', id: '5120', sku: 'CS-BO-750', stock: 'In stock', stockN: '(210)', price: '€24.00', cat: 'Accessories', cls: 'pend', status: 'Received · update pending', detail: 'From Coastline Supply · name changed', date: '2026/06/30' },
+      { g: 'cpy', ab: 'WB', color: '#2271b1', name: 'Waterproof Hiking Boot', state: '', id: '5021', sku: 'NW-BT-330', stock: 'On backorder', stockN: '(0)', price: '€129.00', cat: 'Footwear', cls: 'ok', status: 'Received · in sync', detail: 'From Northwind Main · stock shared', date: '2026/05/11' },
+      { g: 'excl', ab: 'GC', color: '#50575e', name: 'Trailhead Gift Card', state: ' — Draft', id: '901', sku: 'TG-GIFT', stock: 'In stock', stockN: '', price: '€25.00 – €200.00', cat: 'Gift cards', cls: 'excl', status: 'Not synced', detail: 'Product setting: Don’t sync this product', date: '2026/03/09' },
+      { g: 'src', ab: 'SF', color: '#996800', name: 'Summit Fleece Jacket', state: '', id: '780', sku: 'TG-FL-500', stock: 'Out of stock', stockN: '(0)', price: '€99.00', cat: 'Apparel, Jackets', cls: 'ok', status: 'Primary · sent to 3 stores', detail: 'Excluded on Summit Wholesale by rule', date: '2026/02/18' }
+    ];
+    const rows = P.filter((p) => st.sync === 'all' || p.g === st.sync).map((p) => Object.assign({}, p, { stockColor: p.stock === 'In stock' ? '#007017' : (p.stock === 'On backorder' ? '#996800' : (p.stock === '-' ? '#50575e' : '#b32d2e')) }));
+    const msgs = { resync: '3 products queued for resync. Copies will be updated in the background.', exclude: '3 products will no longer sync. Existing copies on other stores are kept, but stop receiving updates.', include: '3 products will sync again.' };
+    return {
+      rows: rows, notice: st.notice, dismiss: () => self.setState({ notice: false }),
+      pickSync: (e) => self.setState({ sync: e.target.value }), pickBulk: (e) => self.setState({ bulk: e.target.value }),
+      applyBulk: () => self.setState({ done: msgs[self.state.bulk] || '' }), done: st.done
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Initial sync job details</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <a href="#">+ New</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg>Media</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3a4 4 0 0 0-4 5L3 14l3 3 6-6a4 4 0 0 0 5-4l-2 2-3-3z"></path></svg>Tools</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span><a href="Jobs.dc.html" class="bc">Jobs</a><span class="bc">/</span>Initial sync #24</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b> · Northwind Retail network</span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html" class="active" aria-current="page">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="notice notice-info"><p><strong>This job runs in the background on the hub.</strong> You can leave this page, close the browser or log out. Processing continues, and this page shows the latest saved progress whenever you come back.</p></div>
+    <sc-if value="{{isStalled}}" hint-placeholder-val="{{ false }}"><div class="notice notice-error" role="status"><p><strong>Stalled: awaiting recovery.</strong> No progress for 6 minutes and the worker lease expired at 11:48:10. Cause: the hub's background runner has not run since 11:47 (no <code>wp svmp worker</code> heartbeat). The job resumes from its last checkpoint as soon as the runner is back. Nothing is lost or repeated.</p><div class="acts"><a class="button" href="Performance.dc.html">Check runner</a><button type="button" class="button button-primary">Try to recover now</button></div></div></sc-if>
+    <sc-if value="{{isPaused}}" hint-placeholder-val="{{ false }}"><div class="notice notice-warning" role="status"><p><strong>Paused by Dana Reyes at 10:15</strong>: “Storefront peak on Pinecrest”. Realtime updates for already linked products keep flowing. Bulk work resumes from the checkpoint.</p></div></sc-if>
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="notice notice-warning" role="status"><p><strong>Completed with errors.</strong> 199,712 of 200,000 items synced. 288 items need an admin (listed under Errors). Verification found 0 missing products.</p><div class="acts"><a class="button" href="Failures.dc.html">Open failed items</a></div></div></sc-if>
+
+    <div class="head">
+      <div>
+        <div class="row" style="gap: 8px"><h2 class="wp-heading-inline">Initial sync: Northwind Main → 2 stores</h2><span class="st {{stCls}}">{{stLabel}}</span><span class="sample">Sample data</span></div>
+        <p class="desc">Job <code>job_01JA9C2K…</code> · started by Dana Reyes, Oct 16 09:02 · priority: bulk (never delays realtime updates) · <span class="live"><i></i>Updated {{age}} s ago from the server</span></p>
+      </div>
+      <div class="row">
+        <sc-if value="{{canPause}}" hint-placeholder-val="{{ true }}"><button type="button" class="components-button is-secondary" onClick="{{askPause}}">Pause</button></sc-if>
+        <sc-if value="{{canResume}}" hint-placeholder-val="{{ false }}"><button type="button" class="components-button is-primary">Resume</button></sc-if>
+        <button type="button" class="components-button is-tertiary" onClick="{{askCancel}}" style="color: #cc1818">Cancel job</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Phases</h2><p>Each phase saves checkpoints. After an interruption the job resumes, it never restarts from zero.</p></div></div>
+      <div class="card-b"><ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+        <sc-for list="{{phases}}" as="p" hint-placeholder-count="6"><li style="border: 1px solid #dcdcde; border-top: 4px solid {{p.color}}; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px"><strong>{{p.n}}. {{p.name}}</strong><span class="st {{p.cls}}" style="align-self: flex-start">{{p.state}}</span><span class="help">{{p.note}}</span></li></sc-for>
+      </ol></div>
+    </section>
+
+    <section class="summary" aria-label="Job counts">
+      <div class="it"><span class="lbl">Products discovered</span><span class="val">108,412</span><span class="sub">On Northwind Main, by keyset scan</span></div>
+      <div class="it"><span class="lbl">Eligible</span><span class="val">100,000</span><span class="sub">× 2 stores = 200,000 items</span></div>
+      <div class="it"><span class="lbl"><span class="st ok">Synced</span></span><span class="val">{{c.ok}}</span><span class="sub">{{c.pct}} of items</span></div>
+      <div class="it"><span class="lbl"><span class="st proc">Processing</span></span><span class="val">{{c.proc}}</span><span class="sub">In 3 parallel requests</span></div>
+      <div class="it"><span class="lbl"><span class="st pend">Pending</span></span><span class="val">{{c.pend}}</span><span class="sub">Queued in order</span></div>
+      <div class="it"><span class="lbl"><span class="st pend">Waiting for retry</span></span><span class="val">213</span><span class="sub">Temporary errors</span></div>
+      <div class="it bad"><span class="lbl"><span class="st dead">Failed</span></span><span class="val">88</span><span class="sub">Need an admin</span></div>
+      <div class="it"><span class="lbl"><span class="st excl">Skipped</span></span><span class="val">8,412</span><span class="sub">products not eligible · reasons below</span></div>
+      <div class="it"><span class="lbl">Rate</span><span class="val">{{c.rate}}</span><span class="sub">items/min, last 5 min</span></div>
+      <div class="it"><span class="lbl">Estimated time left</span><span class="val">{{c.eta}}</span><span class="sub">Shown once the rate is stable</span></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Overall progress</h2><p>(synced + failed) ÷ eligible items, from saved counters, never estimated in the browser</p></div><strong style="font-size: 20px">{{c.pct}}</strong></div>
+      <div class="card-b"><div class="prog" style="height: 14px; display: flex" role="img" aria-label="{{c.aria}}"><span style="width: {{c.okW}}%; background: #00a32a"></span><span style="width: 0.04%; background: #d63638"></span><span style="width: {{c.procW}}%; background: #2271b1"></span></div>
+        <div class="legend" style="margin-top: 8px"><span><i class="sw" style="background: #00a32a"></i>Synced</span><span><i class="sw" style="background: #d63638"></i>Failed</span><span><i class="sw" style="background: #2271b1"></i>Processing</span><span><i class="sw" style="background: #f0f0f1; border: 1px solid #c3c4c7"></i>Pending</span></div></div>
+    </section>
+
+    <section class="grid g-2">
+      <sc-for list="{{dests}}" as="d" hint-placeholder-count="2">
+        <div class="card">
+          <div class="card-h"><div><h2>{{d.name}}</h2><p>{{d.sub}}</p></div><span class="st {{d.cls}}">{{d.state}}</span></div>
+          <div class="card-b" style="display: flex; flex-direction: column; gap: 10px">
+            <div class="row" style="justify-content: space-between"><span><strong style="font-size: 18px">{{d.done}}</strong> of 100,000 products</span><strong>{{d.pct}}</strong></div>
+            <div class="prog" style="height: 10px"><span style="width: {{d.w}}%; background: #00a32a"></span></div>
+            <dl class="kv" style="grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px 10px; font-size: 12.5px"><dt>Rate</dt><dd>{{d.rate}}/min</dd><dt>Avg per item</dt><dd>{{d.avg}}</dd><dt>Batch · parallel</dt><dd>{{d.cap}}</dd><dt>Retrying / failed</dt><dd>{{d.err}}</dd><dt>Media phase</dt><dd>{{d.media}}</dd><dt>Checkpoint</dt><dd class="mono">{{d.cp}}</dd></dl>
+            <sc-if value="{{d.note}}" hint-placeholder-val="{{ false }}"><div class="notice notice-warning"><p>{{d.note}}</p></div></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+
+    <section class="grid g-main">
+      <div class="card">
+        <div class="card-h"><div><h2>Throughput, last 60 minutes</h2><p>Items synced per minute, by store</p></div><div class="legend"><span><i class="sw" style="background: #2271b1"></i>Pinecrest Outdoor</span><span><i class="sw" style="background: #eb6834"></i>Granite Peak Supply</span></div></div>
+        <div class="card-b">
+          <div style="position: relative; height: 170px; border-bottom: 1px solid #dcdcde">
+            <div class="gridlines"><div></div><div></div><div></div></div>
+            <svg viewBox="0 0 600 170" preserveAspectRatio="none" width="100%" height="170" role="img" aria-label="Throughput line chart: Pinecrest around 480 items per minute, Granite Peak around 210 after slowing down at 11:20" style="position: absolute; inset: 0px">
+              <polyline points="{{tp.a}}" fill="none" stroke="#2271b1" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+              <polyline points="{{tp.b}}" fill="none" stroke="#eb6834" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+            </svg>
+            <span style="position: absolute; left: 4px; top: 2px; font-size: 11px; color: #50575e">700/min</span>
+          </div>
+          <div class="xax"><span style="text-align: left">10:50</span><span>11:20 · Granite Peak slowed down (HTTP 503 ×3)</span><span style="text-align: right">11:50</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Background workers</h2><p>From the hub, not from this browser</p></div></div>
+        <div class="card-b"><dl class="kv"><dt>Runner</dt><dd><span class="st {{runCls}}">{{runLabel}}</span></dd><dt>Type</dt><dd><code>wp svmp worker</code> under systemd · Action Scheduler 4.x</dd><dt>Last worker heartbeat</dt><dd>{{runBeat}}</dd><dt>Job lease</dt><dd>{{lease}}</dd><dt>Realtime share</dt><dd>1 of 3 slots reserved for live changes on each store</dd><dt>Queue (all jobs)</dt><dd>bulk 129,349 · realtime 18 · reconcile 0</dd></dl></div>
+      </div>
+    </section>
+
+    <section class="grid g-2">
+      <div class="card">
+        <div class="card-h"><div><h2>Skipped products (8,412)</h2><p>Not eligible under the rules. These are not errors.</p></div></div>
+        <div class="card-b"><div class="hbar"><span>Excluded category</span><div class="hbar-t"><span style="width: 100%; background: #a7aaad"></span></div><span class="hbar-v">5,120</span></div><div class="hbar"><span>Unsupported type (subscriptions)</span><div class="hbar-t"><span style="width: 37%; background: #a7aaad"></span></div><span class="hbar-v">1,904</span></div><div class="hbar"><span>Draft or private</span><div class="hbar-t"><span style="width: 27%; background: #a7aaad"></span></div><span class="hbar-v">1,388</span></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Recent errors and retries</h2><p>Latest 5 · <a href="Failures.dc.html">all 301</a></p></div></div>
+        <div class="card-b" style="padding-top: 4px"><div class="feed">
+          <div class="fi"><div class="fi-t"><strong>Granite Peak Supply</strong> 503 on batch 1,951 (25 items), retry 2 of 8 scheduled</div><span class="fi-time">11:21:04</span></div>
+          <div class="fi"><div class="fi-t"><strong>Granite Peak Supply</strong> load hint memory 88%: batch 25 → 10, parallel 3 → 1</div><span class="fi-time">11:20:41</span></div>
+          <div class="fi"><div class="fi-t"><strong>Pinecrest Outdoor</strong> 4 items: attribute term “XXL” missing (E3204)</div><span class="fi-time">11:12:09</span></div>
+          <div class="fi"><div class="fi-t"><strong>Pinecrest Outdoor</strong> 12 items linked by SKU instead of created</div><span class="fi-time">09:31:55</span></div>
+          <div class="fi"><div class="fi-t"><strong>Northwind Main</strong> 31 products changed during the job; sent as realtime updates, and their older bulk copies were skipped</div><span class="fi-time">09:48:20</span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Job history</h2><p>Saved on the server · visible to everyone with access</p></div></div>
+      <div class="card-b"><ol style="list-style: none; margin: 0; padding: 0"><sc-for list="{{history}}" as="h" hint-placeholder-count="8"><li style="display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f0f0f1"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{h.c}}; margin-top: 4px"></span><span>{{h.t}}</span><span class="muted mono">{{h.at}}</span></li></sc-for></ol></div>
+    </section>
+  </div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+  <div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="jm-t">
+    <div class="modal-h"><h2 id="jm-t">{{modalTitle}}</h2><button type="button" class="components-button has-icon-only" aria-label="Close" onClick="{{close}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+    <div class="modal-b"><p style="margin: 0">{{modalText}}</p><div class="field"><label for="jr">Reason (saved in the job history)</label><input id="jr" type="text" value=""></div></div>
+    <div class="modal-f"><button type="button" class="components-button is-tertiary" onClick="{{close}}">Keep running</button><button type="button" class="components-button is-primary {{modalCls}}" onClick="{{close}}">{{modalBtn}}</button></div>
+  </div></div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["running","paused","stalled","completed_with_errors"],"default":"running","section":"Scenario"},"$preview":{"width":1440,"height":2150}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tick: 0, modal: '' }; }
+  componentDidMount() { this.t = setInterval(() => { if ((this.props.state || 'running') === 'running') this.setState({ tick: this.state.tick + 1 }); }, 5000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  renderVals() {
+    const self = this; const s = this.props.state || 'running'; const k = this.state.tick;
+    const run = s === 'running';
+    const a = s === 'completed_with_errors' ? 99856 : 50500;
+    const b = s === 'completed_with_errors' ? 99856 : 19500;
+    const ok = a + b; const failed = s === 'completed_with_errors' ? 288 : 88; const proc = run ? 75 : 0;
+    const pend = Math.max(0, 200000 - ok - failed - proc - (s === 'completed_with_errors' ? 0 : 213));
+    const pct = ((ok + failed) / 200000 * 100);
+    const rate = run ? 690 : 0;
+    const eta = run ? (() => { const m = Math.round(pend / 690); return Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; })() : (s === 'completed_with_errors' ? 'Done' : 'Paused');
+    const stMap = { running: ['proc', 'Running'], paused: ['paus', 'Paused'], stalled: ['fail', 'Stalled, awaiting recovery'], completed_with_errors: ['part', 'Completed with errors'] };
+    const ph = (n, name, state, cls, color, note) => ({ n: n, name: name, state: state, cls: cls, color: color, note: note });
+    const done = s === 'completed_with_errors';
+    const phases = [ph(1, 'Discover', 'Done', 'ok', '#00a32a', '108,412 found in 4 min'), ph(2, 'Link existing', 'Done', 'ok', '#00a32a', '1,240 linked by SKU, 0 duplicates'), ph(3, 'Fields', done ? 'Done' : stMap[s][1], done ? 'ok' : stMap[s][0], done ? '#00a32a' : '#2271b1', done ? 'All batches finished' : pct.toFixed(1) + '% of items'), ph(4, 'Media', done ? 'Done' : 'Running in parallel', done ? 'ok' : 'proc', done ? '#00a32a' : '#72aee6', 'Lower share, never blocks fields'), ph(5, 'Catch-up', done ? 'Done' : 'Continuous', done ? 'ok' : 'proc', done ? '#00a32a' : '#72aee6', 'Changes during the job go as realtime updates'), ph(6, 'Verify', done ? 'Done' : 'Waiting', done ? 'ok' : 'paus', done ? '#00a32a' : '#dcdcde', 'Digest comparison per store')];
+    const dests = [
+      { name: 'Pinecrest Outdoor', sub: 'New store · one-way · creating products', cls: done ? 'part' : stMap[s][0], state: done ? 'Completed with errors' : stMap[s][1], done: this.fmt(a), pct: (a / 1000).toFixed(1) + '%', w: (a / 1000).toFixed(1), rate: run ? '480' : '0', avg: '0.31 s', cap: '50 · 3 (VPS preset)', err: '41 / 52', media: done ? 'Done' : '38,210 images done', cp: 'product ID > 61,544', note: '' },
+      { name: 'Granite Peak Supply', sub: 'Existing store · two-way · linking + updating', cls: done ? 'part' : (run ? 'pend' : stMap[s][0]), state: done ? 'Completed with errors' : (run ? 'Running at reduced speed' : stMap[s][1]), done: this.fmt(b), pct: (b / 1000).toFixed(1) + '%', w: (b / 1000).toFixed(1), rate: run ? '210' : '0', avg: '1.9 s', cap: '10 · 1 (reduced from 25 · 3)', err: '172 / 36', media: done ? 'Done' : '9,904 images done', cp: 'product ID > 23,870', note: run ? 'Slowed down automatically at 11:20 after 503 responses and a memory load hint of 88%. Speed goes back up after 5 healthy batches in a row.' : '' }
+    ];
+    const pts = (base, drop) => { const out = []; for (let i = 0; i <= 60; i++) { let v = base + Math.sin(i * 0.7) * 30 + (i % 7) * 4; if (drop && i >= 30) v = 210 + Math.sin(i) * 15; out.push((i / 60 * 600).toFixed(1) + ',' + (170 - v / 700 * 170).toFixed(1)); } return out.join(' '); };
+    const H = (t, at, c) => ({ t: t, at: at, c: c });
+    const history = [H('Job created by Dana Reyes from the setup wizard (rule set version 15)', 'Oct 16 09:02', '#2271b1'), H('Discovery finished: 108,412 products, 100,000 eligible, 8,412 skipped', '09:06', '#00a32a'), H('Linking finished: 1,240 existing products on Granite Peak matched by SKU', '09:31', '#00a32a'), H('Paused by Dana Reyes: “Storefront peak on Pinecrest”', '10:15', '#dba617'), H('Resumed from checkpoint (product ID > 41,002), 0 items repeated', '10:40', '#2271b1'), H('Granite Peak Supply slowed down automatically (503 ×3, memory 88%)', '11:20', '#dba617'), H('Hub PHP-FPM restarted (server maintenance); lease expired and job recovered in 74 s', '11:33', '#d63638')];
+    if (s === 'stalled') history.push(H('Watchdog: no progress for 3 min and lease expired → Stalled', '11:51', '#d63638'));
+    if (done) history.push(H('Verification: 0 missing, 0 outdated; 288 items need an admin', '13:58', '#00a32a'));
+    const modals = { pause: ['Pause this job?', 'Bulk processing stops after the current batches. Realtime updates for linked products continue. You can resume at any time from the saved checkpoint.', 'Pause job', ''], cancel: ['Cancel this job?', 'No new items are started. Items in progress finish. The 70,000 products already created or updated on the stores stay there. You can start a new job later, and it will not create duplicates.', 'Cancel job', 'is-destructive'] };
+    const m = modals[this.state.modal];
+    return {
+      isStalled: s === 'stalled', isPaused: s === 'paused', isDone: done, stCls: stMap[s][0], stLabel: stMap[s][1], age: run ? String(2 + (k % 4)) : '4',
+      canPause: run, canResume: s === 'paused' || s === 'stalled',
+      c: { ok: this.fmt(ok), proc: this.fmt(proc), pend: this.fmt(pend), pct: pct.toFixed(1) + '%', rate: rate ? this.fmt(rate) : '0', eta: eta, okW: (ok / 2000).toFixed(2), procW: (proc / 2000).toFixed(2), aria: 'Progress ' + pct.toFixed(1) + '%: ' + this.fmt(ok) + ' synced, ' + failed + ' failed, ' + this.fmt(pend) + ' pending' },
+      phases: phases, dests: dests, tp: { a: pts(480, false), b: pts(380, true) },
+      runCls: s === 'stalled' ? 'fail' : 'ok', runLabel: s === 'stalled' ? 'Not running since 11:47' : 'Running', runBeat: s === 'stalled' ? '6 min ago' : '3 s ago', lease: s === 'stalled' ? 'Expired 11:48:10' : 'Held by worker hub-1 until 11:52:40',
+      history: history,
+      modal: !!m, modalTitle: m ? m[0] : '', modalText: m ? m[1] : '', modalBtn: m ? m[2] : '', modalCls: m ? m[3] : '',
+      askPause: () => self.setState({ modal: 'pause' }), askCancel: () => self.setState({ modal: 'cancel' }), close: () => self.setState({ modal: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

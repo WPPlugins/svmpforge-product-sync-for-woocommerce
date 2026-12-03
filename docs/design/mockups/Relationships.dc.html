@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relationships and per-store rules</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Relationships &amp; rules</h1>
+    <div class="hdr-r"><span class="role-pill">Rule set version 15</span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html" class="active" aria-current="page">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="head"><div><h2 class="wp-heading-inline">Relationships &amp; per-store rules</h2><a class="page-title-action" href="SetupWizard.dc.html">Add relationship</a><span class="sample">Sample data</span><p class="desc">A relationship decides which store may send which changes to which store. Network defaults live in <a href="Rules.dc.html">Settings → Rules</a>. Anything set here overrides them for one destination only.</p></div></div>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Who can send updates to whom</h2><p>Rows send, columns receive. → one-way, ⇄ two-way (listed fields only), blank = no relationship</p></div></div>
+      <div class="card-b"><div class="tbl-wrap"><table class="widefat">
+        <thead><tr><th scope="col">From ↓ / To →</th><th scope="col">Northwind Main</th><th scope="col">Northwind EU</th><th scope="col">Trailhead Gear</th><th scope="col">Granite Peak Supply</th><th scope="col">Pinecrest Outdoor</th><th scope="col">Summit Wholesale</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><strong>Northwind Main</strong></th><td class="muted">-</td><td><a href="#" onClick="{{pick1}}">→ one-way</a></td><td><a href="#" onClick="{{pick1}}">→ one-way</a></td><td><a href="#" onClick="{{pick2}}"><strong>⇄ two-way</strong></a></td><td><a href="#" onClick="{{pick3}}">→ one-way</a></td><td><a href="#" onClick="{{pick1}}">→ one-way</a></td></tr>
+          <tr><th scope="row"><strong>Granite Peak Supply</strong></th><td><span class="muted">⇄ stock, short description</span></td><td class="muted"></td><td class="muted"></td><td class="muted">-</td><td class="muted"></td><td class="muted"></td></tr>
+          <tr><th scope="row"><strong>Trailhead Gear</strong></th><td>→ one-way</td><td>→ one-way</td><td class="muted">-</td><td class="muted"></td><td>→ one-way</td><td class="muted"></td></tr>
+          <tr><th scope="row"><strong>Pinecrest Outdoor</strong></th><td class="muted"></td><td class="muted"></td><td class="muted"></td><td class="muted"></td><td class="muted">-</td><td class="muted"></td></tr>
+        </tbody>
+      </table></div><p class="help" style="margin: 8px 0 0">Example: Pinecrest Outdoor only receives. Its local edits never reach Northwind Main. Granite Peak Supply can send back stock changes and short descriptions only, never prices or names.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <div><h2>{{rel.title}}</h2><p>Relationship <code>{{rel.id}}</code> · {{rel.status}}</p></div>
+        <div class="row"><span class="st {{rel.cls}}">{{rel.mode}}</span><button type="button" class="components-button is-secondary is-small">Pause relationship</button></div>
+      </div>
+      <div class="svmp-nav" role="tablist" style="padding: 0 16px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><a href="#" role="tab" class="{{t.cls}}" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}</a></sc-for></div>
+
+      <sc-if value="{{tDir}}" hint-placeholder-val="{{ true }}">
+        <div class="card-b grid g-2">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <label style="display: flex; gap: 8px; align-items: flex-start; border: 2px solid {{rel.b1}}; padding: 12px; cursor: pointer"><input type="radio" name="mode" checked="{{rel.one}}" onChange="{{setOne}}" style="margin-top: 3px"><span><strong>One-way</strong><br>Northwind Main is the source of truth for every synced field. Changes made on {{rel.dst}} are never sent back, and rejected attempts are logged as “Drift”.</span></label>
+            <label style="display: flex; gap: 8px; align-items: flex-start; border: 2px solid {{rel.b2}}; padding: 12px; cursor: pointer"><input type="radio" name="mode" checked="{{rel.two}}" onChange="{{setTwo}}" style="margin-top: 3px"><span><strong>Two-way</strong><br>{{rel.dst}} may send changes to the fields you choose. They go to Northwind Main first, then to every other copy. The same change is never sent around again.</span></label>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <div class="tbl-wrap"><table class="widefat"><thead><tr><th scope="col">Direction</th><th scope="col">Allowed updates</th></tr></thead><tbody>
+              <tr><td>Northwind Main → {{rel.dst}}</td><td>{{rel.out}}</td></tr>
+              <tr><td>{{rel.dst}} → Northwind Main</td><td>{{rel.inc}}</td></tr>
+              <tr><td>New products created on {{rel.dst}}</td><td>Stay on {{rel.dst}}. They are only sent where {{rel.dst}} is the source of a relationship.</td></tr>
+            </tbody></table></div>
+            <sc-if value="{{rel.one}}" hint-placeholder-val="{{ true }}"><div class="field"><label>Local edits on {{rel.dst}}</label><select><option>Read-only source fields; stray edits are overwritten on the next source change (default)</option><option>Allow and keep: the field stops syncing for that product</option><option>Allow until the source changes that field</option></select></div></sc-if>
+            <sc-if value="{{rel.two}}" hint-placeholder-val="{{ false }}"><div class="field"><span class="lab">Fields {{rel.dst}} may send back</span><div class="row" style="gap: 6px 16px"><label><input type="checkbox" class="cb" checked> Stock (as + / − changes)</label><label><input type="checkbox" class="cb" checked> Short description</label><label><input type="checkbox" class="cb"> Regular price</label><label><input type="checkbox" class="cb"> Sale price</label><label><input type="checkbox" class="cb"> Images</label></div></div>
+              <div class="field"><label>Conflict rule for these fields</label><select><option>Source wins; if the source change is older, ask (default)</option><option>Always ask</option><option>Latest change wins (not recommended)</option></select><span class="help">“Latest change” relies on clocks and edit timing, so it is never the default.</span></div></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tFields}}" hint-placeholder-val="{{ false }}">
+        <div class="card-b">
+          <div class="notice notice-info" style="margin-bottom: 12px"><p><strong>Excluded fields are never overwritten or cleared</strong> on {{rel.dst}}. They are simply not sent, so the store keeps its own value. Re-including a field does not change existing products until you run “Apply rules to existing copies”.</p></div>
+          <div class="tbl-wrap"><table class="widefat">
+            <thead><tr><th scope="col">Field</th><th scope="col">Applies to</th><th scope="col">On {{rel.dst}}</th><th scope="col">Controlled by</th><th scope="col">Rule source</th></tr></thead>
+            <tbody><sc-for list="{{fields}}" as="f" hint-placeholder-count="14"><tr><th scope="row">{{f.name}}</th><td class="muted">{{f.types}}</td><td><select class="wp-input" aria-label="{{f.name}} on destination" onChange="{{f.change}}"><option value="{{f.cur}}">{{f.curLabel}}</option><option value="sync">Sync</option><option value="exclude">Exclude (keep store value)</option><option value="map">Map…</option></select></td><td>{{f.owner}}</td><td><span class="tag {{f.srcCls}}">{{f.src}}</span></td></tr></sc-for></tbody>
+          </table></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tProducts}}" hint-placeholder-val="{{ false }}">
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 10px">
+          <div class="row" style="gap: 6px 16px"><strong>Product types:</strong><label><input type="checkbox" class="cb" checked> Simple</label><label><input type="checkbox" class="cb" checked> Variable</label><label><input type="checkbox" class="cb"> Grouped</label><label><input type="checkbox" class="cb"> External</label><span class="tag src">Overridden for this store</span></div>
+          <div class="row"><strong>Exclude if</strong><span class="tag">Category is Clearance (inherited)</span><span class="tag src">Brand is “Northwind Pro” (this store only)</span><span class="tag src">Product IDs 10011, 10102</span><button type="button" class="button">+ Add condition</button></div>
+          <div class="row"><strong>Only include if</strong><span class="tag src">Stock status is In stock or On backorder</span></div>
+          <p class="help" style="margin: 0">Matches 96,310 of 100,000 eligible products. Products that stop matching keep their copy on the store, but it no longer receives updates.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tStock}}" hint-placeholder-val="{{ false }}">
+        <div class="card-b grid g-2">
+          <div class="field"><label>Inventory for {{rel.dst}}</label><select><option>Shared stock with the network (+ / − changes)</option><option>Copy the source quantity</option><option>Independent: don’t sync stock</option></select><span class="help">Overrides the network default (shared stock).</span></div>
+          <div class="field"><label>Prices for {{rel.dst}}</label><select><option>Sync regular price, keep the store’s own sale prices</option><option>Sync regular and sale prices</option><option>Don’t sync prices</option><option>Price rule: × 1.08, round to .99</option></select></div>
+          <div class="field"><label>Images</label><select><option>Main image and gallery</option><option>Main image only</option><option>Don’t sync images</option></select></div>
+          <div class="field"><label>Categories, tags and attributes</label><select><option>Map by slug; create missing categories; don’t create attribute terms</option><option>Don’t sync categories</option></select></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tPreview}}" hint-placeholder-val="{{ false }}">
+        <div class="card-b"><div class="notice notice-warning"><p><strong>Saving these changes affects existing products on {{rel.dst}}:</strong> 1,240 linked products would get a new regular price and images. Descriptions, sale prices and categories stay as they are (excluded or mapped). Nothing changes until you start “Apply rules to existing copies”, which runs as a background job.</p></div></div>
+      </sc-if>
+
+      <div class="card-f" style="justify-content: space-between"><span class="help">Status: <strong>Active</strong> · last changed by Dana Reyes, Oct 16 08:55</span><div class="row"><button type="button" class="components-button is-tertiary">Discard</button><button type="button" class="components-button is-secondary" onClick="{{showPreview}}">Preview impact</button><button type="button" class="components-button is-primary" onClick="{{askSave}}">Save relationship</button></div></div>
+    </section>
+  </div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
+  <div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="rs-t">
+    <div class="modal-h"><h2 id="rs-t">Save changes to this relationship?</h2><button type="button" class="components-button has-icon-only" aria-label="Close" onClick="{{close}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+    <div class="modal-b"><p style="margin: 0">New product changes follow the new rules immediately. Existing copies are only updated when you also start the background job below.</p><label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="cb" checked>Also start “Apply rules to existing copies” (1,240 products, bulk priority)</label></div>
+    <div class="modal-f"><button type="button" class="components-button is-tertiary" onClick="{{close}}">Cancel</button><button type="button" class="components-button is-primary" onClick="{{close}}">Save</button></div>
+  </div></div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { rel: 'gp', tab: 'dir', mode: { gp: 'two', pc: 'one', eu: 'one' }, fx: {}, confirm: false }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const R = { gp: { id: 'rel_01JA9B…7Q', dst: 'Granite Peak Supply' }, pc: { id: 'rel_01JA9B…2M', dst: 'Pinecrest Outdoor' }, eu: { id: 'rel_01J8ZK…4C', dst: 'Northwind EU' } };
+    const r = R[st.rel]; const one = st.mode[st.rel] === 'one';
+    const rel = { id: r.id, dst: r.dst, title: 'Northwind Main ' + (one ? '→' : '⇄') + ' ' + r.dst, status: 'Active', one: one, two: !one, mode: one ? 'One-way' : 'Two-way', cls: one ? 'proc' : 'conf', b1: one ? '#2271b1' : '#dcdcde', b2: !one ? '#2271b1' : '#dcdcde',
+      out: 'All synced fields except the exclusions on the Fields tab', inc: one ? 'None. Edits stay local and are logged as Drift.' : 'Stock (+ / − changes) and short description. Every other field: none.' };
+    const T = [['dir', 'Direction & mode'], ['fields', 'Fields'], ['products', 'Products'], ['stock', 'Stock, prices & media'], ['preview', 'Impact preview']];
+    const F = [['name', 'Product name', 'All', 'Northwind Main', 'sync', ''], ['short', 'Short description', 'All', one ? 'Northwind Main' : 'Both (two-way)', 'sync', ''], ['desc', 'Description', 'All', 'This store', 'exclude', 'o'], ['price', 'Regular price', 'Simple, variations', 'Northwind Main', 'sync', ''], ['sale', 'Sale price', 'Simple, variations', 'This store', 'exclude', 'g'], ['stock', 'Stock quantity', 'Manage stock on', 'Shared stock', 'sync', ''], ['stockStatus', 'Stock status & backorders', 'All except grouped', 'Northwind Main', 'sync', ''], ['sku', 'SKU & GTIN', 'All', 'Northwind Main', 'sync', ''], ['images', 'Images & gallery', 'All', 'Northwind Main', 'sync', ''], ['cats', 'Categories & tags', 'All', 'Mapped', 'map', 'o'], ['attrs', 'Attributes & variations', 'Variable', 'Northwind Main', 'sync', ''], ['ship', 'Shipping class, weight & dimensions', 'Not virtual/external', 'Northwind Main', 'sync', ''], ['tax', 'Tax status & class', 'All except grouped', 'Mapped', 'map', 'g'], ['meta', 'Custom fields (allow-list: _gtin_brand, _warranty)', 'All', 'Northwind Main', 'exclude', 'o']];
+    const lab = { sync: 'Sync', exclude: 'Excluded: keep store value', map: 'Map…' };
+    const fields = F.map((f) => { const cur = st.fx[f[0]] || f[4]; const src = st.fx[f[0]] ? 'o' : f[5]; return { name: f[1], types: f[2], owner: cur === 'exclude' ? 'This store' : f[3], cur: cur, curLabel: lab[cur], src: src === 'o' ? 'Overridden for this store' : (src === 'g' ? 'Inherited: network default' : 'Inherited: network default'), srcCls: src === 'o' ? 'src' : '', change: (e) => { const x = Object.assign({}, self.state.fx); x[f[0]] = e.target.value; self.setState({ fx: x }); } }; });
+    const pk = (id) => (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ rel: id, tab: 'dir' }); };
+    return {
+      rel: rel, fields: fields,
+      tabs: T.map((t) => ({ label: t[1], cls: st.tab === t[0] ? 'active' : '', sel: st.tab === t[0] ? 'true' : 'false', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ tab: t[0] }); } })),
+      tDir: st.tab === 'dir', tFields: st.tab === 'fields', tProducts: st.tab === 'products', tStock: st.tab === 'stock', tPreview: st.tab === 'preview',
+      setOne: () => { const m = Object.assign({}, self.state.mode); m[self.state.rel] = 'one'; self.setState({ mode: m }); }, setTwo: () => { const m = Object.assign({}, self.state.mode); m[self.state.rel] = 'two'; self.setState({ mode: m }); },
+      pick1: pk('eu'), pick2: pk('gp'), pick3: pk('pc'),
+      showPreview: () => self.setState({ tab: 'preview' }), confirm: st.confirm, askSave: () => self.setState({ confirm: true }), close: () => self.setState({ confirm: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

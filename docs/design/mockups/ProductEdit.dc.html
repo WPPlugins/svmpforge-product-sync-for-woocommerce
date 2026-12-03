@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit product with Product Sync panel</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>{{siteName}}</a>
+  <a href="#">+ New</a><a href="#">View product</a>
+  <span class="ab-right"><a href="#">Howdy, {{user}}</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4"></path></svg>Posts</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg>Media</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a></li>
+  <li class="open"><a href="Products.dc.html" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a>
+    <ul class="sub"><li><a href="Products.dc.html" class="current" aria-current="page">All Products</a></li><li><a href="#">Add New Product</a></li><li><a href="#">Brands</a></li><li><a href="#">Categories</a></li><li><a href="#">Tags</a></li><li><a href="#">Attributes</a></li><li><a href="#">Reviews</a></li></ul>
+  </li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-6M18 16H2"></path></svg>Analytics</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <div class="wrap">
+    <div><h1 class="wp-heading-inline">Edit product</h1><a class="page-title-action" href="#">Add New Product</a><span class="sample">Sample data · {{modeLabel}}</span></div>
+
+    <sc-if value="{{isCopy}}" hint-placeholder-val="{{ true }}">
+      <div class="notice notice-info"><p><strong>This product is received from Northwind Main.</strong> Fields marked with a lock are controlled by the source store, and changes to them here would be overwritten. On this store you can edit: description, short description, categories and tags. <a href="#">Edit on Northwind Main ↗</a></p></div>
+    </sc-if>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <input type="text" class="wp-input" value="Merino Trail Hoodie" aria-label="Product name" style="font-size: 20px; min-height: 44px; width: 100%; padding: 0 10px" readonly="{{isCopy}}">
+        <div class="muted">Permalink: <a href="#">https://{{siteHost}}/product/merino-trail-hoodie/</a></div>
+
+        <div class="postbox">
+          <div class="postbox-h"><h2>Product data — <select class="wp-input" aria-label="Product type" disabled="{{isCopy}}"><option>Variable product</option><option>Simple product</option><option>Grouped product</option><option>External/Affiliate product</option></select></h2></div>
+          <div style="display: flex; min-height: 320px">
+            <ul class="wc-tabs" role="tablist" aria-label="Product data">
+              <sc-for list="{{tabs}}" as="t" hint-placeholder-count="7"><li class="{{t.cls}}"><a href="#" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}</a></li></sc-for>
+            </ul>
+            <div class="wc-panel">
+              <sc-if value="{{tInv}}" hint-placeholder-val="{{ false }}">
+                <div class="form-field"><label for="sku">SKU {{lockIcon}}</label><div><input id="sku" type="text" class="wp-input" value="NW-HD-2041" readonly="{{isCopy}}" style="width: 260px"><sc-if value="{{isCopy}}" hint-placeholder-val="{{ true }}"><div class="help">Controlled by Northwind Main (source). Used to match products across stores.</div></sc-if></div></div>
+                <div class="form-field"><label for="gtin">GTIN, UPC, EAN, or ISBN {{lockIcon}}</label><div><input id="gtin" type="text" class="wp-input" value="4006381333931" readonly="{{isCopy}}" style="width: 260px"></div></div>
+                <div class="form-field"><span>Stock management</span><label style="display: flex; gap: 6px; align-items: center"><input type="checkbox" class="cb" checked disabled="{{isCopy}}">Track stock quantity for this product</label></div>
+                <div class="form-field"><label for="qty">Quantity</label><div><input id="qty" type="number" class="wp-input" value="71" style="width: 120px"><div class="help">Shared stock across the network. Sales and refunds on any store are sent to the others as + / − changes. Typing a new quantity here sets the stock on every store, after any changes still on their way. Set stock per variation in the Variations tab.</div></div></div>
+                <div class="form-field"><label for="bo">Allow backorders? {{lockIcon}}</label><select id="bo" class="wp-input" disabled="{{isCopy}}"><option>Do not allow</option><option>Allow, but notify customer</option><option>Allow</option></select></div>
+              </sc-if>
+              <sc-if value="{{tVar}}" hint-placeholder-val="{{ false }}">
+                <p class="muted" style="margin: 0">6 variations. Each variation shows its own sync line (added with <code>woocommerce_product_after_variable_attributes</code>).</p>
+                <sc-for list="{{vars}}" as="v" hint-placeholder-count="3">
+                  <div style="border: 1px solid #dcdcde; background: #fff; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between"><span><strong>#{{v.id}}</strong> {{v.name}} · <code>{{v.sku}}</code> · {{v.price}} · stock {{v.stock}}</span><span class="st {{v.cls}}">{{v.status}}</span></div>
+                </sc-for>
+              </sc-if>
+              <sc-if value="{{tOther}}" hint-placeholder-val="{{ true }}">
+                <p class="muted" style="margin: 0">Standard WooCommerce panel. Product Sync does not change it. On received products, fields controlled by the source are shown read-only, with the same lock note.</p>
+              </sc-if>
+              <sc-if value="{{tSync}}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{isCopy}}" hint-placeholder-val="{{ true }}">
+                  <div class="form-field"><span>Sync role</span><span><span class="tag cpy">Received copy</span></span></div>
+                  <div class="form-field"><span>Source</span><span>Northwind Main · product ID 10233 · <a href="#">open ↗</a></span></div>
+                  <div class="form-field"><span>Global product ID</span><code>gp_01JA7Q4M2X…</code></div>
+                  <div class="form-field"><span>Applied version</span><span>3 · applied today 14:32:04</span></div>
+                  <div class="form-field"><span>Locally modified fields</span><span>None</span></div>
+                  <div class="form-field"><span>Updates</span><div style="display: flex; flex-direction: column; gap: 6px"><label style="display: flex; gap: 6px; align-items: center"><input type="radio" name="up" checked>Keep receiving updates from the source</label><label style="display: flex; gap: 6px; align-items: center"><input type="radio" name="up">Stop updates and keep this product as a normal product (unlink)</label><span class="help">Unlinking needs the “Operate Product Sync” capability and is recorded in the audit log.</span></div></div>
+                </sc-if>
+                <sc-if value="{{isPrimary}}" hint-placeholder-val="{{ false }}">
+                  <div class="form-field"><span>Sync role</span><span><span class="tag src">Primary product</span> created on this store</span></div>
+                  <div class="form-field"><span>Global product ID</span><code>gp_01JA7Q4M2X…</code></div>
+                  <div class="form-field"><span>Sync this product</span><div style="display: flex; flex-direction: column; gap: 6px">
+                    <label style="display: flex; gap: 6px; align-items: center"><input type="radio" name="ex" checked="{{exAll}}" onChange="{{setAll}}">To all eligible stores (network rules apply)</label>
+                    <label style="display: flex; gap: 6px; align-items: center"><input type="radio" name="ex" checked="{{exSome}}" onChange="{{setSome}}">Only to selected stores</label>
+                    <label style="display: flex; gap: 6px; align-items: center"><input type="radio" name="ex" checked="{{exNone}}" onChange="{{setNone}}">Don’t sync this product</label>
+                    <sc-if value="{{exSome}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px 14px; padding-left: 22px"><label><input type="checkbox" class="cb" checked> Northwind EU</label><label><input type="checkbox" class="cb" checked> Trailhead Gear</label><label><input type="checkbox" class="cb"> Alpine Outlet</label><label><input type="checkbox" class="cb" checked> Coastline Supply</label></div></sc-if>
+                  </div></div>
+                  <div class="form-field"><span>Copies</span><div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{dests}}" as="d" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #eee; padding-bottom: 4px"><span>{{d.name}}</span><span class="st {{d.cls}}">{{d.status}}</span></div></sc-for></div></div>
+                </sc-if>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div class="postbox"><div class="postbox-h"><h2>Publish</h2></div><div class="postbox-b" style="display: flex; flex-direction: column; gap: 6px"><span>Status: <strong>Published</strong></span><span>Visibility: <strong>Public</strong></span><span>Catalog visibility: <strong>Shop and search results</strong></span><div class="row" style="justify-content: space-between; margin-top: 8px"><a href="#" class="button-link-delete">Move to Trash</a><button type="button" class="button button-primary">Update</button></div></div></div>
+        <div class="postbox">
+          <div class="postbox-h"><h2>Product Sync</h2></div>
+          <div class="postbox-b" style="display: flex; flex-direction: column; gap: 8px">
+            <sc-if value="{{isCopy}}" hint-placeholder-val="{{ true }}">
+              <span class="st ok" style="align-self: flex-start">In sync</span>
+              <span>Received from <strong>Northwind Main</strong></span>
+              <span class="muted">Last update 2 minutes ago · version 3</span>
+            </sc-if>
+            <sc-if value="{{isPrimary}}" hint-placeholder-val="{{ false }}">
+              <span class="st pend" style="align-self: flex-start">2 of 4 stores pending</span>
+              <span><strong>Primary</strong> on this store · sent to 4 stores</span>
+              <span class="muted">1 retrying (Alpine Outlet) · 1 needs admin (Coastline Supply)</span>
+            </sc-if>
+            <div class="row"><button type="button" class="button">Resync now</button><a class="button" href="ProductDetail.dc.html">View on hub ↗</a></div>
+            <span class="help">Saving this product sends the change to the network in the background. Saving is never slowed down by other stores.</span>
+          </div>
+        </div>
+        <div class="postbox"><div class="postbox-h"><h2>Product categories</h2></div><div class="postbox-b"><label style="display: block"><input type="checkbox" class="cb" checked> Apparel</label><label style="display: block; padding-left: 18px"><input type="checkbox" class="cb" checked> Tops</label><span class="help">{{catHelp}}</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["copy","primary"],"default":"copy","section":"Scenario"},"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'sync', ex: 'all' }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const copy = (this.props.mode || 'copy') === 'copy';
+    const T = [['inv', 'Inventory'], ['ship', 'Shipping'], ['linked', 'Linked Products'], ['attr', 'Attributes'], ['var', 'Variations'], ['adv', 'Advanced'], ['sync', 'Product Sync']];
+    const vs = [['4472', 'Charcoal, S', 'CH-S', '€89.00', 14], ['4473', 'Charcoal, M', 'CH-M', '€89.00', 22], ['4477', 'Forest, L', 'FO-L', '€94.00', 3]];
+    return {
+      isCopy: copy, isPrimary: !copy,
+      siteName: copy ? 'Trailhead Gear' : 'Northwind Main', siteHost: copy ? 'trailheadgear.example' : 'northwind.example', user: copy ? 'Sam Okafor' : 'Dana Reyes',
+      modeLabel: copy ? 'received copy on Trailhead Gear' : 'primary product on Northwind Main',
+      lockIcon: copy ? '(locked)' : '',
+      catHelp: copy ? 'Categories are mapped per store and can be changed here.' : 'Categories are sent by slug and mapped on each store.',
+      tabs: T.map((t) => ({ label: t[1], cls: st.tab === t[0] ? 'active' : '', sel: st.tab === t[0] ? 'true' : 'false', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ tab: t[0] }); } })),
+      tInv: st.tab === 'inv', tVar: st.tab === 'var', tSync: st.tab === 'sync', tOther: ['ship', 'linked', 'attr', 'adv'].indexOf(st.tab) >= 0,
+      vars: vs.map((v) => ({ id: copy ? String(8813 + vs.indexOf(v)) : v[0], name: v[1], sku: 'NW-HD-2041-' + v[2], price: v[3], stock: v[4], cls: 'ok', status: copy ? 'Received · in sync' : 'Primary · 2 of 4 stores pending' })),
+      exAll: st.ex === 'all', exSome: st.ex === 'some', exNone: st.ex === 'none',
+      setAll: () => self.setState({ ex: 'all' }), setSome: () => self.setState({ ex: 'some' }), setNone: () => self.setState({ ex: 'none' }),
+      dests: [{ name: 'Northwind EU', cls: 'mod', status: 'Modified copy' }, { name: 'Trailhead Gear', cls: 'ok', status: 'In sync' }, { name: 'Alpine Outlet', cls: 'pend', status: 'Retrying 3 of 8' }, { name: 'Coastline Supply', cls: 'dead', status: 'Needs admin' }, { name: 'Summit Wholesale', cls: 'excl', status: 'Excluded by rule' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

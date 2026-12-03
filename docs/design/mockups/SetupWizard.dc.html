@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sync setup wizard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span><a href="Jobs.dc.html" class="bc">Jobs</a><span class="bc">/</span>New sync</h1>
+    <div class="hdr-r"><a href="Jobs.dc.html" class="components-button is-tertiary">Exit setup</a></div>
+  </header>
+
+  <div class="wrap" style="max-width: 1100px; margin: 0 auto">
+    <div><h2 class="wp-heading-inline">Set up a sync</h2><span class="sample">Sample data</span><p class="desc">Nothing is written to any store until you start the job on the last step. Your choices are saved as a draft, so you can leave and continue later.</p></div>
+    <ol class="steps" style="grid-template-columns: repeat(5, minmax(0, 1fr))"><sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><li class="{{s.cls}}"><span></span><a href="#" onClick="{{s.go}}" style="text-decoration: none; color: inherit">{{s.n}}. {{s.label}}</a></li></sc-for></ol>
+
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+      <section class="card">
+        <div class="card-h"><div><h2>Source and destinations</h2><p>The source store's products are the originals. The destinations receive copies.</p></div></div>
+        <div class="card-b grid g-2">
+          <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-weight: 600; margin-bottom: 6px">Source store</legend>
+            <label style="display: flex; gap: 8px; align-items: center; border: 2px solid #2271b1; background: #f0f6fc; padding: 10px 12px"><input type="radio" name="src" checked><span><strong>Northwind Main</strong> · 108,412 products · <span class="st ok">Online</span></span></label>
+            <label style="display: flex; gap: 8px; align-items: center; border: 1px solid #dcdcde; padding: 10px 12px"><input type="radio" name="src"><span>Trailhead Gear · 12,480 products</span></label>
+            <label style="display: flex; gap: 8px; align-items: center; border: 1px solid #dcdcde; padding: 10px 12px"><input type="radio" name="src"><span>Northwind EU · 52,400 products</span></label>
+          </fieldset>
+          <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-weight: 600; margin-bottom: 6px">Destination stores</legend>
+            <label style="display: flex; gap: 8px; align-items: center; border: 1px solid #dcdcde; padding: 10px 12px"><input type="checkbox" class="cb" checked><span><strong>Pinecrest Outdoor</strong> · new, 0 products · <span class="st ok">Online</span></span></label>
+            <label style="display: flex; gap: 8px; align-items: center; border: 1px solid #dcdcde; padding: 10px 12px"><input type="checkbox" class="cb" checked><span><strong>Granite Peak Supply</strong> · 14,020 existing products · <span class="st ok">Online</span></span></label>
+            <label style="display: flex; gap: 8px; align-items: center; border: 1px solid #dcdcde; padding: 10px 12px; opacity: .65"><input type="checkbox" class="cb" disabled><span>Alpine Outlet · <span class="st fail">Offline</span> · can be added later</span></label>
+          </fieldset>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+      <section class="card">
+        <div class="card-h"><div><h2>Direction and mode</h2><p>Set separately for each destination</p></div></div>
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 14px">
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+            <div style="border: 1px solid #dcdcde; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+              <div class="row" style="justify-content: space-between"><strong>Northwind Main {{m.arrow}} {{m.name}}</strong><span class="tag">{{m.summary}}</span></div>
+              <div class="grid g-2" style="gap: 10px">
+                <label style="display: flex; gap: 8px; align-items: flex-start; border: 1px solid {{m.b1}}; background: {{m.bg1}}; padding: 10px 12px; cursor: pointer"><input type="radio" name="{{m.key}}" checked="{{m.one}}" onChange="{{m.setOne}}" style="margin-top: 3px"><span><strong>One-way</strong>: Northwind Main is the source of truth. Edits on {{m.name}} are never sent back.</span></label>
+                <label style="display: flex; gap: 8px; align-items: flex-start; border: 1px solid {{m.b2}}; background: {{m.bg2}}; padding: 10px 12px; cursor: pointer"><input type="radio" name="{{m.key}}" checked="{{m.two}}" onChange="{{m.setTwo}}" style="margin-top: 3px"><span><strong>Two-way</strong>: selected fields edited on {{m.name}} are sent to Northwind Main and then to the other stores. Includes conflict checks.</span></label>
+              </div>
+              <sc-if value="{{m.one}}" hint-placeholder-val="{{ true }}"><div class="field"><label>Local edits on {{m.name}}</label><select><option>Show source fields as read-only; overwrite stray edits on the next change (recommended)</option><option>Allow edits and keep them (field stops syncing for that product)</option><option>Allow edits until the source changes that field</option></select></div></sc-if>
+              <sc-if value="{{m.two}}" hint-placeholder-val="{{ false }}"><div class="field"><span class="lab">Fields {{m.name}} may send back</span><div class="row" style="gap: 6px 16px"><label><input type="checkbox" class="cb" checked> Stock (always as + / − changes)</label><label><input type="checkbox" class="cb" checked> Short description</label><label><input type="checkbox" class="cb"> Regular price</label><label><input type="checkbox" class="cb"> Images</label><label><input type="checkbox" class="cb"> Categories</label></div><span class="help">Other fields stay one-way. Conflicts: source wins; changes within 30 s go to review.</span></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+      <section class="card">
+        <div class="card-h"><div><h2>Which products</h2><p>Counted live on Northwind Main using a lightweight ID scan</p></div><span class="tag src">108,412 found → 100,000 eligible</span></div>
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 12px">
+          <div class="row" style="gap: 6px 16px"><strong>Types:</strong><label><input type="checkbox" class="cb" checked> Simple</label><label><input type="checkbox" class="cb" checked> Variable</label><label><input type="checkbox" class="cb" checked> Grouped</label><label><input type="checkbox" class="cb"> External / Affiliate</label><span class="muted">Subscriptions (1,904): not supported, skipped</span></div>
+          <div class="row"><strong>Exclude if</strong><select class="wp-input"><option>Product category</option><option>Tag</option><option>Brand</option><option>Product IDs</option><option>SKU pattern</option><option>Status</option></select><select class="wp-input"><option>is any of</option></select><span class="tag">Clearance ×</span><span class="tag">Internal use ×</span><button type="button" class="button">+ Add condition</button></div>
+          <div class="row"><strong>Exclude product IDs</strong><input type="text" class="wp-input" value="10011, 10102, 10450-10460" style="width: 280px"></div>
+          <div class="row"><label><input type="checkbox" class="cb" checked> Skip drafts and private products</label></div>
+          <div class="notice notice-info"><p>Skipped: 5,120 by category · 1,904 unsupported type · 1,388 drafts or private. Skipped products are listed in the job and are not errors.</p></div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+      <section class="card">
+        <div class="card-h"><div><h2>Fields per destination</h2><p>Excluded fields are never sent, so the destination keeps its own value. It is never cleared.</p></div>
+          <div class="svmp-nav" style="border: 1px solid #dcdcde; padding: 0 6px" role="tablist"><sc-for list="{{destTabs}}" as="d" hint-placeholder-count="2"><a href="#" class="{{d.cls}}" role="tab" onClick="{{d.pick}}">{{d.name}}</a></sc-for></div></div>
+        <div class="card-b"><div class="tbl-wrap"><table class="widefat">
+          <thead><tr><th scope="col">Field</th><th scope="col">Applies to</th><th scope="col">Sync to {{destName}}</th><th scope="col">Rule comes from</th></tr></thead>
+          <tbody><sc-for list="{{fields}}" as="f" hint-placeholder-count="14"><tr><th scope="row">{{f.name}}</th><td class="muted">{{f.types}}</td><td><label style="display: inline-flex; gap: 6px; align-items: center"><input type="checkbox" class="cb" checked="{{f.on}}" onChange="{{f.flip}}">{{f.onLabel}}</label></td><td><span class="tag {{f.srcCls}}">{{f.src}}</span></td></tr></sc-for></tbody>
+        </table></div></div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s5}}" hint-placeholder-val="{{ false }}">
+      <section class="card">
+        <div class="card-h"><div><h2>Review and dry run</h2><p>Calculated on the hub without changing any store</p></div></div>
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 14px">
+          <div class="tbl-wrap"><table class="widefat">
+            <thead><tr><th scope="col">Destination</th><th scope="col">Mode</th><th scope="col">Will create</th><th scope="col">Will link by SKU</th><th scope="col">Will update</th><th scope="col">Need review</th><th scope="col">Speed profile</th></tr></thead>
+            <tbody><tr><td><strong>Pinecrest Outdoor</strong></td><td>One-way</td><td>100,000</td><td>0</td><td>0</td><td>0</td><td>VPS (batch 50 · 3 parallel)</td></tr><tr><td><strong>Granite Peak Supply</strong></td><td>Two-way (2 fields)</td><td>98,760</td><td>1,240</td><td>1,240</td><td>17</td><td>Managed WP (batch 25 · 2 parallel)</td></tr></tbody>
+          </table></div>
+          <div class="notice notice-warning"><p><strong>Existing data on Granite Peak Supply will be overwritten</strong> for 1,240 linked products: name, regular price, images, attributes. <strong>Kept as they are:</strong> description and sale price (excluded), and categories (mapped). <a href="#">Download the list (CSV)</a></p></div>
+          <label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" class="cb" checked="{{ack}}" onChange="{{flipAck}}">I understand that 1,240 products on Granite Peak Supply will be updated.</label>
+          <div class="grid g-2"><div class="field"><label>When</label><select><option>Start now</option><option>Start in the next quiet hours (01:00–06:00 store time)</option></select></div><div class="field"><label>Estimated duration</label><input type="text" readonly value="About 4–6 hours (fields), media follows. A rough guide only, not a promise."></div></div>
+          <div class="notice notice-info"><p>The job runs on the hub's background workers. You can close this page or log out. Live product changes keep priority over this job.</p></div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{started}}" hint-placeholder-val="{{ false }}"><div class="notice notice-success"><p><strong>Job created: Initial sync #24.</strong> It is queued on the hub and will start within a minute. <a href="JobDetail.dc.html">View progress</a>. You can leave this page.</p></div></sc-if>
+
+    <div class="row" style="justify-content: space-between"><button type="button" class="components-button is-tertiary" onClick="{{back}}" disabled="{{first}}">Back</button><div class="row"><span class="help">Draft saved 4 s ago</span><button type="button" class="components-button is-primary" onClick="{{next}}" disabled="{{nextDisabled}}">{{nextLabel}}</button></div></div>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 1, mode: { pc: 'one', gp: 'two' }, dest: 'gp', off: { gp: { desc: true, sale: true } , pc: { sale: true } }, ack: false, started: false }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const N = ['Stores', 'Direction & mode', 'Products', 'Fields', 'Review & start'];
+    const mk = (key, name) => { const one = st.mode[key] === 'one'; return { key: 'mode-' + key, name: name, one: one, two: !one, arrow: one ? '→' : '⇄', summary: one ? 'One-way' : 'Two-way', b1: one ? '#2271b1' : '#dcdcde', bg1: one ? '#f0f6fc' : '#fff', b2: !one ? '#2271b1' : '#dcdcde', bg2: !one ? '#f0f6fc' : '#fff', setOne: () => { const m = Object.assign({}, self.state.mode); m[key] = 'one'; self.setState({ mode: m }); }, setTwo: () => { const m = Object.assign({}, self.state.mode); m[key] = 'two'; self.setState({ mode: m }); } }; };
+    const F = [['name', 'Product name', 'All'], ['short', 'Short description', 'All'], ['desc', 'Description', 'All'], ['price', 'Regular price', 'Simple, variations'], ['sale', 'Sale price', 'Simple, variations'], ['stock', 'Stock quantity', 'Products and variations with Manage stock'], ['stockStatus', 'Stock status', 'All except grouped'], ['sku', 'SKU', 'All'], ['images', 'Images & gallery', 'All'], ['cats', 'Categories & tags', 'All'], ['attrs', 'Attributes & variations', 'Variable'], ['ship', 'Shipping class, weight & dimensions', 'All except external & virtual'], ['tax', 'Tax status & class', 'All except grouped'], ['url', 'Product URL & button text', 'External only'], ['meta', 'Allow-listed custom fields', 'All']];
+    const d = st.dest; const offs = st.off[d] || {};
+    const globalOff = { sale: true };
+    const fields = F.map((f) => { const on = !offs[f[0]]; const overridden = (!!offs[f[0]]) !== (!!globalOff[f[0]]); return { name: f[1], types: f[2], on: on, onLabel: on ? 'Sync' : 'Excluded: keep store value', src: overridden ? 'Overridden for this store' : 'Inherited: network default', srcCls: overridden ? 'src' : '', flip: () => { const o = JSON.parse(JSON.stringify(self.state.off)); o[d] = o[d] || {}; o[d][f[0]] = !o[d][f[0]]; self.setState({ off: o }); } }; });
+    return {
+      steps: N.map((n, i) => ({ n: i + 1, label: n, cls: i + 1 < st.step ? 'done' : (i + 1 === st.step ? 'cur' : ''), go: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ step: i + 1 }); } })),
+      s1: st.step === 1, s2: st.step === 2, s3: st.step === 3, s4: st.step === 4, s5: st.step === 5,
+      modes: [mk('pc', 'Pinecrest Outdoor'), mk('gp', 'Granite Peak Supply')],
+      destTabs: [['pc', 'Pinecrest Outdoor'], ['gp', 'Granite Peak Supply']].map((x) => ({ name: x[1], cls: st.dest === x[0] ? 'active' : '', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ dest: x[0] }); } })),
+      destName: d === 'gp' ? 'Granite Peak Supply' : 'Pinecrest Outdoor', fields: fields,
+      ack: st.ack, flipAck: () => self.setState({ ack: !self.state.ack }), started: st.started,
+      first: st.step === 1, back: () => self.setState({ step: Math.max(1, self.state.step - 1), started: false }),
+      next: () => { if (self.state.step < 5) self.setState({ step: self.state.step + 1 }); else self.setState({ started: true }); },
+      nextLabel: st.step < 5 ? 'Continue' : 'Start background job', nextDisabled: st.step === 5 && !st.ack
+    };
+  }
+}
+</script>
+</body>
+</html>

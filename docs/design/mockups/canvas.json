@@ -1,0 +1,18 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-10-16T06:10:00Z"},"title":"Svmpforge Product Sync: WP-admin Mockups (Round 3)","launch":{"view":"canvas"},"pages":[],"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":2100,"title":"Hub · Overview","expand":"fill","is_interactive":true},
+"Jobs.dc.html":{"x":1520,"y":0,"w":1440,"h":1050,"title":"Hub · Background job monitor","expand":"fill","is_interactive":true},
+"JobDetail.dc.html":{"x":3040,"y":0,"w":1440,"h":2150,"title":"Hub · Initial sync dashboard / persistent job details (Tweaks: state)","expand":"fill","is_interactive":true},
+"SetupWizard.dc.html":{"x":0,"y":2470,"w":1440,"h":1150,"title":"Hub · Sync setup wizard","expand":"fill","is_interactive":true},
+"Monitor.dc.html":{"x":1520,"y":2470,"w":1440,"h":1500,"title":"Hub · Live queue (list table)","expand":"fill","is_interactive":true},
+"Failures.dc.html":{"x":3040,"y":2470,"w":1440,"h":1650,"title":"Hub · Failed synchronization center","expand":"fill","is_interactive":true},
+"Relationships.dc.html":{"x":0,"y":4500,"w":1440,"h":1500,"title":"Hub · Relationships: one-way / two-way & per-store rules","expand":"fill","is_interactive":true},
+"Performance.dc.html":{"x":1520,"y":4500,"w":1440,"h":1650,"title":"Hub · Performance controls","expand":"fill","is_interactive":true},
+"Health.dc.html":{"x":3040,"y":4500,"w":1440,"h":1150,"title":"Hub · Destination health","expand":"fill","is_interactive":true},
+"Reconcile.dc.html":{"x":0,"y":6550,"w":1440,"h":1300,"title":"Hub · Product reconciliation","expand":"fill","is_interactive":true},
+"Websites.dc.html":{"x":1520,"y":6550,"w":1440,"h":1650,"title":"Hub · Websites, connect wizard & disconnect","expand":"fill","is_interactive":true},
+"ProductDetail.dc.html":{"x":3040,"y":6550,"w":1440,"h":1900,"title":"Hub · Product sync details, fields, variations, conflict","expand":"fill","is_interactive":true},
+"Rules.dc.html":{"x":0,"y":8850,"w":1440,"h":2400,"title":"Hub · Settings: network default rules","expand":"fill","is_interactive":true},
+"Products.dc.html":{"x":1520,"y":8850,"w":1440,"h":1150,"title":"Store · Products list with Product Sync column","expand":"fill","is_interactive":true},
+"ProductEdit.dc.html":{"x":3040,"y":8850,"w":1440,"h":1150,"title":"Store · Edit product: Product Sync tab & meta box (Tweaks: mode)","expand":"fill","is_interactive":true}},
+"order":["Main.dc.html","Jobs.dc.html","JobDetail.dc.html","SetupWizard.dc.html","Monitor.dc.html","Failures.dc.html","Relationships.dc.html","Performance.dc.html","Health.dc.html","Reconcile.dc.html","Websites.dc.html","ProductDetail.dc.html","Rules.dc.html","Products.dc.html","ProductEdit.dc.html"],
+"notes":{"row1":{"x":0,"y":-300,"text":"Background jobs: overview, job monitor, persistent job details","kind":"title1","maxW":4480},"row2":{"x":0,"y":2170,"text":"Starting a sync, the live queue, failure recovery","kind":"title1","maxW":4480},"row3":{"x":0,"y":4200,"text":"One-way / two-way relationships, performance, store health","kind":"title1","maxW":4480},"row4":{"x":0,"y":6250,"text":"Reconciliation, websites, product relationships","kind":"title1","maxW":4480},"row5":{"x":0,"y":8550,"text":"Network rules and native WooCommerce screens on every store","kind":"title1","maxW":4480}},"designSystems":[]}

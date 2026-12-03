@@ -1,0 +1,1088 @@
+/* Svmpforge Product Sync admin console: the Round-3 mockup stylesheet (docs/design/mockups/svmp-wp.css),
+scoped to .svmp-app so it styles only this plugin's screens
+Mirrors WordPress admin (common.css / list-tables.css / forms.css),
+@wordpress/components (Card, Button, TabPanel, Notice, Modal, ToggleControl)
+and WooCommerce admin patterns (order-status pills, SummaryList). */
+.svmp-app{
+--wp-admin-theme-color:#2271b1;
+--wp-admin-theme-color-darker-10:#135e96;
+--wp-admin-theme-color-darker-20:#0a4b78;
+--wp-bg:#f0f0f1;
+--wp-white:#fff;
+--wp-gray-900:#1d2327;
+--wp-gray-800:#2c3338;
+--wp-gray-700:#3c434a;
+--wp-gray-600:#50575e;
+--wp-gray-500:#646970;
+--wp-gray-300:#a7aaad;
+--wp-gray-200:#c3c4c7;
+--wp-gray-100:#dcdcde;
+--wp-gray-50:#f6f7f7;
+--wp-gray-0:#f6f7f7;
+--wp-red:#d63638;
+--wp-red-dark:#b32d2e;
+--wp-yellow:#dba617;
+--wp-green:#00a32a;
+--wp-green-dark:#008a20;
+--wp-blue-info:#72aee6;
+--card-border:rgba(0,0,0,.1);
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+--mono:Consolas,Monaco,monospace;
+}
+.svmp-app *{
+box-sizing:border-box}
+.svmp-app{
+margin:0;
+background:var(--wp-bg);
+color:var(--wp-gray-900);
+font:13px/1.4em var(--font);
+-webkit-font-smoothing:subpixel-antialiased}
+.svmp-app a{
+color:var(--wp-admin-theme-color);
+text-decoration:underline;
+text-underline-offset:2px}
+.svmp-app a:hover{
+color:var(--wp-admin-theme-color-darker-10)}
+.svmp-app a:focus,.svmp-app button:focus-visible,.svmp-app input:focus-visible,.svmp-app select:focus-visible{
+outline:2px solid var(--wp-admin-theme-color);
+outline-offset:1px;
+box-shadow:none}
+.svmp-app .mono,.svmp-app code{
+font-family:var(--mono);
+font-size:12px}
+.svmp-app .muted{
+color:var(--wp-gray-500)}
+.svmp-app .ink2{
+color:var(--wp-gray-600)}
+.svmp-app .sr{
+position:absolute;
+width:1px;
+height:1px;
+overflow:hidden;
+clip:rect(0 0 0 0);
+white-space:nowrap}
+/* WooCommerce admin header (wc_admin_register_page) */
+.svmp-app .wc-header{
+background:#fff;
+border-bottom:1px solid #dcdcde;
+min-height:60px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:0 20px;
+flex-wrap:wrap}
+.svmp-app .wc-header h1{
+font-size:14px;
+font-weight:600;
+margin:0;
+display:flex;
+gap:6px;
+align-items:center;
+color:#1e1e1e}
+.svmp-app .wc-header h1 .bc{
+font-weight:400;
+color:var(--wp-gray-500)}
+.svmp-app .wc-header .hdr-r{
+display:flex;
+gap:16px;
+align-items:center;
+font-size:13px}
+.svmp-app .role-pill{
+display:inline-flex;
+align-items:center;
+gap:6px;
+border:1px solid var(--wp-gray-100);
+border-radius:2px;
+padding:3px 8px;
+font-size:12px;
+color:var(--wp-gray-700);
+background:var(--wp-gray-50)}
+.svmp-app .svmp-nav{
+background:#fff;
+border-bottom:1px solid #dcdcde;
+padding:0 12px;
+display:flex;
+flex-wrap:wrap;
+gap:0}
+.svmp-app .svmp-nav a{
+display:inline-flex;
+align-items:center;
+gap:6px;
+padding:0 12px;
+min-height:48px;
+color:#1e1e1e;
+text-decoration:none;
+font-size:13px;
+font-weight:500;
+box-shadow:inset 0 0 0 0 var(--wp-admin-theme-color)}
+.svmp-app .svmp-nav a:hover{
+color:var(--wp-admin-theme-color)}
+.svmp-app .svmp-nav a.active{
+box-shadow:inset 0 -3px 0 0 var(--wp-admin-theme-color);
+color:#1e1e1e;
+font-weight:600}
+.svmp-app .svmp-nav .count{
+font-size:11px;
+font-weight:600;
+border-radius:9px;
+padding:0 6px;
+line-height:17px;
+background:#dcdcde;
+color:#1d2327}
+.svmp-app .svmp-nav .count.red{
+background:#d63638;
+color:#fff}
+.svmp-app .svmp-nav .count.amb{
+background:#f0c33c;
+color:#1d2327}
+.svmp-app .wrap{
+padding:20px 20px 60px;
+display:flex;
+flex-direction:column;
+gap:16px;
+max-width:1600px;
+width:100%}
+.svmp-app .wp-heading-inline{
+font-size:23px;
+font-weight:400;
+line-height:1.3;
+margin:0;
+display:inline-block}
+.svmp-app .page-title-action{
+display:inline-flex;
+align-items:center;
+border:1px solid var(--wp-admin-theme-color);
+border-radius:3px;
+color:var(--wp-admin-theme-color);
+background:#f6f7f7;
+padding:4px 8px;
+font-size:13px;
+line-height:1.5;
+font-weight:500;
+text-decoration:none;
+margin-left:8px;
+vertical-align:middle}
+.svmp-app .page-title-action:hover{
+background:#f0f0f1;
+color:var(--wp-admin-theme-color-darker-10)}
+.svmp-app .head{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+align-items:center;
+justify-content:space-between}
+.svmp-app .desc{
+margin:4px 0 0;
+color:var(--wp-gray-600);
+font-size:13px}
+.svmp-app .row{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+align-items:center}
+.svmp-app .spacer{
+flex:1}
+.svmp-app .sample{
+display:inline-block;
+font-size:11px;
+font-weight:600;
+letter-spacing:.03em;
+text-transform:uppercase;
+color:#614200;
+background:#fcf9e8;
+border:1px solid #f0c33c;
+border-radius:2px;
+padding:1px 6px;
+vertical-align:middle;
+margin-left:8px}
+/* ---------- @wordpress/components look ---------- */
+.svmp-app .components-button{
+display:inline-flex;
+align-items:center;
+gap:4px;
+height:36px;
+padding:6px 12px;
+border:0;
+border-radius:2px;
+background:transparent;
+color:var(--wp-gray-900);
+font:13px var(--font);
+cursor:pointer;
+white-space:nowrap;
+text-decoration:none}
+.svmp-app .components-button.is-primary{
+background:var(--wp-admin-theme-color);
+color:#fff}
+.svmp-app .components-button.is-primary:hover{
+background:var(--wp-admin-theme-color-darker-10);
+color:#fff}
+.svmp-app .components-button.is-secondary{
+box-shadow:inset 0 0 0 1px var(--wp-admin-theme-color);
+color:var(--wp-admin-theme-color);
+background:transparent}
+.svmp-app .components-button.is-secondary:hover{
+box-shadow:inset 0 0 0 1px var(--wp-admin-theme-color-darker-10);
+color:var(--wp-admin-theme-color-darker-10);
+background:rgba(34,113,177,.04)}
+.svmp-app .components-button.is-tertiary{
+color:var(--wp-admin-theme-color)}
+.svmp-app .components-button.is-tertiary:hover{
+background:rgba(34,113,177,.06)}
+.svmp-app .components-button.is-destructive{
+box-shadow:inset 0 0 0 1px #cc1818;
+color:#cc1818}
+.svmp-app .components-button.is-destructive.is-primary{
+background:#cc1818;
+color:#fff;
+box-shadow:none}
+.svmp-app .components-button.is-small{
+height:30px;
+padding:4px 10px;
+font-size:12px}
+.svmp-app .components-button[disabled]{
+opacity:.45;
+cursor:default}
+.svmp-app .components-button.has-icon-only{
+width:36px;
+padding:6px;
+justify-content:center}
+.svmp-app .card{
+background:#fff;
+box-shadow:0 0 0 1px var(--card-border);
+border-radius:2px;
+min-width:0}
+.svmp-app .card-h{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+align-items:center;
+justify-content:space-between;
+padding:12px 24px;
+border-bottom:1px solid var(--card-border);
+min-height:56px}
+.svmp-app .card-h h2{
+font-size:14px;
+font-weight:600;
+margin:0;
+line-height:1.4}
+.svmp-app .card-h p{
+margin:0;
+color:var(--wp-gray-600);
+font-size:12px}
+.svmp-app .card-b{
+padding:16px 24px}
+.svmp-app .card-f{
+padding:12px 24px;
+border-top:1px solid var(--card-border);
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+align-items:center}
+.svmp-app .grid{
+display:grid;
+gap:16px}
+.svmp-app .g-2{
+grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.svmp-app .g-3{
+grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.svmp-app .g-main{
+grid-template-columns:minmax(0,2fr) minmax(min(100%,340px),1fr)}
+@media (max-width:1180px){
+.svmp-app .g-main{
+grid-template-columns:minmax(0,1fr)}
+}
+/* WooCommerce Analytics-style summary list */
+.svmp-app .summary{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+background:#fff;
+box-shadow:0 0 0 1px var(--card-border);
+border-radius:2px}
+.svmp-app .summary .it{
+padding:16px 20px;
+border-right:1px solid #e0e0e0;
+border-bottom:1px solid #e0e0e0;
+display:flex;
+flex-direction:column;
+gap:6px;
+min-width:0;
+color:inherit;
+text-decoration:none;
+margin:0 -1px -1px 0}
+.svmp-app a.it:hover{
+background:#f6f7f7}
+.svmp-app .summary .lbl{
+font-size:13px;
+color:#1e1e1e;
+display:flex;
+gap:6px;
+align-items:center;
+flex-wrap:wrap}
+.svmp-app .summary .val{
+font-size:24px;
+line-height:1.2;
+font-weight:400;
+font-variant-numeric:tabular-nums;
+color:#1e1e1e}
+.svmp-app .summary .sub{
+font-size:12px;
+color:var(--wp-gray-600)}
+.svmp-app .delta{
+display:inline-block;
+font-size:11px;
+font-weight:600;
+border-radius:2px;
+padding:0 5px;
+line-height:18px}
+.svmp-app .delta.up{
+background:#e6f5e9;
+color:#006b1a}
+.svmp-app .delta.down{
+background:#fbeaea;
+color:#a00}
+.svmp-app .summary .it.bad .val{
+color:#b32d2e}
+/* status pill (WooCommerce .order-status pattern) + glyph */
+.svmp-app .st{
+display:inline-flex;
+align-items:center;
+gap:5px;
+line-height:2em;
+padding:0 .8em;
+border-radius:4px;
+font-size:12px;
+white-space:nowrap;
+background:#e5e5e5;
+color:#454545;
+border-bottom:1px solid rgba(0,0,0,.05)}
+.svmp-app .st::before{
+font-weight:700;
+font-size:11px}
+.svmp-app .st.ok{
+background:#c6e1c6;
+color:#2c4700}
+.svmp-app .st.ok::before{
+content:"\2713"}
+.svmp-app .st.fail{
+background:#eba3a3;
+color:#570000}
+.svmp-app .st.fail::before{
+content:"\2715"}
+.svmp-app .st.dead{
+background:#570000;
+color:#fff}
+.svmp-app .st.dead::before{
+content:"\2298"}
+.svmp-app .st.pend{
+background:#f8dda7;
+color:#573b00}
+.svmp-app .st.pend::before{
+content:"\25F7"}
+.svmp-app .st.proc{
+background:#c8d7e1;
+color:#003d66}
+.svmp-app .st.proc::before{
+content:"\21BB"}
+.svmp-app .st.conf{
+background:#dcd3f5;
+color:#3c2a7a}
+.svmp-app .st.conf::before{
+content:"\21C4"}
+.svmp-app .st.paus{
+background:#e5e5e5;
+color:#454545}
+.svmp-app .st.paus::before{
+content:"\2016"}
+.svmp-app .st.excl{
+background:#f0f0f1;
+color:#50575e;
+border:1px dashed #a7aaad}
+.svmp-app .st.excl::before{
+content:"\2205"}
+.svmp-app .st.mod{
+background:#fbe5d6;
+color:#7a3300}
+.svmp-app .st.mod::before{
+content:"\270E"}
+.svmp-app .st.part{
+background:#f8dda7;
+color:#573b00}
+.svmp-app .st.part::before{
+content:"\25D1"}
+.svmp-app .tag{
+display:inline-flex;
+align-items:center;
+gap:4px;
+padding:0 6px;
+line-height:20px;
+border-radius:2px;
+font-size:12px;
+background:#f0f0f1;
+color:#3c434a;
+border:1px solid #dcdcde;
+white-space:nowrap}
+.svmp-app .tag.src{
+background:#f0f6fc;
+color:#0a4b78;
+border-color:#c5d9ed}
+.svmp-app .tag.cpy{
+background:#edfaef;
+color:#005c12;
+border-color:#b8e6bf}
+/* WP notices */
+.svmp-app .notice{
+background:#fff;
+border:1px solid #c3c4c7;
+border-left-width:4px;
+box-shadow:0 1px 1px rgba(0,0,0,.04);
+padding:8px 12px;
+display:flex;
+gap:10px;
+align-items:flex-start;
+margin:0}
+.svmp-app .notice p{
+margin:.3em 0}
+.svmp-app .notice-error{
+border-left-color:#d63638}
+.svmp-app .notice-warning{
+border-left-color:#dba617}
+.svmp-app .notice-success{
+border-left-color:#00a32a}
+.svmp-app .notice-info{
+border-left-color:#72aee6}
+.svmp-app .notice .acts{
+margin-left:auto;
+display:flex;
+gap:8px;
+flex:none;
+align-items:center;
+flex-wrap:wrap}
+/* WP list table */
+.svmp-app .subsubsub{
+list-style:none;
+margin:0;
+padding:0;
+display:flex;
+flex-wrap:wrap;
+gap:0;
+font-size:13px;
+color:#646970}
+.svmp-app .subsubsub li{
+white-space:nowrap}
+.svmp-app .subsubsub li + li::before{
+content:"|";
+padding:0 6px;
+color:#a7aaad}
+.svmp-app .subsubsub a{
+text-decoration:none}
+.svmp-app .subsubsub a.current{
+color:#000;
+font-weight:600}
+.svmp-app .subsubsub .count{
+color:#50575e;
+font-weight:400}
+.svmp-app .tablenav{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+align-items:center;
+min-height:30px}
+.svmp-app .tablenav select,.svmp-app .wp-input,.svmp-app select.wp-input{
+min-height:30px;
+border:1px solid #8c8f94;
+border-radius:3px;
+padding:0 24px 0 8px;
+font:13px var(--font);
+background:#fff;
+color:#2c3338}
+.svmp-app .wp-input{
+padding:0 8px}
+.svmp-app .button{
+display:inline-flex;
+align-items:center;
+gap:4px;
+min-height:30px;
+padding:0 10px;
+border:1px solid var(--wp-admin-theme-color);
+border-radius:3px;
+background:#f6f7f7;
+color:var(--wp-admin-theme-color);
+font:13px var(--font);
+cursor:pointer;
+white-space:nowrap;
+text-decoration:none;
+line-height:2.15}
+.svmp-app .button:hover{
+background:#f0f0f1;
+border-color:#0a4b78;
+color:#0a4b78}
+.svmp-app .button-primary{
+background:var(--wp-admin-theme-color);
+color:#fff}
+.svmp-app .button-primary:hover{
+background:#135e96;
+color:#fff}
+.svmp-app .button-link-delete{
+color:#b32d2e;
+background:none;
+border:0;
+cursor:pointer;
+font:inherit;
+text-decoration:underline;
+padding:0}
+.svmp-app .tablenav-pages{
+margin-left:auto;
+display:flex;
+gap:4px;
+align-items:center;
+color:#50575e}
+.svmp-app .tablenav-pages .pg{
+display:inline-grid;
+place-items:center;
+min-width:30px;
+min-height:30px;
+border:1px solid #2271b1;
+border-radius:3px;
+background:#f6f7f7;
+color:#2271b1;
+text-decoration:none;
+font-size:16px}
+.svmp-app .tablenav-pages .pg.dis{
+border-color:#dcdcde;
+color:#a7aaad}
+.svmp-app .tbl-wrap{
+overflow-x:auto;
+background:#fff;
+border:1px solid #c3c4c7;
+box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.svmp-app table.widefat{
+border-collapse:collapse;
+width:100%;
+font-size:13px;
+background:#fff}
+.svmp-app table.widefat th,.svmp-app table.widefat td{
+padding:8px 10px;
+text-align:left;
+vertical-align:top}
+.svmp-app table.widefat thead th,.svmp-app table.widefat tfoot th{
+font-weight:400;
+color:#2c3338;
+border-bottom:1px solid #c3c4c7;
+white-space:nowrap;
+line-height:1.4em;
+padding:8px 10px}
+.svmp-app table.widefat thead th.sorted a,.svmp-app table.widefat thead th.sortable a{
+color:#2c3338;
+text-decoration:none;
+display:inline-flex;
+gap:4px}
+.svmp-app table.widefat thead th.sortable a::after{
+content:"\2195";
+color:#a7aaad}
+.svmp-app table.widefat thead th.sorted a::after{
+content:"\25BE";
+color:#2c3338}
+.svmp-app table.widefat tbody tr:nth-child(odd){
+background:#f6f7f7}
+.svmp-app table.widefat tbody tr.sel{
+background:#f0f6fc !important}
+.svmp-app table.widefat .check-column{
+width:2.2em;
+padding:10px 0 0 10px}
+.svmp-app table.widefat .column-primary strong a{
+font-weight:600;
+text-decoration:none}
+.svmp-app .row-actions{
+font-size:12px;
+color:#a7aaad;
+padding-top:3px;
+visibility:hidden;
+display:flex;
+gap:0;
+flex-wrap:wrap}
+.svmp-app tr:hover .row-actions,.svmp-app tr:focus-within .row-actions,.svmp-app .row-actions.show{
+visibility:visible}
+.svmp-app .row-actions span + span::before{
+content:"|";
+padding:0 4px;
+color:#a7aaad}
+.svmp-app .row-actions a{
+text-decoration:none}
+.svmp-app .row-actions .delete a,.svmp-app .row-actions .trash a{
+color:#b32d2e}
+.svmp-app input[type=checkbox].cb{
+width:16px;
+height:16px;
+accent-color:var(--wp-admin-theme-color);
+margin:0}
+.svmp-app .thumb{
+width:40px;
+height:40px;
+border-radius:2px;
+flex:none;
+display:grid;
+place-items:center;
+font-size:11px;
+font-weight:600;
+color:#fff}
+.svmp-app .pcell{
+display:flex;
+gap:10px;
+align-items:flex-start;
+min-width:230px}
+.svmp-app .screen-meta-links{
+display:flex;
+justify-content:flex-end;
+gap:6px;
+margin:-8px 0 -8px}
+.svmp-app .screen-meta-links button{
+border:1px solid #c3c4c7;
+border-top:0;
+background:#fff;
+border-radius:0 0 4px 4px;
+padding:3px 16px 3px 10px;
+font:13px var(--font);
+color:#646970;
+cursor:pointer}
+.svmp-app .screen-meta{
+background:#fff;
+border:1px solid #c3c4c7;
+padding:12px 16px;
+box-shadow:0 1px 1px rgba(0,0,0,.04)}
+/* forms & toggles (@wordpress/components ToggleControl look) */
+.svmp-app .toggle{
+width:36px;
+height:18px;
+border-radius:9px;
+background:#fff;
+border:1px solid #1e1e1e;
+position:relative;
+cursor:pointer;
+flex:none;
+padding:0}
+.svmp-app .toggle::after{
+content:"";
+position:absolute;
+top:2px;
+left:2px;
+width:12px;
+height:12px;
+border-radius:50%;
+background:#1e1e1e;
+transition:left .1s}
+.svmp-app .toggle.on{
+background:var(--wp-admin-theme-color);
+border-color:var(--wp-admin-theme-color)}
+.svmp-app .toggle.on::after{
+left:20px;
+background:#fff}
+.svmp-app .field{
+display:flex;
+flex-direction:column;
+gap:6px;
+font-size:13px}
+.svmp-app .field label,.svmp-app .field .lab{
+font-weight:500;
+font-size:11px;
+text-transform:uppercase;
+letter-spacing:.02em;
+color:#1e1e1e}
+.svmp-app .field input[type=text],.svmp-app .field input[type=url],.svmp-app .field select{
+min-height:36px;
+border:1px solid #949494;
+border-radius:2px;
+padding:0 10px;
+font:13px var(--font);
+background:#fff}
+.svmp-app .help{
+font-size:12px;
+color:#50575e}
+/* charts */
+.svmp-app .chart{
+position:relative}
+.svmp-app .bars{
+display:flex;
+align-items:flex-end;
+gap:4px;
+border-bottom:1px solid #dcdcde}
+.svmp-app .bar{
+flex:1;
+display:flex;
+flex-direction:column-reverse;
+gap:2px;
+min-width:0;
+height:100%}
+.svmp-app .bar span{
+display:block;
+width:100%;
+border-radius:2px 2px 0 0}
+.svmp-app .bar:hover span{
+filter:brightness(.9)}
+.svmp-app .xax{
+display:flex;
+gap:4px;
+font-size:11px;
+color:#50575e;
+margin-top:6px}
+.svmp-app .xax span{
+flex:1;
+text-align:center;
+min-width:0;
+overflow:hidden;
+white-space:nowrap}
+.svmp-app .legend{
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+font-size:12px;
+color:#3c434a}
+.svmp-app .legend span{
+display:inline-flex;
+gap:6px;
+align-items:center}
+.svmp-app .sw{
+width:10px;
+height:10px;
+border-radius:2px;
+display:inline-block}
+.svmp-app .gridlines{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+pointer-events:none}
+.svmp-app .gridlines div{
+border-top:1px solid #f0f0f0}
+.svmp-app .tip{
+position:absolute;
+z-index:5;
+background:#1e1e1e;
+color:#fff;
+border-radius:2px;
+padding:8px 10px;
+font-size:12px;
+pointer-events:none;
+min-width:160px;
+box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.svmp-app .tip-r{
+display:flex;
+justify-content:space-between;
+gap:16px}
+.svmp-app .hbar{
+display:grid;
+grid-template-columns:minmax(110px,160px) minmax(0,1fr) 56px;
+gap:10px;
+align-items:center;
+font-size:12.5px;
+padding:4px 0}
+.svmp-app .hbar-t{
+height:10px;
+background:#f0f0f1;
+border-radius:2px;
+overflow:hidden}
+.svmp-app .hbar-t span{
+display:block;
+height:100%}
+.svmp-app .hbar-v{
+text-align:right;
+font-variant-numeric:tabular-nums;
+color:#3c434a}
+.svmp-app .health{
+display:flex;
+gap:2px;
+align-items:flex-end;
+height:22px}
+.svmp-app .health span{
+flex:1;
+min-width:3px;
+border-radius:1px}
+/* feed */
+.svmp-app .feed{
+display:flex;
+flex-direction:column}
+.svmp-app .fi{
+display:grid;
+grid-template-columns:minmax(0,1fr) auto;
+gap:4px 10px;
+padding:10px 0;
+border-bottom:1px solid #f0f0f1}
+.svmp-app .fi:last-child{
+border-bottom:0}
+.svmp-app .fi-t{
+font-size:13px}
+.svmp-app .fi-m{
+font-size:12px;
+color:#50575e;
+display:flex;
+flex-wrap:wrap;
+gap:4px 10px;
+align-items:center;
+grid-column:1/-1}
+.svmp-app .fi-time{
+font-size:12px;
+color:#50575e;
+white-space:nowrap;
+font-variant-numeric:tabular-nums}
+.svmp-app .fi.new{
+animation:svmp-flash 1.6s ease-out}
+@keyframes svmp-flash{
+from{
+background:#f0f6fc}
+to{
+background:transparent}
+}
+.svmp-app .live{
+display:inline-flex;
+align-items:center;
+gap:6px;
+font-size:12px;
+color:#007017}
+.svmp-app .live i{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#00a32a;
+animation:svmp-pulse 2s infinite}
+@keyframes svmp-pulse{
+0%{
+box-shadow:0 0 0 0 rgba(0,163,42,.45)}
+70%{
+box-shadow:0 0 0 6px rgba(0,163,42,0)}
+100%{
+box-shadow:0 0 0 0 rgba(0,163,42,0)}
+}
+/* misc */
+.svmp-app .kv{
+display:grid;
+grid-template-columns:minmax(120px,170px) minmax(0,1fr);
+gap:8px 14px;
+font-size:13px;
+margin:0}
+.svmp-app .kv dt{
+color:#50575e}
+.svmp-app .kv dd{
+margin:0;
+min-width:0;
+overflow-wrap:anywhere}
+.svmp-app .code{
+background:#f6f7f7;
+border:1px solid #dcdcde;
+color:#1d2327;
+border-radius:2px;
+padding:10px 12px;
+font:12px/1.55 var(--mono);
+overflow-x:auto;
+white-space:pre}
+.svmp-app .split{
+display:flex;
+flex-wrap:wrap;
+gap:16px;
+align-items:flex-start}
+.svmp-app .panel{
+flex:1 1 380px;
+min-width:0}
+.svmp-app .prog{
+height:6px;
+background:#f0f0f1;
+border-radius:3px;
+overflow:hidden}
+.svmp-app .prog span{
+display:block;
+height:100%}
+.svmp-app .modal-bg{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.35);
+display:grid;
+place-items:center;
+z-index:100000;
+padding:16px}
+.svmp-app .modal{
+background:#fff;
+border-radius:2px;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+width:min(540px,100%);
+max-height:calc(100vh - 32px);
+display:flex;
+flex-direction:column;
+overflow:hidden}
+.svmp-app .modal-h{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 16px 0 24px;
+min-height:60px;
+border-bottom:1px solid #ddd}
+.svmp-app .modal-h h2{
+font-size:16px;
+font-weight:600;
+margin:0}
+.svmp-app .modal-b{
+padding:20px 24px;
+display:flex;
+flex-direction:column;
+gap:14px;
+overflow:auto;
+min-height:0}
+.svmp-app .modal-f{
+padding:12px 24px 20px;
+display:flex;
+gap:8px;
+justify-content:flex-end;
+flex-wrap:wrap}
+.svmp-app .steps{
+list-style:none;
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:8px;
+margin:0;
+padding:0}
+.svmp-app .steps li{
+display:flex;
+flex-direction:column;
+gap:6px;
+font-size:12px}
+.svmp-app .steps li span{
+height:4px;
+border-radius:2px;
+background:#dcdcde}
+.svmp-app .steps li.done span,.svmp-app .steps li.cur span{
+background:var(--wp-admin-theme-color)}
+.svmp-app .steps li.cur{
+font-weight:600}
+.svmp-app .postbox{
+background:#fff;
+border:1px solid #c3c4c7;
+box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.svmp-app .postbox-h{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #c3c4c7;
+padding:0 12px;
+min-height:36px}
+.svmp-app .postbox-h h2{
+font-size:14px;
+font-weight:600;
+margin:0;
+padding:8px 0}
+.svmp-app .postbox-b{
+padding:12px}
+.svmp-app .wc-tabs{
+list-style:none;
+margin:0;
+padding:10px 0 0;
+background:#fafafa;
+border-right:1px solid #eee;
+flex:0 0 180px}
+.svmp-app .wc-tabs li a{
+display:block;
+padding:10px 12px;
+text-decoration:none;
+color:#2271b1;
+border-bottom:1px solid #eee;
+font-size:13px}
+.svmp-app .wc-tabs li.active a{
+background:#eee;
+color:#50575e;
+font-weight:400}
+.svmp-app .wc-panel{
+flex:1;
+padding:12px 18px;
+min-width:0;
+display:flex;
+flex-direction:column;
+gap:10px}
+.svmp-app .form-field{
+display:grid;
+grid-template-columns:150px minmax(0,1fr);
+gap:10px;
+align-items:start;
+font-size:13px}
+.svmp-app .form-field > label{
+padding-top:5px}
+@media (max-width:782px){
+.svmp-app .wrap{
+padding:12px 10px 40px}
+.svmp-app .card-h,.svmp-app .card-b,.svmp-app .card-f{
+padding-left:16px;
+padding-right:16px}
+.svmp-app .form-field{
+grid-template-columns:1fr}
+}
+/* ---------- WordPress core collisions inside the console ----------
+The mockups reuse core class names; core rules that would leak in are reset here. */
+#wpbody-content > .svmp-app{
+margin:0 0 0 -20px;
+min-height:calc(100vh - 32px)}
+.svmp-app .wrap{
+margin:0}
+.svmp-app .card{
+margin:0;
+padding:0;
+max-width:none;
+min-width:0;
+border:0}
+.svmp-app .subsubsub{
+float:none}
+.svmp-app .tablenav{
+height:auto;
+margin:0;
+padding:0;
+float:none}
+.svmp-app .tablenav .tablenav-pages{
+float:none;
+margin:0 0 0 auto}
+.svmp-app .notice{
+margin:0}
+.svmp-app .postbox{
+min-width:0}
+.svmp-app h2.wp-heading-inline{
+padding:0}
+.svmp-app .components-button{
+text-decoration:none}
+@media (max-width:782px){
+#wpbody-content > .svmp-app{
+margin-left:-10px}
+}
+.svmp-app .bar{
+background:none;
+border:0}
+.svmp-app .xax span{
+overflow:visible}
+.svmp-app select:not([multiple]){
+-webkit-appearance:none;
+appearance:none;
+background:#fff url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E') no-repeat right 5px top 55%;
+background-size:16px 16px;
+padding-right:24px;
+cursor:pointer}
+.svmp-app .wrap .wp-heading-inline + .page-title-action{
+margin-left:8px}
+.svmp-app .field select,.svmp-app .field input[type=text]{
+max-width:none}
+.svmp-app table.widefat thead th.sorted.asc a::after{
+content:"\25B4"}
+.svmp-app code{
+background:transparent;
+padding:0;
+margin:0;
+font-size:12px}
+.svmp-app .wrap > *{
+min-width:0}
+/* The network map: two columns of stores around the Hub on wide screens, one column on a phone. */
+.svmp-app .svmp-netmap{
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(170px,220px) minmax(0,1fr);
+align-items:center}
+@media (max-width:782px){
+.svmp-app .svmp-netmap{
+grid-template-columns:minmax(0,1fr);
+gap:10px}
+.svmp-app .svmp-netmap .svmp-netmap__line{
+display:none}
+.svmp-app .svmp-netmap > :nth-child(2){
+order:-1}
+}

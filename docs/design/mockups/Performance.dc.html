@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Performance controls</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Performance</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b></span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html" class="active" aria-current="page">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="head"><div><h2 class="wp-heading-inline">Performance controls</h2><span class="sample">Sample data</span><p class="desc">Protect every store from overload. The hub never sends more than these limits, and it slows down on its own when a store shows signs of strain.</p></div></div>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Background runner on this hub</h2><p>Sync depends on a runner that works without anyone visiting the site</p></div><span class="st ok">Healthy</span></div>
+      <div class="card-b grid g-2">
+        <dl class="kv"><dt>Runner</dt><dd><code>wp svmp worker</code> under systemd (recommended for hubs)</dd><dt>Last run</dt><dd>3 s ago · 2 workers</dd><dt>WP-Cron</dt><dd>Disabled (<code>DISABLE_WP_CRON</code>). A system cron runs <code>wp cron event run --due-now</code> every minute for other plugins.</dd><dt>Action Scheduler</dt><dd>4.x · batch 25 · time limit 25 s per request</dd><dt>Watchdog</dt><dd>Every minute · stalled jobs recovered today: 1</dd></dl>
+        <div><div class="code">[Service]
+ExecStart=/usr/bin/wp svmp worker --max-runtime=300 \
+  --memory-limit=256M --path=/var/www/hub
+Restart=always
+# Shared/managed hosting (cron loop mode):
+# * * * * * flock -n /tmp/svmp.lock wp svmp worker --max-runtime=55</div><p class="help">Shared hosting without a server cron still works, but only when the site gets traffic. Latency targets don't apply then. See the installation guide.</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Priorities</h2><p>Live product changes always come before bulk jobs</p></div></div>
+      <div class="card-b grid g-3">
+        <div class="field"><label>Reserved for live changes</label><select><option>At least 1 parallel slot per store (default)</option><option>At least 2 slots per store</option><option>Half of the slots</option></select><span class="help">With 3 slots, bulk jobs use at most 2. When no live changes are waiting, bulk can use all 3.</span></div>
+        <div class="field"><label>Media</label><select><option>Separate phase, at most 1 slot (default)</option><option>Same as fields</option></select><span class="help">Images never hold up product fields.</span></div>
+        <div class="field"><label>Reconciliation</label><select><option>Lowest priority, quiet hours only</option><option>Lowest priority, any time</option></select></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Per-store limits</h2><p>Choose a preset that matches the hosting, or set your own limits. “Now” shows the speed the adaptive control is currently using.</p></div><label style="display: inline-flex; gap: 8px; align-items: center"><button type="button" class="toggle {{adaptCls}}" role="switch" aria-checked="{{adaptive}}" aria-label="Adaptive speed control" onClick="{{flipAdapt}}"></button>Adaptive speed control</label></div>
+      <div class="card-b"><div class="tbl-wrap"><table class="widefat">
+        <thead><tr><th scope="col">Store</th><th scope="col">Preset</th><th scope="col">Batch size (max · now)</th><th scope="col">Parallel requests (max · now)</th><th scope="col">Requests / min</th><th scope="col">Quiet hours (bulk paused)</th><th scope="col">Status</th></tr></thead>
+        <tbody><sc-for list="{{stores}}" as="s" hint-placeholder-count="7"><tr>
+          <th scope="row"><strong>{{s.name}}</strong><div class="muted" style="font-weight: 400">{{s.host}}</div></th>
+          <td><select class="wp-input" aria-label="Preset for {{s.name}}" onChange="{{s.pickPreset}}"><option value="{{s.preset}}">{{s.presetLabel}}</option><option value="shared">Shared hosting</option><option value="managed">Managed WordPress</option><option value="vps">VPS / dedicated</option><option value="custom">Custom</option></select></td>
+          <td>{{s.batch}} · <strong>{{s.batchNow}}</strong></td><td>{{s.conc}} · <strong>{{s.concNow}}</strong></td><td>{{s.rpm}}</td><td>{{s.quiet}}</td><td><span class="st {{s.cls}}">{{s.state}}</span></td>
+        </tr></sc-for></tbody>
+      </table></div>
+      <div class="grid g-3" style="margin-top: 14px">
+        <div style="border: 1px solid #dcdcde; padding: 10px 12px"><strong>Shared hosting</strong><div class="help">Batch 10 · 1 request at a time · 30 per minute</div></div>
+        <div style="border: 1px solid #dcdcde; padding: 10px 12px"><strong>Managed WordPress</strong><div class="help">Batch 25 · 2 parallel · 120 per minute</div></div>
+        <div style="border: 1px solid #dcdcde; padding: 10px 12px"><strong>VPS / dedicated</strong><div class="help">Batch 50 · 4 parallel · 300 per minute</div></div>
+      </div></div>
+    </section>
+
+    <section class="grid g-2">
+      <div class="card">
+        <div class="card-h"><div><h2>Adaptive speed control</h2><p>How the hub reacts to each store</p></div></div>
+        <div class="card-b"><ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px">
+          <li><strong>Slows down at once</strong> (halves batch size and parallel requests) on HTTP 429 or 503, a timeout, slow responses (p95 above 10 s), or a store reporting memory above 85%.</li>
+          <li><strong>Speeds up gradually</strong> (+5 items, then +1 request) after 5 healthy batches in a row, never beyond the store's limits above.</li>
+          <li><strong>Pauses a store</strong> after 5 failures in 10 minutes and checks it every 2 minutes. Other stores are not affected.</li>
+          <li>Honours <code>Retry-After</code> from the store, up to 1 hour.</li>
+        </ul></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Safety budgets on each store</h2><p>Enforced by the plugin on the receiving store</p></div></div>
+        <div class="card-b grid g-2" style="gap: 12px">
+          <div class="field"><label>Time per request</label><select><option>20 seconds (default)</option><option>10 seconds</option><option>45 seconds</option></select><span class="help">The store stops early and returns what it finished. It never hits the PHP time limit.</span></div>
+          <div class="field"><label>Memory per request</label><select><option>Stop at 75% of memory_limit</option><option>Stop at 60%</option></select></div>
+          <div class="field"><label>Hub outbound requests (total)</label><select><option>8 at a time</option><option>4</option><option>16</option></select></div>
+          <div class="field"><label>Incoming events per store</label><select><option>20 per second, bursts of 60</option></select></div>
+        </div>
+      </div>
+    </section>
+    <div class="row" style="justify-content: flex-end"><button type="button" class="components-button is-tertiary">Reset to defaults</button><button type="button" class="components-button is-primary">Save settings</button></div>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { adaptive: true, presets: { nm: 'vps', eu: 'managed', tg: 'managed', gp: 'managed', pc: 'vps', al: 'shared', su: 'managed' } }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const P = { shared: ['Shared hosting', 10, 1, 30], managed: ['Managed WordPress', 25, 2, 120], vps: ['VPS / dedicated', 50, 4, 300], custom: ['Custom', 40, 3, 200] };
+    const S = [['nm', 'Northwind Main', 'northwind.example', 1, 1, 'ok', 'Full speed', 'None'], ['eu', 'Northwind EU', 'eu.northwind.example', 1, 1, 'ok', 'Full speed', '18:00–21:00'], ['tg', 'Trailhead Gear', 'trailheadgear.example', 1, 1, 'ok', 'Full speed', 'None'], ['gp', 'Granite Peak Supply', 'granitepeak.example', 0.4, 0.5, 'pend', 'Slowed down (503, memory 88%)', 'None'], ['pc', 'Pinecrest Outdoor', 'pinecrest-outdoor.example', 1, 0.75, 'ok', 'Full speed', '11:00–14:00'], ['al', 'Alpine Outlet', 'alpineoutlet.example', 0, 0, 'fail', 'Paused: offline', 'None'], ['su', 'Summit Wholesale', 'wholesale.summit.example', 1, 1, 'paus', 'Paused by admin', 'None']];
+    const stores = S.map((s) => { const p = P[st.presets[s[0]]]; const ad = st.adaptive; return { name: s[1], host: s[2], preset: st.presets[s[0]], presetLabel: p[0], batch: p[1], conc: p[2], rpm: p[3], batchNow: ad ? Math.max(s[3] ? 5 : 0, Math.round(p[1] * s[3])) : p[1], concNow: ad ? Math.max(s[4] ? 1 : 0, Math.round(p[2] * s[4])) : p[2], quiet: s[7], cls: s[5], state: ad ? s[6] : (s[5] === 'pend' ? 'Fixed limits (adaptive off)' : s[6]), pickPreset: (e) => { const x = Object.assign({}, self.state.presets); x[s[0]] = e.target.value; self.setState({ presets: x }); } }; });
+    return { stores: stores, adaptive: st.adaptive ? 'true' : 'false', adaptCls: st.adaptive ? 'on' : '', flipAdapt: () => self.setState({ adaptive: !self.state.adaptive }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Sync Failures</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <a href="#">+ New</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4"></path></svg>Posts</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg>Media</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h6l3 3v11H6z"></path></svg>Pages</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Customers</a></li><li><a href="#">Reports</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="#">Extensions</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-6M18 16H2"></path></svg>Analytics</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8v4h3l6 4V4L6 8z"></path></svg>Marketing</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16l8-8 2 2-8 8H4zM12 4l4 4"></path></svg>Appearance</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="7" r="3"></circle><path d="M4 17a6 6 0 0 1 12 0"></path></svg>Users</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3a4 4 0 0 0-4 5L3 14l3 3 6-6a4 4 0 0 0 5-4l-2 2-3-3z"></path></svg>Tools</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Failures</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b> · Northwind Retail network</span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html" class="active" aria-current="page">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div class="notice notice-success" role="status"><p>{{toast}}</p><div class="acts"><button type="button" class="components-button is-small is-tertiary" onClick="{{dismissToast}}">Dismiss</button></div></div>
+    </sc-if>
+
+    <div class="head">
+      <div><h2 class="wp-heading-inline">Failures</h2><span class="sample">Sample data</span><p class="desc">71 open failures on 5 websites. Temporary failures retry on their own. Permanent ones wait for you to fix the cause.</p></div>
+      <div class="row"><button type="button" class="components-button is-secondary">Export CSV</button><button type="button" class="components-button is-primary" onClick="{{askRetryAll}}">Retry all eligible (42)</button></div>
+    </div>
+
+    <section class="summary" aria-label="Failure summary">
+      <div class="it"><span class="lbl"><span class="st pend">Retrying automatically</span></span><span class="val">42</span><span class="sub">Up to 8 attempts over about 4 h 15 min, with exponential backoff (includes 7 partial)</span></div>
+      <div class="it bad"><span class="lbl"><span class="st dead">Needs admin</span></span><span class="val">29</span><span class="sub">Permanent errors are never retried blindly</span></div>
+      <div class="it"><span class="lbl"><span class="st part">Partially applied</span></span><span class="val">7</span><span class="sub">Product saved, some images missing</span></div>
+      <div class="it"><span class="lbl"><span class="st ok">Recovered today</span></span><span class="val">214</span><span class="sub">94% recovered without manual action</span></div>
+    </section>
+
+    <div class="row" style="justify-content: space-between">
+      <ul class="subsubsub" aria-label="Filter by kind"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="4"><li><a href="#" class="{{k.cls}}" aria-current="{{k.cur}}" onClick="{{k.pick}}">{{k.label}} <span class="count">({{k.n}})</span></a></li></sc-for></ul>
+      <div class="tablenav">
+        <label class="sr" for="cat">Failure category</label>
+        <select id="cat" class="wp-input" onChange="{{pickCat}}"><sc-for list="{{cats}}" as="c" hint-placeholder-count="9"><option value="{{c.id}}">{{c.label}} ({{c.n}})</option></sc-for></select>
+        <select class="wp-input" aria-label="Job"><option>All sources (live changes and jobs)</option><option>Live changes only</option><option>Job: Initial sync #24 (301)</option><option>Job: Resync Coastline Supply (19)</option></select>
+        <select class="wp-input" aria-label="Destination"><option>All destinations</option><option>Alpine Outlet</option><option>Coastline Supply</option><option>Northwind EU</option><option>Trailhead Gear</option><option>Northwind Main</option></select>
+        <button type="button" class="button">Filter</button>
+      </div>
+    </div>
+
+    <div class="split">
+      <section class="panel" style="flex: 1 1 560px">
+        <div class="tbl-wrap">
+          <table class="widefat">
+            <thead><tr><th scope="col">Product</th><th scope="col">Destination</th><th scope="col">Category</th><th scope="col">Attempts</th><th scope="col">Next retry</th></tr></thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="f" hint-placeholder-count="8">
+                <tr class="{{f.rowCls}}">
+                  <td class="column-primary"><div class="pcell" style="min-width: 200px"><span class="thumb" style="background: {{f.color}}" aria-hidden="true">{{f.ab}}</span><div><strong><a href="#" onClick="{{f.pick}}" aria-current="{{f.cur}}">{{f.name}}</a></strong><div class="muted mono">{{f.op}} · {{f.when}}</div></div></div></td>
+                  <td><span class="tag">{{f.dst}}</span></td>
+                  <td><span class="st {{f.kcls}}">{{f.cat}}</span><div class="muted mono" style="margin-top: 3px">{{f.codeShort}}</div></td>
+                  <td>{{f.attShort}}</td>
+                  <td style="white-space: nowrap">{{f.next}}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px 16px; text-align: center"><p><strong>No failures in this view.</strong></p><p class="muted">Everything of this kind has been resolved.</p></div></sc-if>
+        </div>
+        <p class="muted" style="margin: 8px 2px">Showing {{rowsCount}} of 71. Failures with the same root cause can be retried together from the bulk actions.</p>
+      </section>
+
+      <aside class="panel card" style="flex: 1 1 440px" aria-label="Failure details">
+        <div class="card-h">
+          <div style="display: flex; gap: 12px; align-items: center"><span class="thumb" style="background: {{d.color}}; width: 44px; height: 44px" aria-hidden="true">{{d.ab}}</span><div><h2>{{d.name}}</h2><p class="mono">{{d.sku}} · {{d.evt}}</p></div></div>
+          <span class="st {{d.kcls}}">{{d.kind}}</span>
+        </div>
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 14px">
+          <div class="notice {{d.noteCls}}"><div><p><strong>Recommended action</strong></p><p>{{d.fix}}</p></div></div>
+          <dl class="kv">
+            <dt>Source website</dt><dd><span class="tag src">{{d.src}}</span> product #{{d.orig}}</dd>
+            <dt>Destination</dt><dd><span class="tag">{{d.dst}}</span> {{d.local}}</dd>
+            <dt>Failed operation</dt><dd><code>{{d.op}}</code></dd>
+            <dt>Failed at</dt><dd>October 16, 2026 at {{d.when}}</dd>
+            <dt>Category</dt><dd>{{d.cat}}</dd>
+            <dt>Error</dt><dd style="color: #b32d2e">{{d.msg}}</dd>
+            <dt>Code</dt><dd><code>{{d.code}}</code></dd>
+            <dt>Attempts</dt><dd>{{d.att}}</dd>
+            <dt>Last successful sync</dt><dd>{{d.lastOk}}</dd>
+          </dl>
+          <div>
+            <h3 style="font-size: 13px; margin: 0 0 6px">Attempt history</h3>
+            <ol style="list-style: none; margin: 0; padding: 0">
+              <sc-for list="{{d.history}}" as="h" hint-placeholder-count="3">
+                <li style="display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; padding: 5px 0; font-size: 12.5px; border-bottom: 1px solid #f0f0f1"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{h.c}}; margin-top: 4px"></span><span><strong>{{h.t}}</strong> <span class="muted">{{h.s}}</span></span><span class="muted mono">{{h.at}}</span></li>
+              </sc-for>
+            </ol>
+          </div>
+          <div>
+            <div class="row" style="justify-content: space-between"><h3 style="font-size: 13px; margin: 0">Diagnostics</h3><span class="help">Keys and signatures are always redacted</span></div>
+            <div class="code" style="margin-top: 6px">{{d.diag}}</div>
+          </div>
+        </div>
+        <div class="card-f">
+          <sc-if value="{{d.canRetry}}" hint-placeholder-val="{{ true }}"><button type="button" class="components-button is-primary" onClick="{{retryOne}}">Retry now</button></sc-if>
+          <sc-if value="{{d.needsFix}}" hint-placeholder-val="{{ false }}"><a class="components-button is-primary" href="{{d.fixHref}}">{{d.fixBtn}}</a><button type="button" class="components-button is-secondary" onClick="{{retryOne}}">Retry after fixing</button></sc-if>
+          <a class="components-button is-tertiary" href="ProductDetail.dc.html">View product sync</a>
+          <span class="spacer"></span>
+          <button type="button" class="components-button is-tertiary" style="color: #cc1818">Cancel this change</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
+  <div class="modal-bg">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ra-t">
+      <div class="modal-h"><h2 id="ra-t">Retry 42 eligible changes now?</h2><button type="button" class="components-button has-icon-only" aria-label="Close" onClick="{{cancel}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+      <div class="modal-b">
+        <p style="margin: 0">Only temporary failures are included. The 29 changes that need an admin stay as they are until you fix their cause.</p>
+        <dl class="kv" style="background: #f6f7f7; border: 1px solid #dcdcde; padding: 12px"><dt>Alpine Outlet</dt><dd>29 changes. Still offline, so they will be held again.</dd><dt>Trailhead Gear</dt><dd>5 changes</dd><dt>Northwind EU</dt><dd>5 changes</dd><dt>Northwind Main</dt><dd>3 changes</dd></dl>
+        <div class="notice notice-info"><p>Retries reuse the original event ID. A website that already applied a change ignores the repeat, so no duplicate products are created.</p></div>
+      </div>
+      <div class="modal-f"><button type="button" class="components-button is-tertiary" onClick="{{cancel}}">Cancel</button><button type="button" class="components-button is-primary" onClick="{{doRetryAll}}">Retry 42 changes</button></div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'all', kind: 'all', sel: 'f3', confirm: false, toast: '' }; }
+  data() {
+    const H = (t, s, at, c) => ({ t: t, s: s, at: at, c: c });
+    return [
+      { id: 'f1', ab: 'CP', color: '#996800', name: 'Carbon Trekking Poles', sku: 'TG-TP-118', evt: 'evt_01JA7N…3c', op: 'stock.adjusted', src: 'Trailhead Gear', orig: '614', dst: 'Alpine Outlet', local: 'local #2207', cat: 'Destination unavailable', ck: 'unavail', kind: 'Temporary', kcls: 'pend', when: '14:28:02', msg: 'The website returned 503 Service Unavailable three times in a row.', code: 'SVMP-E1001 · HTTP 503', codeShort: 'E1001 · 503', att: '3 of 8 · next wait 8 min', attShort: '3 of 8', next: 'in 3 min 40 s', lastOk: 'Today 13:58:02', fix: 'No action needed yet. The change is held and retried automatically. If Alpine Outlet stays down for more than an hour, check its hosting or maintenance mode.', noteCls: 'notice-info', canRetry: true, needsFix: false, fixBtn: '', fixHref: '#',
+        history: [H('Attempt 3 failed', '503 after 0.4 s', '14:28:02', '#d63638'), H('Attempt 2 failed', '503 after 0.3 s', '14:26:01', '#d63638'), H('Attempt 1 failed', 'connection reset', '14:25:00', '#d63638'), H('Attempt 4 scheduled', 'wait 8 min ± 20%', '14:36:00', '#dba617')],
+        diag: 'POST https://alpineoutlet.example/wp-json/svmp/v1/node/apply\nX-Svmp-Site: site_04k2m9qa\nX-Svmp-Signature: [redacted]\n\n← 503 Service Unavailable (0.41 s)\n<html>… Briefly unavailable for scheduled maintenance …</html>' },
+      { id: 'f2', ab: 'MH', color: '#2271b1', name: 'Merino Trail Hoodie', sku: 'NW-HD-2041', evt: 'evt_01JA7Q…71', op: 'product.created', src: 'Northwind Main', orig: '10233', dst: 'Alpine Outlet', local: 'not created yet', cat: 'Destination unavailable', ck: 'unavail', kind: 'Temporary', kcls: 'pend', when: '14:31:30', msg: 'The website returned 503 Service Unavailable.', code: 'SVMP-E1001 · HTTP 503', codeShort: 'E1001 · 503', att: '3 of 8', attShort: '3 of 8', next: 'in 3 min 40 s', lastOk: 'Never (new product)', fix: 'No action needed yet. The product is created on Alpine Outlet as soon as the website responds.', noteCls: 'notice-info', canRetry: true, needsFix: false, fixBtn: '', fixHref: '#',
+        history: [H('Attempt 3 failed', '503', '14:31:30', '#d63638'), H('Attempt 2 failed', '503', '14:30:29', '#d63638'), H('Attempt 1 failed', '503', '14:29:59', '#d63638')], diag: 'POST https://alpineoutlet.example/wp-json/svmp/v1/node/apply\n← 503 Service Unavailable (0.38 s)' },
+      { id: 'f3', ab: 'MH', color: '#2271b1', name: 'Merino Trail Hoodie', sku: 'NW-HD-2041', evt: 'evt_01JA7Q…71', op: 'product.created', src: 'Northwind Main', orig: '10233', dst: 'Coastline Supply', local: 'not created yet', cat: 'Authentication failure', ck: 'auth', kind: 'Needs admin', kcls: 'dead', when: '14:31:31', msg: 'Coastline Supply rejected the request signature. Its connection key was revoked on that website at 09:12.', code: 'SVMP-E2003 · HTTP 401 key_revoked', codeShort: 'E2003 · 401', att: '1 of 8 · not retried (permanent error)', attShort: '1 of 8', next: 'Waiting for admin', lastOk: 'Today 09:11:47', fix: 'Reconnect Coastline Supply. On that website go to WooCommerce → Product Sync → Connection and generate a new connection code, then enter it here under Websites → Reconnect. Its 19 held changes are then delivered automatically.', noteCls: 'notice-warning', canRetry: false, needsFix: true, fixBtn: 'Reconnect website', fixHref: 'Websites.dc.html',
+        history: [H('Attempt 1 failed', '401 key_revoked → Needs admin', '14:31:31', '#d63638'), H('Not retried', 'a retry would fail the same way', '14:31:31', '#a7aaad')],
+        diag: 'POST https://coastline.example/wp-json/svmp/v1/node/apply\nX-Svmp-Site: site_05r7c1xe   X-Svmp-Key-Id: key_7f2…\nX-Svmp-Signature: [redacted]\n\n← 401 Unauthorized (0.22 s)\n{ "code": "svmp_key_revoked",\n  "message": "Connection key was revoked by an administrator.",\n  "data": { "status": 401, "revoked_at": "2026-10-16T09:12:03Z" } }' },
+      { id: 'f4', ab: 'RB', color: '#996800', name: 'Ridgeline 45L Backpack', sku: 'TG-BP-0045', evt: 'evt_01JA7P…09', op: 'product.updated', src: 'Trailhead Gear', orig: '552', dst: 'Coastline Supply', local: 'local #1440', cat: 'Authentication failure', ck: 'auth', kind: 'Needs admin', kcls: 'dead', when: '14:31:40', msg: 'Connection key revoked on the destination.', code: 'SVMP-E2003 · HTTP 401', codeShort: 'E2003 · 401', att: '1 of 8 · not retried', attShort: '1 of 8', next: 'Waiting for admin', lastOk: 'Today 08:55:10', fix: 'Same cause as 18 other changes: reconnect Coastline Supply.', noteCls: 'notice-warning', canRetry: false, needsFix: true, fixBtn: 'Reconnect website', fixHref: 'Websites.dc.html', history: [H('Attempt 1 failed', '401 key_revoked', '14:31:40', '#d63638')], diag: '← 401 Unauthorized  { "code": "svmp_key_revoked" }' },
+      { id: 'f5', ab: 'RS', color: '#996800', name: 'Packable Rain Shell', sku: 'TG-RS-210', evt: 'evt_01JA7J…1d', op: 'media.updated', src: 'Trailhead Gear', orig: '771', dst: 'Northwind EU', local: 'local #3911', cat: 'Image transfer', ck: 'image', kind: 'Partial', kcls: 'part', when: '14:20:13', msg: 'Product fields were saved. 1 of 4 gallery images could not be downloaded from the source (404 Not Found).', code: 'SVMP-E4102 · media_missing', codeShort: 'E4102 · 404', att: '2 of 8', attShort: '2 of 8', next: 'in 12 min', lastOk: 'Today 14:20:13 (fields only)', fix: 'The image rain-shell-back.jpg was deleted from the Trailhead Gear media library. Upload it again there, or remove it from the product gallery.', noteCls: 'notice-warning', canRetry: true, needsFix: false, fixBtn: '', fixHref: '#',
+        history: [H('Attempt 2 partial', '3 of 4 images copied', '14:20:13', '#dba617'), H('Attempt 1 failed', 'image download timed out', '14:18:12', '#d63638')], diag: 'GET https://trailheadgear.example/wp-content/uploads/2026/10/rain-shell-back.jpg\n← 404 Not Found (0.09 s)' },
+      { id: 'f6', ab: 'DJ', color: '#2271b1', name: 'Summit Down Jacket', sku: 'NW-JK-901', evt: 'evt_01JA7E…7b', op: 'product.created', src: 'Northwind Main', orig: '10011', dst: 'Northwind EU', local: 'blocked', cat: 'SKU conflict', ck: 'sku', kind: 'Needs admin', kcls: 'dead', when: '13:02:44', msg: 'SKU NW-JK-901 is already used on Northwind EU by product #3307, which is not linked to the network.', code: 'SVMP-E3001 · HTTP 409 sku_exists', codeShort: 'E3001 · 409', att: '1 of 8 · not retried', attShort: '1 of 8', next: 'Waiting for admin', lastOk: 'Never', fix: 'Choose one: link existing product #3307 as the copy of this product (keeps its ID, URL and reviews), or exclude this product from Northwind EU.', noteCls: 'notice-warning', canRetry: false, needsFix: true, fixBtn: 'Link existing product', fixHref: 'ProductDetail.dc.html', history: [H('Attempt 1 failed', '409 sku_exists → Needs admin', '13:02:44', '#d63638')], diag: '← 409 Conflict\n{ "code": "svmp_sku_exists", "data": { "sku": "NW-JK-901", "existing_id": 3307, "linked": false } }' },
+      { id: 'f7', ab: 'TB', color: '#007017', name: 'Thermal Base Layer', sku: 'EU-BL-007', evt: 'evt_01JA7D…c0', op: 'variation.created', src: 'Northwind EU', orig: '1207', dst: 'Trailhead Gear', local: 'local #5188', cat: 'Attribute term missing', ck: 'var', kind: 'Needs admin', kcls: 'dead', when: '12:40:09', msg: 'The global attribute Size (pa_size) on Trailhead Gear has no term “XXL”, and creating terms is turned off for this website.', code: 'SVMP-E3204 · HTTP 422 term_missing', codeShort: 'E3204 · 422', att: '1 of 8 · not retried', attShort: '1 of 8', next: 'Waiting for admin', lastOk: 'Today 09:30:00', fix: 'Map “XXL” to an existing Size term on Trailhead Gear (Rules → Attribute mapping), or allow term creation for that website.', noteCls: 'notice-warning', canRetry: false, needsFix: true, fixBtn: 'Open attribute mapping', fixHref: 'Rules.dc.html', history: [H('Attempt 1 failed', '422 term_missing', '12:40:09', '#d63638')], diag: '← 422 Unprocessable Entity\n{ "code": "svmp_term_missing", "data": { "taxonomy": "pa_size", "term": "XXL" } }' },
+      { id: 'f8', ab: 'IB', color: '#00678a', name: 'Insulated Bottle 750 ml', sku: 'CS-BO-750', evt: 'evt_01JA7G…20', op: 'product.updated', src: 'Coastline Supply', orig: '88', dst: 'Northwind Main', local: 'local #10190', cat: 'Rate limited', ck: 'rate', kind: 'Temporary', kcls: 'pend', when: '14:31:55', msg: 'Northwind Main asked the hub to slow down (429). Waiting for the Retry-After time.', code: 'SVMP-E1004 · HTTP 429', codeShort: 'E1004 · 429', att: '1 of 8', attShort: '1 of 8', next: 'in 45 s (Retry-After)', lastOk: 'Today 11:40:19', fix: 'No action needed. If this happens often, lower the parallel requests for Northwind Main in its website settings.', noteCls: 'notice-info', canRetry: true, needsFix: false, fixBtn: '', fixHref: '#', history: [H('Attempt 1 rate limited', 'Retry-After: 45', '14:31:55', '#dba617')], diag: '← 429 Too Many Requests\nretry-after: 45' },
+      { id: 'f9', ab: 'WB', color: '#2271b1', name: 'Waterproof Hiking Boot', sku: 'NW-BT-330', evt: 'evt_01JA7C…91', op: 'product.updated', src: 'Northwind Main', orig: '9981', dst: 'Trailhead Gear', local: 'local #5021', cat: 'Network timeout', ck: 'timeout', kind: 'Temporary', kcls: 'pend', when: '14:10:42', msg: 'No response within 30 seconds.', code: 'SVMP-E1002 · timeout', codeShort: 'E1002', att: '2 of 8', attShort: '2 of 8', next: 'in 6 min', lastOk: 'Today 13:44:00', fix: 'No action needed yet. Repeated timeouts usually mean the website is overloaded. Consider fewer parallel requests or a higher PHP max_execution_time there.', noteCls: 'notice-info', canRetry: true, needsFix: false, fixBtn: '', fixHref: '#', history: [H('Attempt 2 failed', 'timeout 30 s', '14:10:42', '#d63638'), H('Attempt 1 failed', 'timeout 30 s', '14:09:11', '#d63638')], diag: 'POST https://trailheadgear.example/wp-json/svmp/v1/node/apply\n× no response after 30.0 s' },
+      { id: 'f10', ab: 'TS', color: '#2271b1', name: 'Trail Running Socks (3-pack)', sku: 'NW-SK-003', evt: 'evt_01JA7B…4e', op: 'product.updated', src: 'Northwind Main', orig: '10102', dst: 'Northwind EU', local: 'local #4102', cat: 'Tax class missing', ck: 'invalid', kind: 'Needs admin', kcls: 'dead', when: '11:15:20', msg: 'Tax class “reduced-rate” does not exist on Northwind EU.', code: 'SVMP-E3104 · HTTP 422 tax_class_missing', codeShort: 'E3104 · 422', att: '1 of 8 · not retried', attShort: '1 of 8', next: 'Waiting for admin', lastOk: 'Yesterday 17:02', fix: 'Create the tax class under WooCommerce → Settings → Tax on Northwind EU, or map it to an existing class in Rules → Tax class mapping.', noteCls: 'notice-warning', canRetry: false, needsFix: true, fixBtn: 'Open tax class mapping', fixHref: 'Rules.dc.html', history: [H('Attempt 1 failed', '422 tax_class_missing', '11:15:20', '#d63638')], diag: '← 422 Unprocessable Entity\n{ "code": "svmp_tax_class_missing", "data": { "tax_class": "reduced-rate" } }' }
+    ];
+  }
+  renderVals() {
+    const self = this; const st = this.state; const all = this.data();
+    const catDef = [['all', 'All categories', 71], ['unavail', 'Destination unavailable', 29], ['auth', 'Authentication failure', 19], ['image', 'Image transfer', 7], ['sku', 'SKU conflict', 5], ['timeout', 'Network timeout', 4], ['invalid', 'Tax/shipping class missing', 3], ['var', 'Attribute term missing', 2], ['rate', 'Rate limited', 2]];
+    const kindOk = (f) => st.kind === 'all' || (st.kind === 'temp' && f.kind === 'Temporary') || (st.kind === 'admin' && f.kind === 'Needs admin') || (st.kind === 'part' && f.kind === 'Partial');
+    const list = all.filter((f) => (st.cat === 'all' || f.ck === st.cat) && kindOk(f));
+    const d = all.filter((f) => f.id === st.sel)[0] || all[0];
+    return {
+      cats: catDef.map((c) => ({ id: c[0], label: c[1], n: c[2] })), pickCat: (e) => self.setState({ cat: e.target.value }),
+      kinds: [['all', 'All', 71], ['temp', 'Temporary', 35], ['admin', 'Needs admin', 29], ['part', 'Partial', 7]].map((k) => ({ label: k[1], n: k[2], cls: st.kind === k[0] ? 'current' : '', cur: st.kind === k[0] ? 'page' : 'false', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ kind: k[0] }); } })),
+      rows: list.map((f) => Object.assign({}, f, { rowCls: f.id === d.id ? 'sel' : '', cur: f.id === d.id ? 'true' : 'false', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ sel: f.id }); } })),
+      rowsCount: list.length, empty: list.length === 0, d: d,
+      confirm: st.confirm, toast: st.toast,
+      askRetryAll: () => self.setState({ confirm: true }), cancel: () => self.setState({ confirm: false }),
+      doRetryAll: () => self.setState({ confirm: false, toast: '42 changes were queued again. The 29 for Alpine Outlet stay held until the website is back online.' }),
+      retryOne: () => self.setState({ toast: 'Job for ' + d.dst + ' (' + d.evt + ') was moved to the front of its queue.' }),
+      dismissToast: () => self.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

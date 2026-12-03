@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Background jobs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <a href="#">+ New</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3a4 4 0 0 0-4 5L3 14l3 3 6-6a4 4 0 0 0 5-4l-2 2-3-3z"></path></svg>Tools</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Jobs</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b> · Northwind Retail network</span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html" class="active" aria-current="page">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="wp-heading-inline">Background jobs</h2><a class="page-title-action" href="SetupWizard.dc.html">New sync</a><span class="sample">Sample data</span><p class="desc">Initial syncs, resyncs and reconciliations run on the hub's background workers, not in your browser. <span class="live"><i></i>Updated 3 s ago from the server</span></p></div>
+    </div>
+
+    <section class="summary" aria-label="Worker status">
+      <div class="it"><span class="lbl">Background runner</span><span class="val" style="font-size: 18px"><span class="st ok">Running</span></span><span class="sub"><code>wp svmp worker</code> · last heartbeat 3 s ago</span></div>
+      <div class="it"><span class="lbl">Active jobs</span><span class="val">3</span><span class="sub">2 running · 1 paused</span></div>
+      <div class="it"><span class="lbl">Queued items</span><span class="val">129,367</span><span class="sub">realtime 18 · bulk 129,349 · reconcile 0</span></div>
+      <div class="it"><span class="lbl">Realtime latency now</span><span class="val">3.1 s</span><span class="sub">p95 over 5 min · not slowed by bulk jobs</span></div>
+      <div class="it"><span class="lbl">Throughput</span><span class="val">905</span><span class="sub">items per minute, all jobs</span></div>
+    </section>
+
+    <ul class="subsubsub" aria-label="Filter jobs by state"><sc-for list="{{views}}" as="v" hint-placeholder-count="9"><li><a href="#" class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}} <span class="count">({{v.n}})</span></a></li></sc-for></ul>
+
+    <div class="tablenav">
+      <select class="wp-input" aria-label="Bulk actions"><option>Bulk actions</option><option>Pause</option><option>Resume</option><option>Cancel</option></select><button type="button" class="button">Apply</button>
+      <select class="wp-input" aria-label="Job type"><option>All job types</option><option>Initial sync</option><option>Resync</option><option>Apply rules to existing copies</option><option>Reconciliation</option></select><button type="button" class="button">Filter</button>
+      <div class="tablenav-pages"><span>{{n}} items</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="widefat">
+        <thead><tr><td class="check-column"><input type="checkbox" class="cb" aria-label="Select all"></td><th scope="col">Job</th><th scope="col">Source → destinations</th><th scope="col">State</th><th scope="col" style="min-width: 220px">Progress</th><th scope="col">Rate</th><th scope="col">Started</th><th scope="col">Last progress</th></tr></thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="j" hint-placeholder-count="9">
+            <tr>
+              <th scope="row" class="check-column"><input type="checkbox" class="cb" aria-label="Select {{j.name}}"></th>
+              <td class="column-primary"><strong><a href="JobDetail.dc.html">{{j.name}}</a></strong><div class="muted">{{j.type}} · <code>{{j.id}}</code></div>
+                <div class="row-actions"><span><a href="JobDetail.dc.html">View</a></span><span><a href="#">{{j.act}}</a></span><span class="trash"><a href="#">Cancel</a></span></div></td>
+              <td>{{j.route}}</td>
+              <td><span class="st {{j.cls}}">{{j.state}}</span><div class="muted" style="font-size: 12px; margin-top: 3px">{{j.reason}}</div></td>
+              <td><div class="row" style="justify-content: space-between; font-size: 12px"><span>{{j.done}}</span><strong>{{j.pct}}</strong></div><div class="prog" style="margin-top: 4px"><span style="width: {{j.w}}%; background: {{j.bar}}"></span></div></td>
+              <td>{{j.rate}}</td><td style="white-space: nowrap">{{j.started}}</td><td style="white-space: nowrap">{{j.last}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px 16px; text-align: center"><p><strong>No jobs in this state.</strong></p><p class="muted">Start an initial sync from <a href="SetupWizard.dc.html">New sync</a>. Day-to-day product changes don’t need a job: they sync automatically.</p></div></sc-if>
+    </div>
+    <p class="help">Progress comes from counters saved on the hub. If a worker stops, for example after a server restart or a PHP time limit, the watchdog marks the job “Stalled” within 3 minutes and resumes it from its last checkpoint once a worker is available.</p>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1050}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: 'all' }; }
+  renderVals() {
+    const self = this; const st = this.state;
+    const J = [
+      { g: 'running', id: 'job_01JA9C2K…', name: 'Initial sync: Northwind Main → 2 stores', type: 'Initial sync', route: 'Northwind Main → Pinecrest Outdoor, Granite Peak Supply', cls: 'proc', state: 'Running', reason: 'Granite Peak at reduced speed', done: '70,088 of 200,000 items', pct: '35.0%', w: 35, bar: '#2271b1', rate: '690/min', started: 'Today 09:02', last: '3 s ago', act: 'Pause' },
+      { g: 'running', id: 'job_01JA9D7Q…', name: 'Apply new field rule: Brand → Northwind EU', type: 'Apply rules to existing copies', route: 'All sources → Northwind EU', cls: 'proc', state: 'Running', reason: 'Only the Brand field is sent', done: '3,050 of 5,210 items', pct: '58.5%', w: 58.5, bar: '#2271b1', rate: '215/min', started: 'Today 11:40', last: '6 s ago', act: 'Pause' },
+      { g: 'paused', id: 'job_01JA98ZT…', name: 'Resync after reconnect: Coastline Supply', type: 'Resync', route: 'All sources → Coastline Supply', cls: 'paus', state: 'Paused', reason: 'Auto-paused: key revoked (E2003)', done: '412 of 3,320 items', pct: '12.4%', w: 12.4, bar: '#a7aaad', rate: '-', started: 'Today 08:40', last: '09:12', act: 'Resume' },
+      { g: 'queued', id: 'job_01JA9E01…', name: 'Nightly reconciliation', type: 'Reconciliation', route: 'Hub ↔ all 6 stores', cls: 'pend', state: 'Queued', reason: 'Scheduled for 02:00, outside quiet hours', done: '-', pct: '0%', w: 0, bar: '#dba617', rate: '-', started: 'Tonight 02:00', last: '-', act: 'Run now' },
+      { g: 'stalled', id: 'job_01JA7Y4B…', name: 'Initial sync: Trailhead Gear → Alpine Outlet', type: 'Initial sync', route: 'Trailhead Gear → Alpine Outlet', cls: 'fail', state: 'Stalled, awaiting recovery', reason: 'Destination offline 18 min; resumes automatically', done: '9,770 of 12,480 items', pct: '78.3%', w: 78.3, bar: '#d63638', rate: '0/min', started: 'Today 07:15', last: '14:13', act: 'Retry now' },
+      { g: 'cwe', id: 'job_01JA6T2M…', name: 'Initial sync: Northwind Main → Northwind EU', type: 'Initial sync', route: 'Northwind Main → Northwind EU', cls: 'part', state: 'Completed with errors', reason: '23 items need an admin', done: '52,377 of 52,400 items', pct: '100%', w: 100, bar: '#dba617', rate: '-', started: 'Oct 14 21:00', last: 'Oct 15 02:41', act: 'Retry failed' },
+      { g: 'done', id: 'job_01JA5K8P…', name: 'Reconciliation (nightly)', type: 'Reconciliation', route: 'Hub ↔ all 6 stores', cls: 'ok', state: 'Completed', reason: '14 outdated copies repaired', done: '23,906 of 23,906 items', pct: '100%', w: 100, bar: '#00a32a', rate: '-', started: 'Today 02:00', last: '02:37', act: 'View report' },
+      { g: 'failed', id: 'job_01JA4H1C…', name: 'Initial sync: Coastline Supply → Summit Wholesale', type: 'Initial sync', route: 'Coastline Supply → Summit Wholesale', cls: 'fail', state: 'Failed', reason: 'Source unreachable for 6 h (E5005); can be resumed', done: '880 of 2,591 items', pct: '34.0%', w: 34, bar: '#d63638', rate: '-', started: 'Oct 13 10:00', last: 'Oct 13 16:02', act: 'Resume' },
+      { g: 'cancelled', id: 'job_01JA3B9D…', name: 'Resync: Summit Wholesale', type: 'Resync', route: 'All sources → Summit Wholesale', cls: 'paus', state: 'Cancelled', reason: 'By Dana Reyes: wrong rule set', done: '120 of 2,591 items', pct: '4.6%', w: 4.6, bar: '#a7aaad', rate: '-', started: 'Oct 12 15:20', last: 'Oct 12 15:24', act: 'Duplicate job' }
+    ];
+    const V = [['all', 'All'], ['queued', 'Queued'], ['running', 'Running'], ['paused', 'Paused'], ['stalled', 'Stalled'], ['cwe', 'Completed with errors'], ['done', 'Completed'], ['failed', 'Failed'], ['cancelled', 'Cancelled']];
+    const rows = J.filter((j) => st.v === 'all' || j.g === st.v);
+    return {
+      views: V.map((v) => ({ label: v[1], n: v[0] === 'all' ? J.length : J.filter((j) => j.g === v[0]).length, cls: st.v === v[0] ? 'current' : '', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ v: v[0] }); } })),
+      rows: rows, n: rows.length, empty: rows.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

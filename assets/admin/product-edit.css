@@ -1,0 +1,60 @@
+/** Locked synced fields on a copy (ui-specification S29, design mockup ProductEdit.dc.html). */
+.svmp-locked { background: #f6f7f7 !important; color: #646970 !important; cursor: not-allowed; }
+.svmp-locked-link { pointer-events: auto; opacity: 0.5; cursor: not-allowed; }
+.svmp-lock.dashicons { width: 14px; height: 14px; font-size: 14px; line-height: 1; vertical-align: -2px; margin-left: 4px; color: #646970; }
+.hndle .svmp-lock.dashicons { margin-left: 6px; vertical-align: -1px; }
+.description.svmp-help, .woocommerce_options_panel .description.svmp-help { display: block; clear: both; margin: 4px 0 0; padding: 0; color: #646970; font-size: 12px; line-height: 1.5; }
+
+/* Product Sync status chips on WooCommerce screens (the console's chips, design mockups). */
+.svmp-st { display: inline-flex; align-items: center; gap: 5px; line-height: 2em; padding: 0 .8em; border-radius: 4px; font-size: 12px; white-space: nowrap; background: #e5e5e5; color: #454545; border-bottom: 1px solid rgba(0, 0, 0, .05); }
+.svmp-st::before { font-weight: 700; font-size: 11px; }
+.svmp-st.ok { background: #c6e1c6; color: #2c4700; }
+.svmp-st.ok::before { content: "\2713"; }
+.svmp-st.fail { background: #eba3a3; color: #570000; }
+.svmp-st.fail::before { content: "\2715"; }
+.svmp-st.dead { background: #570000; color: #fff; }
+.svmp-st.dead::before { content: "\2298"; }
+.svmp-st.pend { background: #f8dda7; color: #573b00; }
+.svmp-st.pend::before { content: "\25F7"; }
+.svmp-st.excl { background: #f0f0f1; color: #50575e; border: 1px dashed #a7aaad; }
+.svmp-st.excl::before { content: "\2205"; }
+.svmp-st.mod { background: #fbe5d6; color: #7a3300; }
+.svmp-st.mod::before { content: "\270E"; }
+.svmp-st.part { background: #f8dda7; color: #573b00; }
+.svmp-st.part::before { content: "\25D1"; }
+.svmp-st-detail { color: #646970; font-size: 12px; margin-top: 3px; }
+.column-svmp_sync { width: 15em; }
+.svmp-tag { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; line-height: 20px; border-radius: 2px; font-size: 12px; background: #f0f0f1; color: #3c434a; border: 1px solid #dcdcde; white-space: nowrap; }
+.svmp-tag.src { background: #f0f6fc; color: #0a4b78; border-color: #c5d9ed; }
+.svmp-tag.cpy { background: #edfaef; color: #005c12; border-color: #b8e6bf; }
+
+/* The sidebar box. */
+.svmp-box { display: flex; flex-direction: column; gap: 8px; }
+.svmp-box .svmp-st { align-self: flex-start; }
+.svmp-box-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.svmp-box-msg { font-size: 12px; color: #2c4700; }
+.svmp-box-msg.is-error { color: #b32d2e; }
+.svmp-box-help { margin: 0 !important; }
+.svmp-log { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.svmp-log-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.svmp-log-row .button-link { padding: 0; }
+
+/* The "Product Sync" product data tab. */
+#woocommerce-product-data ul.wc-tabs li.svmp_sync_options a::before { content: "\f463"; }
+#svmp_sync_data .form-field label, #svmp_sync_data .form-field legend { line-height: 24px; }
+#svmp_sync_data .svmp-row-value { display: block; line-height: 24px; }
+#svmp_sync_data code { font-size: 12px; }
+#woocommerce-product-data #svmp_sync_data .wc-radios { float: none; }
+#woocommerce-product-data #svmp_sync_data .wc-radios li { padding: 0 0 4px; }
+#svmp_sync_data .svmp-pick { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 2px 0 0 22px; }
+#svmp_sync_data .svmp-pick[hidden] { display: none; }
+#svmp_sync_data .svmp-pick label { float: none; width: auto; margin: 0; line-height: 24px; }
+#svmp_sync_data .svmp-copies { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+#svmp_sync_data .svmp-copy { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #f0f0f1; padding-bottom: 4px; }
+
+/* Each variation's sync status, in its header. */
+.woocommerce_variation h3 .svmp-var-st { float: right; margin: 2px 12px 0 0; line-height: 22px; font-weight: 400; }
+
+/* The attention notice on the Products list. */
+.svmp-attention:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.svmp-attention .svmp-dismiss { flex: none; text-decoration: none; }

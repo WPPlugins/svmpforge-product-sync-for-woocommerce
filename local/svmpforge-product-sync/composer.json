@@ -1,0 +1,39 @@
+{
+  "name": "svmpforge/product-sync",
+  "description": "Synchronizes WooCommerce products across multiple stores through a WordPress Hub.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.1"
+  },
+  "require-dev": {
+    "brain/monkey": "^2.6",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpunit/phpunit": "^9.6",
+    "squizlabs/php_codesniffer": "^3.10",
+    "wp-coding-standards/wpcs": "^3.1",
+    "yoast/phpunit-polyfills": "^1.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Svmpforge\\ProductSync\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Svmpforge\\ProductSync\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "scripts": {
+    "test": "phpunit --testsuite unit",
+    "lint": "phpcs",
+    "lint:fix": "phpcbf",
+    "test:integration": "phpunit -c phpunit-integration.xml.dist"
+  }
+}

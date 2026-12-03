@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Sync Overview</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <a href="#">+ New</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4"></path></svg>Posts</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg>Media</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h6l3 3v11H6z"></path></svg>Pages</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub">
+      <li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Customers</a></li><li><a href="#">Reports</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="#">Extensions</a></li>
+      <li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li>
+    </ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-6M18 16H2"></path></svg>Analytics</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8v4h3l6 4V4L6 8z"></path></svg>Marketing</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16l8-8 2 2-8 8H4zM12 4l4 4"></path></svg>Appearance</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="7" r="3"></circle><path d="M4 17a6 6 0 0 1 12 0"></path></svg>Users</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3a4 4 0 0 0-4 5L3 14l3 3 6-6a4 4 0 0 0 5-4l-2 2-3-3z"></path></svg>Tools</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Overview</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b> · Northwind Retail network</span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html" class="active" aria-current="page">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <sc-if value="{{outage}}" hint-placeholder-val="{{ true }}">
+      <div class="notice notice-error" role="status">
+        <div><p><strong>Product Sync: 2 websites need attention.</strong> <strong>Alpine Outlet</strong> has not responded for 18 minutes (HTTP 503). 142 changes are held and will be delivered automatically when it is back. <strong>Coastline Supply</strong> rejects requests (401: connection key revoked). Its 19 blocked changes can be replayed after you reconnect it.</p></div>
+        <div class="acts"><a class="button" href="Websites.dc.html">View websites</a><a class="button" href="Failures.dc.html">View failures</a></div>
+      </div>
+    </sc-if>
+
+    <div class="head">
+      <div><h2 class="wp-heading-inline">Overview</h2><span class="sample">Sample data</span><p class="desc">6 websites in the network · times in the site time zone (UTC)</p></div>
+      <div class="row" style="position: relative">
+        <button type="button" class="components-button is-secondary" onClick="{{toggleRange}}" aria-expanded="{{rangeOpen}}" aria-haspopup="true"><span style="text-align: left; line-height: 1.2"><span style="display: block; font-size: 11px; color: #50575e">Date range</span><b style="font-weight: 600; color: #1e1e1e">{{rangeText}}</b></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <sc-if value="{{rangeOpen}}" hint-placeholder-val="{{ false }}">
+          <div class="card" role="menu" style="position: absolute; top: 44px; left: 0; z-index: 20; width: 260px; padding: 8px 0">
+            <sc-for list="{{ranges}}" as="r" hint-placeholder-count="4"><button type="button" role="menuitemradio" aria-checked="{{r.pressed}}" onClick="{{r.pick}}" class="components-button" style="width: 100%; justify-content: space-between; height: 34px; padding: 0 16px"><span>{{r.label}}</span><span class="muted">{{r.check}}</span></button></sc-for>
+            <div style="border-top: 1px solid #f0f0f0; margin-top: 6px; padding: 8px 16px; font-size: 12px; color: #50575e">Compare to: previous period</div>
+          </div>
+        </sc-if>
+        <label class="sr" for="site-filter">Filter by website</label>
+        <select id="site-filter" class="wp-input" style="min-height: 40px; border-color: #949494; border-radius: 2px" onChange="{{pickSite}}">
+          <option value="all">All websites</option><option value="nw">Northwind Main</option><option value="eu">Northwind EU</option><option value="th">Trailhead Gear</option><option value="al">Alpine Outlet</option><option value="co">Coastline Supply</option><option value="su">Summit Wholesale</option>
+        </select>
+        <button type="button" class="components-button is-tertiary">Download CSV</button>
+      </div>
+    </div>
+
+    <section class="summary" aria-label="Key metrics">
+      <a class="it" href="Websites.dc.html"><span class="lbl">Connected websites</span><span class="val">6</span><span class="sub">4 online · 1 offline · 1 paused</span></a>
+      <a class="it" href="ProductDetail.dc.html"><span class="lbl"><span class="tag src">Source</span>Primary products</span><span class="val">4,812</span><span class="sub"><span class="delta up">+64</span> in period</span></a>
+      <a class="it" href="ProductDetail.dc.html"><span class="lbl"><span class="tag cpy">Copy</span>Synced copies</span><span class="val">23,906</span><span class="sub">23,440 in sync (98.1%)</span></a>
+      <div class="it"><span class="lbl">Sync success rate</span><span class="val">{{kpi.rate}}</span><span class="sub"><span class="delta {{kpi.deltaCls}}">{{kpi.delta}}</span> {{kpi.jobs}} changes delivered</span></div>
+      <a class="it" href="Monitor.dc.html"><span class="lbl"><span class="st pend">Pending</span></span><span class="val">386</span><span class="sub">142 held for Alpine Outlet</span></a>
+      <a class="it" href="Monitor.dc.html"><span class="lbl"><span class="st proc">Processing</span></span><span class="val">{{processing}}</span><span class="sub">Running now</span></a>
+      <a class="it bad" href="Failures.dc.html"><span class="lbl"><span class="st fail">Failed</span></span><span class="val">71</span><span class="sub">42 retrying · 29 need an admin</span></a>
+      <a class="it" href="Failures.dc.html"><span class="lbl"><span class="st pend">Retry scheduled</span></span><span class="val">42</span><span class="sub">Next in 3 min 40 s</span></a>
+      <a class="it" href="ProductDetail.dc.html"><span class="lbl"><span class="st conf">Conflicts</span></span><span class="val">9</span><span class="sub">Waiting for review</span></a>
+      <a class="it" href="Failures.dc.html"><span class="lbl"><span class="st dead">Needs admin</span></span><span class="val">29</span><span class="sub">Permanent errors · retries stopped</span></a>
+    </section>
+
+    <section class="grid g-main">
+      <div class="card">
+        <div class="card-h">
+          <div><h2>Synchronization activity</h2><p>Changes delivered per {{unit}} · {{siteLabel}}</p></div>
+          <div class="row"><div class="legend"><span><i class="sw" style="background: #00a32a"></i>Succeeded</span><span><i class="sw" style="background: #dba617"></i>Succeeded after retry</span><span><i class="sw" style="background: #d63638"></i>Failed</span></div>
+          <button type="button" class="components-button is-small is-secondary" onClick="{{toggleTable}}" aria-pressed="{{showTable}}">{{tableLabel}}</button></div>
+        </div>
+        <div class="card-b">
+          <sc-if value="{{showChart}}" hint-placeholder-val="{{ true }}">
+            <div class="chart" onMouseLeave="{{clearHover}}">
+              <div class="gridlines" style="bottom: 22px"><div></div><div></div><div></div><div></div></div>
+              <div class="bars" style="height: 220px">
+                <sc-for list="{{series}}" as="d" hint-placeholder-count="14">
+                  <div class="bar" onMouseEnter="{{d.enter}}" role="img" aria-label="{{d.aria}}">
+                    <span style="height: {{d.okH}}%; background: #00a32a"></span><span style="height: {{d.reH}}%; background: #dba617"></span><span style="height: {{d.faH}}%; background: #d63638"></span>
+                  </div>
+                </sc-for>
+              </div>
+              <div class="xax"><sc-for list="{{series}}" as="d" hint-placeholder-count="14"><span>{{d.tick}}</span></sc-for></div>
+              <sc-if value="{{hover.show}}" hint-placeholder-val="{{ false }}">
+                <div class="tip" style="left: {{hover.left}}%; top: 0px; transform: translateX({{hover.shift}}%)">
+                  <div style="margin-bottom: 4px"><b>{{hover.label}}</b></div>
+                  <div class="tip-r"><span>Succeeded</span><b>{{hover.ok}}</b></div><div class="tip-r"><span>After retry</span><b>{{hover.re}}</b></div><div class="tip-r"><span>Failed</span><b>{{hover.fa}}</b></div>
+                  <div class="tip-r" style="border-top: 1px solid #3c434a; margin-top: 4px; padding-top: 4px"><span>Success rate</span><b>{{hover.rate}}</b></div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+          <sc-if value="{{showTable}}" hint-placeholder-val="{{ false }}">
+            <div class="tbl-wrap" style="max-height: 260px; overflow-y: auto">
+              <table class="widefat"><thead><tr><th scope="col">Period</th><th scope="col">Succeeded</th><th scope="col">After retry</th><th scope="col">Failed</th><th scope="col">Success rate</th></tr></thead>
+              <tbody><sc-for list="{{series}}" as="d" hint-placeholder-count="6"><tr><td>{{d.label}}</td><td>{{d.okF}}</td><td>{{d.reF}}</td><td>{{d.faF}}</td><td>{{d.rate}}</td></tr></sc-for></tbody></table>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div class="card" style="display: flex; flex-direction: column">
+        <div class="card-h">
+          <div><h2>Activity</h2><p>Network events as they happen</p></div>
+          <div class="row"><sc-if value="{{live}}" hint-placeholder-val="{{ true }}"><span class="live"><i></i>Live</span></sc-if><sc-if value="{{notLive}}" hint-placeholder-val="{{ false }}"><span class="st paus">Paused</span></sc-if><button type="button" class="components-button is-small is-tertiary" onClick="{{toggleLive}}">{{liveLabel}}</button></div>
+        </div>
+        <div class="card-b" style="padding-top: 4px; padding-bottom: 4px; flex: 1">
+          <div class="feed" aria-live="polite" style="max-height: 440px; overflow-y: auto">
+            <sc-for list="{{feed}}" as="e" hint-placeholder-count="8">
+              <div class="fi {{e.anim}}">
+                <div class="fi-t"><strong>{{e.product}}</strong> {{e.text}}</div>
+                <span class="fi-time">{{e.time}}</span>
+                <div class="fi-m"><span class="st {{e.cls}}">{{e.status}}</span><span>{{e.route}}</span><a href="Monitor.dc.html">View log</a></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div class="card-f"><a class="components-button is-secondary is-small" href="Monitor.dc.html">Open sync queue</a></div>
+      </div>
+    </section>
+
+    <section class="grid g-2">
+      <div class="card">
+        <div class="card-h"><div><h2>Sync latency</h2><p>Source save → acknowledged at destination (seconds)</p></div><div class="legend"><span><i class="sw" style="background: #2271b1"></i>Median (p50)</span><span><i class="sw" style="background: #eb6834"></i>p95</span></div></div>
+        <div class="card-b">
+          <div class="chart" onMouseLeave="{{clearLat}}">
+            <div style="display: flex; gap: 8px">
+              <div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: #50575e; height: 170px; text-align: right; width: 28px"><span>{{lat.max}}s</span><span>{{lat.mid}}s</span><span>0s</span></div>
+              <div style="position: relative; flex: 1; height: 170px; border-bottom: 1px solid #dcdcde">
+                <div class="gridlines"><div></div><div></div><div></div></div>
+                <svg viewBox="0 0 600 170" preserveAspectRatio="none" width="100%" height="170" role="img" aria-label="{{lat.aria}}" style="display: block; position: absolute; inset: 0px">
+                  <polyline points="{{lat.p95}}" fill="none" stroke="#eb6834" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline>
+                  <polyline points="{{lat.p50}}" fill="none" stroke="#2271b1" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline>
+                </svg>
+                <div style="position: absolute; inset: 0px; display: flex"><sc-for list="{{lat.cols}}" as="c" hint-placeholder-count="14"><div style="flex: 1" onMouseEnter="{{c.enter}}"></div></sc-for></div>
+                <sc-if value="{{latHover.show}}" hint-placeholder-val="{{ false }}">
+                  <div style="position: absolute; top: 0px; bottom: 0px; left: {{latHover.left}}%; width: 1px; background: #8c8f94; pointer-events: none"></div>
+                  <div class="tip" style="left: {{latHover.left}}%; top: 4px; transform: translateX({{latHover.shift}}%)"><div style="margin-bottom: 4px"><b>{{latHover.label}}</b></div><div class="tip-r"><span>p50</span><b>{{latHover.p50}}s</b></div><div class="tip-r"><span>p95</span><b>{{latHover.p95}}s</b></div></div>
+                </sc-if>
+              </div>
+            </div>
+            <div class="xax" style="padding-left: 36px"><span style="text-align: left">{{lat.first}}</span><span style="text-align: right">{{lat.last}}</span></div>
+          </div>
+          <p class="help" style="margin: 12px 0 0">Latency depends on the Action Scheduler runner. With a real server cron it stays in seconds. With WP-Cron only, it depends on site traffic.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Volume by website</h2><p>Jobs sent and received · {{kpi.rangeLabel}}</p></div><div class="legend"><span><i class="sw" style="background: #2271b1"></i>Sent (source)</span><span><i class="sw" style="background: #1baf7a"></i>Received (copies)</span></div></div>
+        <div class="card-b" style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{volume}}" as="v" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: minmax(120px, 150px) minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 12.5px">
+              <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{v.name}}</span>
+              <div style="display: flex; flex-direction: column; gap: 3px" role="img" aria-label="{{v.aria}}"><div class="hbar-t" style="height: 8px"><span style="width: {{v.sentW}}%; background: #2271b1"></span></div><div class="hbar-t" style="height: 8px"><span style="width: {{v.recvW}}%; background: #1baf7a"></span></div></div>
+              <span class="hbar-v">{{v.total}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid g-3">
+      <div class="card"><div class="card-h"><div><h2>Most frequently failing</h2><p>Open failures by destination</p></div></div>
+        <div class="card-b"><sc-for list="{{failing}}" as="f" hint-placeholder-count="5"><div class="hbar"><span>{{f.name}}</span><div class="hbar-t"><span style="width: {{f.w}}%; background: #d63638"></span></div><span class="hbar-v">{{f.n}}</span></div></sc-for></div>
+        <div class="card-f"><a href="Failures.dc.html">Open failures</a></div></div>
+      <div class="card"><div class="card-h"><div><h2>Errors by category</h2><p>{{kpi.rangeLabel}}</p></div></div>
+        <div class="card-b"><sc-for list="{{cats}}" as="f" hint-placeholder-count="6"><div class="hbar"><span>{{f.name}}</span><div class="hbar-t"><span style="width: {{f.w}}%; background: #6250d6"></span></div><span class="hbar-v">{{f.n}}</span></div></sc-for></div></div>
+      <div class="card"><div class="card-h"><div><h2>Retry outcomes</h2><p>Jobs that needed at least one retry</p></div></div>
+        <div class="card-b">
+          <div style="display: flex; height: 16px; gap: 2px; margin: 4px 0 14px" role="img" aria-label="Recovered on retry 1: 61%, retry 2: 22%, retry 3 or later: 11%, needs admin: 6%"><span style="width: 61%; background: #00a32a"></span><span style="width: 22%; background: #1baf7a"></span><span style="width: 11%; background: #dba617"></span><span style="width: 6%; background: #d63638"></span></div>
+          <div style="display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; font-size: 12.5px"><span><i class="sw" style="background: #00a32a"></i> Recovered on retry 1</span><b>61%</b><span><i class="sw" style="background: #1baf7a"></i> Recovered on retry 2</span><b>22%</b><span><i class="sw" style="background: #dba617"></i> Recovered on retry 3–8</span><b>11%</b><span><i class="sw" style="background: #d63638"></i> Retries exhausted → Needs admin</span><b>6%</b></div>
+          <p class="help" style="margin: 12px 0 0">Permanent errors (validation, permissions, SKU conflicts) skip automatic retries.</p>
+        </div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Website health</h2><p>Heartbeat every 60 s · one bar per hour, last 24 hours</p></div><a class="components-button is-secondary is-small" href="Websites.dc.html">Manage websites</a></div>
+      <div class="tbl-wrap" style="border: 0; box-shadow: none">
+        <table class="widefat">
+          <thead><tr><th scope="col">Website</th><th scope="col">Status</th><th scope="col">Last heartbeat</th><th scope="col">Pending</th><th scope="col">Failed</th><th scope="col">Success</th><th scope="col">Last 24 hours</th></tr></thead>
+          <tbody>
+            <sc-for list="{{sites}}" as="s" hint-placeholder-count="6">
+              <tr><td class="column-primary"><strong><a href="Websites.dc.html">{{s.name}}</a></strong><div class="muted mono">{{s.url}}</div></td><td><span class="st {{s.cls}}">{{s.status}}</span></td><td>{{s.hb}}</td><td>{{s.pending}}</td><td>{{s.failed}}</td><td>{{s.rate}}</td>
+              <td style="min-width: 180px"><div class="health" role="img" aria-label="{{s.healthAria}}"><sc-for list="{{s.health}}" as="h" hint-placeholder-count="24"><span style="height: {{h.h}}%; background: {{h.c}}"></span></sc-for></div></td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outage":{"editor":"boolean","default":true,"section":"Scenario"},"liveFeed":{"editor":"boolean","default":true,"section":"Scenario"},"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { range: '14d', rangeOpen: false, site: 'all', hover: -1, latHover: -1, showTable: false, paused: false, feed: null, tick: 0, processing: 24 };
+  }
+  rng(seed) { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  pool() {
+    return [
+      { product: 'Merino Trail Hoodie', text: 'created on Northwind Main · sending to 4 websites (1 excluded)', route: 'Northwind Main → network', cls: 'proc', status: 'Created' },
+      { product: 'Merino Trail Hoodie', text: 'synced to Trailhead Gear in 1.4 s', route: 'Northwind Main → Trailhead Gear', cls: 'ok', status: 'Synced' },
+      { product: 'Ridgeline 45L Backpack', text: 'price update applied on Northwind EU', route: 'Trailhead Gear → Northwind EU', cls: 'ok', status: 'Applied' },
+      { product: 'Carbon Trekking Poles', text: 'could not reach Alpine Outlet (HTTP 503)', route: 'Trailhead Gear → Alpine Outlet', cls: 'fail', status: 'Failed' },
+      { product: 'Carbon Trekking Poles', text: 'retry 4 of 8 scheduled in 8 min', route: 'Trailhead Gear → Alpine Outlet', cls: 'pend', status: 'Retry scheduled' },
+      { product: 'Thermal Base Layer', text: 'retry 2 succeeded', route: 'Northwind EU → Summit Wholesale', cls: 'ok', status: 'Recovered' },
+      { product: 'Waterproof Hiking Boot', text: 'regular price edited on 2 websites within 6 s', route: 'Northwind Main ⇄ Northwind EU', cls: 'conf', status: 'Conflict' },
+      { product: 'Alpine Outlet', text: 'missed 3 heartbeats · deliveries held', route: 'Hub ✕ Alpine Outlet', cls: 'fail', status: 'Offline' },
+      { product: 'Coastline Supply', text: 'rejected a signed request (401 key revoked)', route: 'Hub → Coastline Supply', cls: 'dead', status: 'Needs admin' },
+      { product: 'Summit Wholesale', text: 'reconnected · 26 held changes resumed in order', route: 'Hub ↔ Summit Wholesale', cls: 'ok', status: 'Reconnected' },
+      { product: 'Packable Rain Shell', text: '4 gallery images copied to Northwind Main', route: 'Trailhead Gear → Northwind Main', cls: 'ok', status: 'Media synced' },
+      { product: 'Trail Running Socks (3-pack)', text: 'not sent to Summit Wholesale (rule “No retail-only SKUs”)', route: 'Northwind Main → Summit Wholesale', cls: 'excl', status: 'Excluded' }
+    ];
+  }
+  clock(ms) { const d = new Date(ms); const p = (n) => String(n).padStart(2, '0'); return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds()); }
+  initialFeed() { const pool = this.pool(); const base = Date.UTC(2026, 9, 16, 14, 32, 7); return [1, 0, 6, 3, 4, 2, 8, 5, 7, 9].map((i, k) => Object.assign({}, pool[i], { time: this.clock(base - (k * 23 + 4) * 1000), anim: '' })); }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.state.paused || this.props.liveFeed === false) return;
+      const t = this.state.tick + 1; const pool = this.pool(); const pick = pool[(t * 5) % pool.length];
+      const feed = (this.state.feed || this.initialFeed()).map((e) => Object.assign({}, e, { anim: '' }));
+      const item = Object.assign({}, pick, { anim: 'new', time: this.clock(Date.UTC(2026, 9, 16, 14, 32, 7) + t * 4000) });
+      this.setState({ tick: t, feed: [item].concat(feed).slice(0, 10), processing: 18 + ((t * 7) % 9) });
+    }, 4000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  buildSeries() {
+    const range = this.state.range;
+    const share = { all: 1, nw: 0.24, eu: 0.21, th: 0.2, al: 0.14, co: 0.13, su: 0.08 }[this.state.site];
+    const outage = this.props.outage !== false;
+    const r = this.rng(4242); const out = [];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if (range === '24h') {
+      for (let h = 0; h < 24; h++) { const hour = (15 + h) % 24; const base = (140 + 120 * Math.sin((hour - 6) / 24 * Math.PI * 2) + 60 + r() * 50) * share + 4; const spike = outage && h >= 22 ? 0.07 : 0; const fa = base * (0.006 + r() * 0.008 + spike); const re = base * (0.02 + r() * 0.015 + spike * 0.6); out.push({ label: String(hour).padStart(2, '0') + ':00', tick: h % 3 === 0 ? String(hour).padStart(2, '0') + ':00' : '', ok: base - fa - re, re: re, fa: fa }); }
+    } else {
+      const n = range === '7d' ? 7 : range === '14d' ? 14 : 30;
+      for (let i = 29; i >= 0; i--) { const d = new Date(Date.UTC(2026, 9, 16) - i * 86400000); const wd = d.getUTCDay(); const base = (4600 + (wd === 0 || wd === 6 ? -900 : 300) + r() * 900 + (29 - i) * 18) * share; const spike = outage && i === 0 ? 0.035 : (i === 2 ? 0.022 : 0); const fa = base * (0.005 + r() * 0.006 + spike); const re = base * (0.018 + r() * 0.012 + spike * 0.5); if (i < n) out.push({ label: months[d.getUTCMonth()] + ' ' + d.getUTCDate(), tick: '', ok: base - fa - re, re: re, fa: fa }); }
+      const every = n <= 7 ? 1 : n <= 14 ? 2 : 5; out.forEach((o, k) => { o.tick = (k % every === 0 || k === out.length - 1) ? o.label : ''; });
+    }
+    return out;
+  }
+  renderVals() {
+    const self = this; const st = this.state;
+    const raw = this.buildSeries();
+    const max = Math.max.apply(null, raw.map((d) => d.ok + d.re + d.fa)) * 1.08;
+    const series = raw.map((d, i) => ({ label: d.label, tick: d.tick, okH: (d.ok / max * 100).toFixed(2), reH: (d.re / max * 100).toFixed(2), faH: (d.fa / max * 100).toFixed(2), okF: this.fmt(d.ok), reF: this.fmt(d.re), faF: this.fmt(d.fa), rate: ((d.ok + d.re) / (d.ok + d.re + d.fa) * 100).toFixed(1) + '%', aria: d.label + ': ' + this.fmt(d.ok) + ' succeeded, ' + this.fmt(d.re) + ' after retry, ' + this.fmt(d.fa) + ' failed', enter: () => self.setState({ hover: i }) }));
+    const tot = raw.reduce((a, d) => ({ ok: a.ok + d.ok, re: a.re + d.re, fa: a.fa + d.fa }), { ok: 0, re: 0, fa: 0 });
+    const all = tot.ok + tot.re + tot.fa; const rate = (tot.ok + tot.re) / all * 100;
+    const rl = { '24h': 'last 24 hours', '7d': 'last 7 days', '14d': 'last 14 days', '30d': 'last 30 days' };
+    const rangeTexts = { '24h': 'Last 24 hours (Oct 15–16, 2026)', '7d': 'Last 7 days (Oct 10–16, 2026)', '14d': 'Last 14 days (Oct 3–16, 2026)', '30d': 'Last 30 days (Sep 17 – Oct 16, 2026)' };
+    const dl = { '24h': -0.6, '7d': -0.2, '14d': 0.3, '30d': 0.5 }[st.range];
+    const h = st.hover; const hv = h >= 0 && h < series.length ? raw[h] : null; const hl = hv ? ((h + 0.5) / series.length * 100) : 0;
+    const hover = hv ? { show: true, left: hl.toFixed(2), shift: hl > 70 ? -100 : (hl < 20 ? 0 : -50), label: hv.label, ok: this.fmt(hv.ok), re: this.fmt(hv.re), fa: this.fmt(hv.fa), rate: series[h].rate } : { show: false };
+    const rr = this.rng(77);
+    const latRaw = raw.map((d) => { const f = d.fa / (d.ok + d.re + d.fa); const p50 = 0.9 + rr() * 0.5 + f * 30; return { p50: p50, p95: p50 * (2.6 + rr() * 0.8) + f * 90, label: d.label }; });
+    const lmax = Math.ceil(Math.max.apply(null, latRaw.map((l) => l.p95)) * 1.1);
+    const pts = (key) => latRaw.map((l, i) => ((latRaw.length === 1 ? 0 : i / (latRaw.length - 1)) * 600).toFixed(1) + ',' + (170 - l[key] / lmax * 170).toFixed(1)).join(' ');
+    const lh = st.latHover; const lhv = lh >= 0 && lh < latRaw.length ? latRaw[lh] : null; const lhl = lhv ? (latRaw.length === 1 ? 0 : lh / (latRaw.length - 1) * 100) : 0;
+    const last = latRaw[latRaw.length - 1];
+    const lat = { p50: pts('p50'), p95: pts('p95'), max: lmax, mid: (lmax / 2).toFixed(1), first: latRaw[0].label, last: last.label, aria: 'Sync latency line chart; latest median ' + last.p50.toFixed(1) + ' s, p95 ' + last.p95.toFixed(1) + ' s', cols: latRaw.map((l, i) => ({ enter: () => self.setState({ latHover: i }) })) };
+    const latHover = lhv ? { show: true, left: lhl.toFixed(2), shift: lhl > 70 ? -100 : (lhl < 20 ? 0 : -50), label: lhv.label, p50: lhv.p50.toFixed(1), p95: lhv.p95.toFixed(1) } : { show: false };
+    const outage = this.props.outage !== false; const scale = all / 72000;
+    const vol = [{ name: 'Northwind Main', s: 9100, r: 7400 }, { name: 'Trailhead Gear', s: 6200, r: 8100 }, { name: 'Northwind EU', s: 3300, r: 9800 }, { name: 'Alpine Outlet', s: 0, r: outage ? 6100 : 7900 }, { name: 'Coastline Supply', s: 1500, r: 6900 }, { name: 'Summit Wholesale', s: 0, r: 5200 }];
+    const vmax = Math.max.apply(null, vol.map((v) => Math.max(v.s, v.r)));
+    const volume = vol.map((v) => ({ name: v.name, sentW: (v.s / vmax * 100).toFixed(1), recvW: (v.r / vmax * 100).toFixed(1), total: this.fmt((v.s + v.r) * scale), aria: v.name + ': ' + this.fmt(v.s * scale) + ' sent, ' + this.fmt(v.r * scale) + ' received' }));
+    const fl = outage ? [['Alpine Outlet', 29], ['Coastline Supply', 19], ['Trailhead Gear', 9], ['Northwind EU', 8], ['Northwind Main', 6]] : [['Coastline Supply', 19], ['Trailhead Gear', 9], ['Northwind EU', 8], ['Northwind Main', 6], ['Alpine Outlet', 3]];
+    const failing = fl.map((f) => ({ name: f[0], n: f[1], w: (f[1] / fl[0][1] * 100).toFixed(0) }));
+    const cl = [['Destination unavailable', 29], ['Authentication', 19], ['Image transfer', 7], ['SKU conflict', 5], ['Network timeout', 4], ['Invalid data', 3]];
+    const cats = cl.map((f) => ({ name: f[0], n: f[1], w: (f[1] / cl[0][1] * 100).toFixed(0) }));
+    const mkHealth = (seed, bad) => { const g = this.rng(seed); const arr = []; for (let i = 0; i < 24; i++) { const v = g(); let c = '#00a32a', hh = 100; if (bad === 'off' && i >= 23) c = '#d63638'; else if (bad === 'auth' && i >= 19) c = '#d63638'; else if (bad === 'paused' && i >= 22) { c = '#c3c4c7'; hh = 40; } else if (v > 0.93) { c = '#dba617'; hh = 70; } arr.push({ c: c, h: hh }); } return arr; };
+    const sites = [
+      { name: 'Northwind Main', url: 'northwind.example', cls: 'ok', status: 'Online', hb: '12 s ago', pending: 41, failed: 6, rate: '99.6%', health: mkHealth(11, ''), healthAria: 'Healthy all 24 hours' },
+      { name: 'Northwind EU', url: 'eu.northwind.example', cls: 'ok', status: 'Online', hb: '8 s ago', pending: 38, failed: 8, rate: '99.4%', health: mkHealth(12, ''), healthAria: 'Healthy, one degraded hour' },
+      { name: 'Trailhead Gear', url: 'trailheadgear.example', cls: 'ok', status: 'Online', hb: '41 s ago', pending: 52, failed: 9, rate: '99.1%', health: mkHealth(13, ''), healthAria: 'Healthy, two degraded hours' },
+      { name: 'Alpine Outlet', url: 'alpineoutlet.example', cls: outage ? 'fail' : 'ok', status: outage ? 'Offline 18 min' : 'Online', hb: outage ? '18 min ago' : '9 s ago', pending: outage ? 142 : 12, failed: outage ? 29 : 3, rate: outage ? '93.8%' : '99.5%', health: mkHealth(14, outage ? 'off' : ''), healthAria: outage ? 'Offline in the latest hour' : 'Healthy' },
+      { name: 'Coastline Supply', url: 'coastline.example', cls: 'dead', status: 'Key revoked', hb: '21 s ago', pending: 87, failed: 19, rate: '96.2%', health: mkHealth(15, 'auth'), healthAria: 'Authentication failures for 5 hours' },
+      { name: 'Summit Wholesale', url: 'wholesale.summit.example', cls: 'paus', status: 'Paused', hb: '40 s ago', pending: 26, failed: 0, rate: '99.8%', health: mkHealth(16, 'paused'), healthAria: 'Paused for 2 hours' }
+    ];
+    const names = { all: 'All websites', nw: 'Northwind Main', eu: 'Northwind EU', th: 'Trailhead Gear', al: 'Alpine Outlet', co: 'Coastline Supply', su: 'Summit Wholesale' };
+    const live = this.props.liveFeed !== false && !st.paused;
+    return {
+      ranges: ['24h', '7d', '14d', '30d'].map((k) => ({ label: rl[k].charAt(0).toUpperCase() + rl[k].slice(1), check: st.range === k ? '✓' : '', pressed: st.range === k ? 'true' : 'false', pick: () => self.setState({ range: k, rangeOpen: false, hover: -1, latHover: -1 }) })),
+      rangeOpen: st.rangeOpen, toggleRange: () => self.setState({ rangeOpen: !self.state.rangeOpen }), rangeText: rangeTexts[st.range],
+      pickSite: (e) => self.setState({ site: e.target.value, hover: -1 }), siteLabel: names[st.site], unit: st.range === '24h' ? 'hour' : 'day',
+      series: series, hover: hover, clearHover: () => self.setState({ hover: -1 }),
+      showTable: st.showTable, showChart: !st.showTable, tableLabel: st.showTable ? 'Show chart' : 'View as table', toggleTable: () => self.setState({ showTable: !self.state.showTable }),
+      kpi: { rate: rate.toFixed(1) + '%', jobs: this.fmt(all), rangeLabel: rl[st.range], delta: (dl > 0 ? '+' : '') + dl.toFixed(1) + ' pts', deltaCls: dl >= 0 ? 'up' : 'down' },
+      lat: lat, latHover: latHover, clearLat: () => self.setState({ latHover: -1 }),
+      volume: volume, failing: failing, cats: cats, sites: sites, outage: outage,
+      feed: st.feed || this.initialFeed(), live: live, notLive: !live, liveLabel: st.paused ? 'Resume' : 'Pause', toggleLive: () => self.setState({ paused: !self.state.paused }),
+      processing: st.processing
+    };
+  }
+}
+</script>
+</body>
+</html>

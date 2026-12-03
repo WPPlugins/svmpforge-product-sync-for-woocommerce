@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Sync Queue</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/3061253a521b4785d1f4b0d41d1b2579">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#2271b1}a:hover{color:#135e96}
+</style>
+</helmet>
+<div class="wp-shell">
+<div class="wp-adminbar" role="navigation" aria-label="Toolbar">
+  <a href="#" aria-label="About WordPress"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle><path d="M4.5 7.5l3 8 2.5-6 2.5 6 3-8"></path></svg></a>
+  <a href="#"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3 2 10h2v7h4v-5h4v5h4v-7h2z"></path></svg>Northwind Sync Hub</a>
+  <a href="#">+ New</a>
+  <span class="ab-right"><a href="#">Howdy, Dana Reyes</a></span>
+</div>
+<div class="wp-body">
+<nav class="wp-menu" aria-label="Main menu"><ul>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 14a7 7 0 1 1 14 0"></path><path d="m10 14 3-5"></path></svg>Dashboard</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h10v14H5zM8 7h4M8 10h4"></path></svg>Posts</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1"></rect><path d="m3 13 4-4 4 4 2-2 4 4"></path></svg>Media</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h6l3 3v11H6z"></path></svg>Pages</a></li>
+  <li class="sep"></li>
+  <li class="open"><a href="#" aria-current="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16v9H9l-4 3v-3H2z"></path></svg>WooCommerce</a>
+    <ul class="sub"><li><a href="#">Home</a></li><li><a href="#">Orders</a></li><li><a href="#">Customers</a></li><li><a href="#">Reports</a></li><li><a href="#">Settings</a></li><li><a href="#">Status</a></li><li><a href="#">Extensions</a></li><li><a href="Main.dc.html" class="current" aria-current="page">Product Sync</a></li></ul>
+  </li>
+  <li><a href="Products.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14v11H3zM2 3h16v3H2zM8 9h4"></path></svg>Products</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16V9M8 16V4M13 16v-6M18 16H2"></path></svg>Analytics</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8v4h3l6 4V4L6 8z"></path></svg>Marketing</a></li>
+  <li class="sep"></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16l8-8 2 2-8 8H4zM12 4l4 4"></path></svg>Appearance</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v5M13 2v5M5 7h10v3a5 5 0 0 1-10 0zM10 15v3"></path></svg>Plugins</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="7" r="3"></circle><path d="M4 17a6 6 0 0 1 12 0"></path></svg>Users</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3a4 4 0 0 0-4 5L3 14l3 3 6-6a4 4 0 0 0 5-4l-2 2-3-3z"></path></svg>Tools</a></li>
+  <li><a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"></path><circle cx="7" cy="5" r="1.5"></circle><circle cx="13" cy="10" r="1.5"></circle><circle cx="8" cy="15" r="1.5"></circle></svg>Settings</a></li>
+</ul></nav>
+
+<div class="wp-content">
+  <header class="wc-header">
+    <h1><span class="bc">WooCommerce</span><span class="bc">/</span><span class="bc">Product Sync</span><span class="bc">/</span>Sync queue</h1>
+    <div class="hdr-r"><span class="role-pill">Role: <b>Hub</b> · Northwind Retail network</span><a href="#">Help</a></div>
+  </header>
+  <nav class="svmp-nav" aria-label="Product Sync sections">
+    <a href="Main.dc.html">Overview</a><a href="Jobs.dc.html">Jobs <span class="count">3</span></a><a href="Monitor.dc.html" class="active" aria-current="page">Queue</a><a href="Failures.dc.html">Failures <span class="count red">71</span></a><a href="Reconcile.dc.html">Reconciliation</a><a href="ProductDetail.dc.html">Products</a><a href="Websites.dc.html">Websites</a><a href="Health.dc.html">Health</a><a href="Relationships.dc.html">Relationships &amp; rules</a><a href="Performance.dc.html">Performance</a><a href="Rules.dc.html">Settings</a>
+  </nav>
+
+  <div class="wrap">
+    <div class="screen-meta-links"><button type="button" onClick="{{toggleCols}}" aria-expanded="{{colsOpen}}">Screen Options ▾</button></div>
+    <sc-if value="{{colsOpen}}" hint-placeholder-val="{{ false }}">
+      <div class="screen-meta">
+        <fieldset style="border: 0; margin: 0; padding: 0"><legend style="font-weight: 600; margin-bottom: 8px">Columns</legend>
+          <div class="row" style="gap: 6px 18px"><sc-for list="{{colOpts}}" as="c" hint-placeholder-count="6"><label style="display: inline-flex; gap: 6px; align-items: center"><input type="checkbox" class="cb" checked="{{c.on}}" onChange="{{c.flip}}">{{c.label}}</label></sc-for></div>
+        </fieldset>
+        <div class="row" style="margin-top: 10px"><label>Number of items per page: <input type="number" class="wp-input" value="25" style="width: 70px"></label><button type="button" class="button button-primary" onClick="{{toggleCols}}">Apply</button></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{globalPaused}}" hint-placeholder-val="{{ false }}">
+      <div class="notice notice-warning" role="status"><p><strong>Synchronization is paused for all websites.</strong> Changes are still recorded and queued. Nothing is lost. Resume to deliver them in order.</p><div class="acts"><button type="button" class="button button-primary" onClick="{{resume}}">Resume synchronization</button></div></div>
+    </sc-if>
+
+    <div class="head">
+      <div><h2 class="wp-heading-inline">Sync queue</h2><span class="sample">Sample data</span><p class="desc">One row per change per destination website. <span class="live"><i></i>Updates automatically</span></p></div>
+      <div class="row"><button type="button" class="components-button is-secondary">Export CSV</button><button type="button" class="components-button is-destructive" onClick="{{askPause}}">{{pauseLabel}}</button></div>
+    </div>
+
+    <section class="card">
+      <div class="card-h"><div><h2>Queues by destination</h2><p>Each website has its own queue, so a slow or offline website never blocks the others</p></div><span class="muted" style="font-size: 12px">Up to 3 parallel requests per website · Action Scheduler group <code>svmp</code></span></div>
+      <div class="card-b grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px">
+        <sc-for list="{{lanes}}" as="l" hint-placeholder-count="6">
+          <div style="border: 1px solid #dcdcde; border-radius: 2px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><strong>{{l.name}}</strong><span class="st {{l.cls}}">{{l.state}}</span></div>
+            <div class="prog" role="img" aria-label="{{l.aria}}"><span style="width: {{l.w}}%; background: {{l.bar}}"></span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; color: #50575e"><span>{{l.depth}} queued · {{l.proc}} running</span><span>{{l.rate}}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <div class="row" style="justify-content: space-between; align-items: flex-end">
+      <ul class="subsubsub" aria-label="Filter by status">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="7"><li><a href="#" class="{{t.cls}}" aria-current="{{t.cur}}" onClick="{{t.pick}}">{{t.label}} <span class="count">({{t.n}})</span></a></li></sc-for>
+      </ul>
+      <div class="row"><label class="sr" for="q">Search changes</label><input id="q" type="search" class="wp-input" placeholder="Product, SKU, ID or event ID" value="{{q}}" onInput="{{setQ}}" style="width: 260px"><button type="button" class="button">Search</button></div>
+    </div>
+
+    <div class="tablenav">
+      <label class="sr" for="bulk">Select bulk action</label>
+      <select id="bulk" class="wp-input"><option>Bulk actions</option><option>Retry now</option><option>Resynchronize</option><option>Pause</option><option>Resume</option><option>Cancel</option><option>Reconcile with destinations</option><option>Export selected</option></select>
+      <button type="button" class="button" disabled="{{noSel}}">Apply</button>
+      <select class="wp-input" aria-label="Filter by source website"><option>All sources</option><option>Northwind Main</option><option>Northwind EU</option><option>Trailhead Gear</option><option>Coastline Supply</option></select>
+      <select class="wp-input" aria-label="Filter by destination website"><option>All destinations</option><option>Alpine Outlet</option><option>Coastline Supply</option><option>Summit Wholesale</option></select>
+      <select class="wp-input" aria-label="Filter by event type"><option>All event types</option><option>product.created</option><option>product.updated</option><option>stock.adjusted</option><option>media.updated</option><option>product.deleted</option></select>
+      <select class="wp-input" aria-label="Filter by product type"><option>All product types</option><option>Simple</option><option>Variable</option><option>Grouped</option><option>External/Affiliate</option></select>
+      <button type="button" class="button">Filter</button>
+      <div class="tablenav-pages"><span>{{shown}} of 410 items</span><a class="pg dis" aria-disabled="true">«</a><a class="pg dis" aria-disabled="true">‹</a><span><input class="wp-input" value="1" aria-label="Current page" style="width: 40px; text-align: center"> of 17</span><a class="pg" href="#" aria-label="Next page">›</a><a class="pg" href="#" aria-label="Last page">»</a></div>
+    </div>
+    <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}"><div class="notice notice-info" style="margin: 0"><p>{{selCount}} changes selected. Choose a bulk action above and click Apply. <button type="button" class="button-link-delete" style="color: #2271b1" onClick="{{clearSel}}">Clear selection</button></p></div></sc-if>
+
+    <div class="tbl-wrap">
+      <table class="widefat">
+        <thead><tr>
+          <td class="check-column"><input type="checkbox" class="cb" aria-label="Select all" checked="{{allSel}}" onChange="{{toggleAll}}"></td>
+          <th scope="col" class="sortable"><a href="#">Product</a></th>
+          <sc-if value="{{cols.type}}" hint-placeholder-val="{{ true }}"><th scope="col">Type</th></sc-if>
+          <th scope="col">Change</th>
+          <th scope="col">Source → Destination</th>
+          <sc-if value="{{cols.ids}}" hint-placeholder-val="{{ true }}"><th scope="col">Source ID / Local ID</th></sc-if>
+          <th scope="col" class="sortable"><a href="#">Status</a></th>
+          <sc-if value="{{cols.retry}}" hint-placeholder-val="{{ true }}"><th scope="col" class="sortable"><a href="#">Attempts</a></th></sc-if>
+          <sc-if value="{{cols.last}}" hint-placeholder-val="{{ true }}"><th scope="col" class="sorted"><a href="#">Last activity</a></th></sc-if>
+          <sc-if value="{{cols.next}}" hint-placeholder-val="{{ true }}"><th scope="col">Next retry</th></sc-if>
+          <sc-if value="{{cols.err}}" hint-placeholder-val="{{ true }}"><th scope="col">Error</th></sc-if>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="j" hint-placeholder-count="10">
+            <tr class="{{j.rowCls}}">
+              <th scope="row" class="check-column"><input type="checkbox" class="cb" aria-label="Select {{j.name}} to {{j.dst}}" checked="{{j.sel}}" onChange="{{j.flip}}"></th>
+              <td class="column-primary"><div class="pcell"><span class="thumb" style="background: {{j.color}}" aria-hidden="true">{{j.ab}}</span><div><strong><a href="ProductDetail.dc.html">{{j.name}}</a></strong><div class="muted mono">{{j.sku}} · {{j.evt}}</div>
+                <div class="row-actions"><span><a href="ProductDetail.dc.html">View</a></span><span><a href="{{j.href}}">{{j.action}}</a></span><span><a href="#">Pause</a></span><span><a href="#">Log</a></span><span class="trash"><a href="#">Cancel</a></span></div></div></div></td>
+              <sc-if value="{{cols.type}}" hint-placeholder-val="{{ true }}"><td>{{j.type}}</td></sc-if>
+              <td><code>{{j.event}}</code><div class="muted" style="font-size: 12px">{{j.fields}}</div></td>
+              <td style="white-space: nowrap"><span class="tag src">{{j.src}}</span> → <span class="tag">{{j.dst}}</span></td>
+              <sc-if value="{{cols.ids}}" hint-placeholder-val="{{ true }}"><td class="mono" style="white-space: nowrap">#{{j.orig}} / {{j.local}}</td></sc-if>
+              <td><span class="st {{j.cls}}">{{j.status}}</span></td>
+              <sc-if value="{{cols.retry}}" hint-placeholder-val="{{ true }}"><td>{{j.att}}</td></sc-if>
+              <sc-if value="{{cols.last}}" hint-placeholder-val="{{ true }}"><td style="white-space: nowrap">{{j.last}}</td></sc-if>
+              <sc-if value="{{cols.next}}" hint-placeholder-val="{{ true }}"><td style="white-space: nowrap">{{j.next}}</td></sc-if>
+              <sc-if value="{{cols.err}}" hint-placeholder-val="{{ true }}"><td style="max-width: 260px; color: {{j.errColor}}">{{j.err}}</td></sc-if>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px 16px; text-align: center"><p><strong>No changes found.</strong></p><p class="muted">Try a different search or <a href="#" onClick="{{reset}}">show all changes</a>.</p></div></sc-if>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<sc-if value="{{confirmOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="modal-bg">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pause-t">
+      <div class="modal-h"><h2 id="pause-t">Pause synchronization for all websites?</h2><button type="button" class="components-button has-icon-only" aria-label="Close" onClick="{{cancelPause}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+      <div class="modal-b">
+        <p style="margin: 0">No changes are sent until you resume. Changes keep being recorded on every website, so nothing is lost, but copies will be out of date in the meantime.</p>
+        <div class="notice notice-warning"><p>410 changes are queued or running. Requests already in progress finish first.</p></div>
+        <div class="field"><label for="reason">Reason (saved in the audit log)</label><input id="reason" type="text" value="Planned maintenance on Northwind Main"></div>
+      </div>
+      <div class="modal-f"><button type="button" class="components-button is-tertiary" onClick="{{cancelPause}}">Cancel</button><button type="button" class="components-button is-primary is-destructive" onClick="{{doPause}}">Pause synchronization</button></div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'all', q: '', sel: { j2: true, j3: true }, cols: { type: true, ids: true, retry: true, last: true, next: true, err: true }, colsOpen: false, confirmOpen: false, paused: false };
+  }
+  data() {
+    return [
+      { id: 'j1', g: 'proc', ab: 'MH', color: '#2271b1', name: 'Merino Trail Hoodie', sku: 'NW-HD-2041', evt: 'evt_01JA7Q…71', type: 'Variable (6)', event: 'product.created', fields: 'All fields · 5 images', src: 'Northwind Main', dst: 'Trailhead Gear', orig: '10233', local: 'creating…', cls: 'proc', status: 'Processing', att: '1 of 8', last: '14:32:03', next: '-', err: '-', action: 'Retry', href: 'Failures.dc.html' },
+      { id: 'j2', g: 'fail', ab: 'MH', color: '#2271b1', name: 'Merino Trail Hoodie', sku: 'NW-HD-2041', evt: 'evt_01JA7Q…71', type: 'Variable (6)', event: 'product.created', fields: 'All fields · 5 images', src: 'Northwind Main', dst: 'Alpine Outlet', orig: '10233', local: '-', cls: 'pend', status: 'Retry scheduled', att: '3 of 8', last: '14:31:30', next: 'in 3 min 40 s', err: 'SVMP-E1001 · HTTP 503', action: 'Retry now', href: 'Failures.dc.html' },
+      { id: 'j3', g: 'fail', ab: 'MH', color: '#2271b1', name: 'Merino Trail Hoodie', sku: 'NW-HD-2041', evt: 'evt_01JA7Q…71', type: 'Variable (6)', event: 'product.created', fields: 'All fields · 5 images', src: 'Northwind Main', dst: 'Coastline Supply', orig: '10233', local: '-', cls: 'dead', status: 'Needs admin', att: '1 of 8', last: '14:31:31', next: 'Not retried', err: 'SVMP-E2003 · 401 key revoked', action: 'Diagnose', href: 'Failures.dc.html' },
+      { id: 'j4', g: 'ok', ab: 'MH', color: '#2271b1', name: 'Merino Trail Hoodie', sku: 'NW-HD-2041', evt: 'evt_01JA7Q…71', type: 'Variable (6)', event: 'product.created', fields: 'All fields · 5 images', src: 'Northwind Main', dst: 'Northwind EU', orig: '10233', local: '#4471', cls: 'ok', status: 'Succeeded', att: '1 of 8', last: '14:30:01 · 1.2 s', next: '-', err: '-', action: 'Resync', href: 'ProductDetail.dc.html' },
+      { id: 'j5', g: 'ok', ab: 'RB', color: '#996800', name: 'Ridgeline 45L Backpack', sku: 'TG-BP-0045', evt: 'evt_01JA7P…09', type: 'Simple', event: 'product.updated', fields: 'regular_price, sale_price', src: 'Trailhead Gear', dst: 'Northwind EU', orig: '552', local: '#3980', cls: 'ok', status: 'Succeeded', att: '1 of 8', last: '14:31:40 · 0.8 s', next: '-', err: '-', action: 'Resync', href: 'ProductDetail.dc.html' },
+      { id: 'j6', g: 'pend', ab: 'CP', color: '#996800', name: 'Carbon Trekking Poles', sku: 'TG-TP-118', evt: 'evt_01JA7N…3c', type: 'Simple', event: 'stock.adjusted', fields: 'stock −2 · order #TG-20931', src: 'Trailhead Gear', dst: 'Alpine Outlet', orig: '614', local: '#2207', cls: 'pend', status: 'Held · website offline', att: '0 of 8', last: '13:58:02', next: 'When online', err: '-', action: 'Retry now', href: 'Failures.dc.html' },
+      { id: 'j7', g: 'conf', ab: 'WB', color: '#2271b1', name: 'Waterproof Hiking Boot', sku: 'NW-BT-330', evt: 'evt_01JA7M…e2', type: 'Variable (12)', event: 'product.updated', fields: 'regular_price', src: 'Northwind EU', dst: 'Northwind Main', orig: '9981', local: '#9981', cls: 'conf', status: 'Conflict', att: '-', last: '14:29:11', next: 'Held until resolved', err: 'Price edited on 2 websites within 6 s', action: 'Resolve', href: 'ProductDetail.dc.html' },
+      { id: 'j8', g: 'paus', ab: 'TB', color: '#007017', name: 'Thermal Base Layer', sku: 'EU-BL-007', evt: 'evt_01JA7K…5a', type: 'Variable (4)', event: 'product.updated', fields: 'description, 2 images', src: 'Northwind EU', dst: 'Summit Wholesale', orig: '1207', local: '#611', cls: 'paus', status: 'Paused', att: '0 of 8', last: '12:02:44', next: 'On resume', err: '-', action: 'Resume', href: 'Websites.dc.html' },
+      { id: 'j9', g: 'ok', ab: 'RS', color: '#996800', name: 'Packable Rain Shell', sku: 'TG-RS-210', evt: 'evt_01JA7J…1d', type: 'Simple', event: 'media.updated', fields: 'gallery: 4 images', src: 'Trailhead Gear', dst: 'Northwind Main', orig: '771', local: '#10187', cls: 'ok', status: 'Succeeded (retry 2)', att: '2 of 8', last: '14:27:05 · 6.4 s', next: '-', err: 'Recovered after image timeout', action: 'Resync', href: 'ProductDetail.dc.html' },
+      { id: 'j10', g: 'paus', ab: 'TS', color: '#2271b1', name: 'Trail Running Socks (3-pack)', sku: 'NW-SK-003', evt: 'evt_01JA7H…88', type: 'Simple', event: 'product.updated', fields: 'regular_price', src: 'Northwind Main', dst: 'Summit Wholesale', orig: '10102', local: '-', cls: 'excl', status: 'Excluded', att: '-', last: '14:20:10', next: '-', err: 'Rule: No retail-only SKUs to wholesale', action: 'View rule', href: 'Rules.dc.html' },
+      { id: 'j11', g: 'pend', ab: 'IB', color: '#00678a', name: 'Insulated Bottle 750 ml', sku: 'CS-BO-750', evt: 'evt_01JA7G…20', type: 'Simple', event: 'product.updated', fields: 'name, short_description', src: 'Coastline Supply', dst: 'Trailhead Gear', orig: '88', local: '#5120', cls: 'pend', status: 'Pending', att: '0 of 8', last: '11:40:19', next: 'Queued (position 14)', err: '-', action: 'Retry now', href: 'Failures.dc.html' },
+      { id: 'j12', g: 'pend', ab: 'DJ', color: '#2271b1', name: 'Summit Down Jacket', sku: 'NW-JK-901', evt: 'evt_01JA7F…f4', type: 'Variable (8)', event: 'product.trashed', fields: 'Deletion policy: ask for approval', src: 'Northwind Main', dst: 'Trailhead Gear', orig: '10011', local: '#5003', cls: 'pend', status: 'Awaiting approval', att: '-', last: '14:12:30', next: 'Approve or reject', err: '-', action: 'Approve', href: 'ProductDetail.dc.html' }
+    ];
+  }
+  renderVals() {
+    const self = this; const st = this.state;
+    const tabsDef = [['all', 'All', '410'], ['pend', 'Pending', '386'], ['proc', 'Processing', '24'], ['ok', 'Succeeded (24 h)', '3,412'], ['fail', 'Failed', '71'], ['conf', 'Conflicts', '9'], ['paus', 'Paused & excluded', '26']];
+    const q = st.q.trim().toLowerCase();
+    const filtered = this.data().filter((j) => (st.tab === 'all' || j.g === st.tab) && (!q || (j.name + ' ' + j.sku + ' ' + j.evt + ' ' + j.orig + ' ' + j.local).toLowerCase().indexOf(q) >= 0));
+    const rows = filtered.map((j) => Object.assign({}, j, { sel: !!st.sel[j.id], rowCls: st.sel[j.id] ? 'sel' : '', errColor: (j.g === 'fail') ? '#b32d2e' : '#50575e', flip: () => { const s = Object.assign({}, self.state.sel); s[j.id] = !s[j.id]; self.setState({ sel: s }); } }));
+    const selCount = Object.keys(st.sel).filter((k) => st.sel[k]).length;
+    const allSel = rows.length > 0 && rows.every((r) => r.sel);
+    const lanes = [['Northwind Main', 41, 3, 'ok', 'Flowing', '#2271b1', '99.6%'], ['Northwind EU', 38, 3, 'ok', 'Flowing', '#2271b1', '99.4%'], ['Trailhead Gear', 52, 3, 'ok', 'Flowing', '#2271b1', '99.1%'], ['Alpine Outlet', 142, 0, 'fail', 'Held: offline', '#d63638', '93.8%'], ['Coastline Supply', 87, 0, 'dead', 'Blocked: key revoked', '#d63638', '96.2%'], ['Summit Wholesale', 26, 0, 'paus', 'Paused', '#a7aaad', '99.8%']]
+      .map((l) => ({ name: l[0], depth: l[1], proc: l[2], cls: l[3], state: l[4], bar: l[5], rate: l[6] + ' success', w: Math.min(100, l[1] / 142 * 100).toFixed(0), aria: l[0] + ': ' + l[1] + ' queued' }));
+    const colLabels = [['type', 'Type'], ['ids', 'Source ID / Local ID'], ['retry', 'Attempts'], ['last', 'Last activity'], ['next', 'Next retry'], ['err', 'Error']];
+    return {
+      lanes: lanes,
+      tabs: tabsDef.map((t) => ({ label: t[1], n: t[2], cls: st.tab === t[0] ? 'current' : '', cur: st.tab === t[0] ? 'page' : 'false', pick: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ tab: t[0] }); } })),
+      q: st.q, setQ: (e) => self.setState({ q: e.target.value }),
+      rows: rows, shown: rows.length, empty: rows.length === 0, reset: (e) => { if (e && e.preventDefault) e.preventDefault(); self.setState({ q: '', tab: 'all' }); },
+      hasSel: selCount > 0, noSel: selCount === 0, selCount: selCount, allSel: allSel, clearSel: () => self.setState({ sel: {} }),
+      toggleAll: () => { const s = Object.assign({}, self.state.sel); rows.forEach((r) => { s[r.id] = !allSel; }); self.setState({ sel: s }); },
+      cols: st.cols, colsOpen: st.colsOpen, toggleCols: () => self.setState({ colsOpen: !self.state.colsOpen }),
+      colOpts: colLabels.map((c) => ({ label: c[1], on: !!st.cols[c[0]], flip: () => { const cc = Object.assign({}, self.state.cols); cc[c[0]] = !cc[c[0]]; self.setState({ cols: cc }); } })),
+      confirmOpen: st.confirmOpen, globalPaused: st.paused, pauseLabel: st.paused ? 'Synchronization paused' : 'Pause all synchronization',
+      askPause: () => { if (!self.state.paused) self.setState({ confirmOpen: true }); }, cancelPause: () => self.setState({ confirmOpen: false }), doPause: () => self.setState({ confirmOpen: false, paused: true }), resume: () => self.setState({ paused: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
